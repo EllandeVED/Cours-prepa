@@ -13,29 +13,25 @@ cd "$TOP_LEVEL"
 git push
 
 # Copy current git repo to subdirectory
-mkdir -p rendered
-mv rendered /tmp/Cours
 cp -r "$TOP_LEVEL" /tmp
-mv /tmp/Cours rendered
-
-# Recompile PDFs locally
-./render-local.sh
 
 # Remove all git variables (just in case)
 unset $(git rev-parse --local-env-vars)
 
-# Go to the subdirectory's git repository
-cd rendered
+cd /tmp/Cours
 
 # Remove git ignore to allow pushing pdfs
 rm .gitignore
 
+python3 render-website.py remote
+
 # Overwrite rendered branch
 git checkout -B rendered
 
-if ! git diff-index --quiet HEAD --; then
-    echo "Changes detected, committing and pushing PDFs"
-    git add .
-    git commit -m "Compiled all .typ and .typst files"
-    git push origin rendered --force
-fi
+git add .
+git commit -m "Compiled website"
+git push origin rendered --force
+
+cd $TOP_LEVEL
+
+rm -rf /tmp/Cours
