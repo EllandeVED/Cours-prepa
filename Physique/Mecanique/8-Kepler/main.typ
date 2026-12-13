@@ -4,7 +4,7 @@
 
 #show link: it => underline[#it]
 
-#titleb[Mouvement dans un champ à force constante \ Cas de la gravitation - Lois de Kepler \ Planètes et satellites]
+#titleb[Mouvement dans un champ à force centrale \ Cas de la gravitation - Lois de Kepler \ Planètes et satellites]
 
 = Force centrale conservative - Cas de la gravitation 
 
@@ -224,13 +224,13 @@ l'origine des potentiels à l'infini.
 == Discussion qualitative du mouvement
 
 On reprend l'expression de l'énergie potentielle effective vue précedemment:
-$ E_p = K/r => E_(p,"eff") = 1/2 m c^2/r^2 + K/r $
+$ E_p = K/r => E_(p,"eff") = 1/2 m C^2/r^2 + K/r $
 On dérive:
-$ (dif E_(p,"eff"))/(dif r) = - (m c^2)/r^3 - K/r^2 = - (m c^2 + K r)/r^3  $
+$ (dif E_(p,"eff"))/(dif r) = - (m C^2)/r^3 - K/r^2 = - (m C^2 + K r)/r^3 $
 
-On a toujours $m c^2 > 0$ et $r > 0$.
+On suppose $C != 0$, donc $m C^2 > 0$ et $r > 0$.
 
-Dans le cas $K > 0$, $m c^2 + K r > 0$, donc
+Dans le cas $K > 0$, $m C^2 + K r > 0$, donc
 $ (dif E_(p,"eff"))/(dif r) < 0  $
 l'énergie potentielle effective ne s'annule jamais et est une fonction décroissante de $r$.
 En regardant les limites pour $r->0$ et $r->+oo$, $E_(p,"eff")$ est de la forme:
@@ -245,12 +245,12 @@ Donc tout système possède un mouvement libre.
 ]
 
 - Si $K < 0$, alors $(dif E_(p,"eff"))/(dif r)$ s'annule pour
-  $r_0 = - (m c^2)/K$. \
+  $r_0 = - (m C^2)/K$. \
   L'énergie potentielle effective est décroissante jusqu'en
   $r_0$ puis croissante. Elle admet donc un minimum en $r_0$.
   
   On calcule ce minimum:
-  $ E_(p,"eff") (r_0) = -(K^2)/(2 m c^2) $
+  $ E_(p,"eff") (r_0) = -(K^2)/(2 m C^2) $
 
   #figcan({
   import draw: *
@@ -273,7 +273,7 @@ la trajectoire du mouvement suivra un conique:
 - Pour $E_m = 0$, la trajectoire suivie est parabolique
 - Pour $E_m > 0$, la trajectoire suivie est hyperbolique
 On définit un paramètre $e$, l'eccentricité, qui pour chacun des cas respecte $e < 1$, $e = 1$ et $e > 1$, d'équation de trajectoire:
-$ r = (p)/(- epsilon + e cos(theta - theta_0)) "avec" P = (m C^2)/abs(K) "et" epsilon = K/abs(K) = plus.minus 1 $
+$ r = (p)/(- epsilon + e cos(theta - theta_0)) "avec" p = (m C^2)/abs(K) "et" epsilon = K/abs(K) = plus.minus 1 $
 
 = Mouvement des planètes et lois de Kepler
 
@@ -303,14 +303,14 @@ $ arw(v) = r dot(theta) arw(u_theta) $
 Et:
 $ arw(a) = r (diaer(theta) arw(u_theta) - dot(theta)^2 arw(u_r)) $
 
-Le mouvement étudié est uniforme, donc:
+La force est centrale, donc:
 $ arw(L_O)(M) = m r^2 dot(theta) arw(u_z) = "constante" $
 Comme $r = R$ est constant, alors $dot(theta) = "constante"$
 
 On souhaite obtenir le rayon de la trajectoire à partir de la vitesse:
 
 $ dot(theta) = "constante" $
-$ norm(arw(v)) = R dot(theta) = "constante" $
+$ norm(arw(v)) = R abs(dot(theta)) = "constante" $
 On a:
 $ m R dot(theta)^2 = (G M m)/R^2 $
 $ R dot(theta)^2 = (G M)/R^2 $
@@ -364,7 +364,7 @@ On regarde le graphe d'énergie mécanique:
   import draw: *
 
   arrow((-1, 0), (4, 0), tip: $r$)
-  arrow((0, -2), (0, 2), tip: $E_p$)
+  arrow((0, -2), (0, 2), tip: $E_(p,"eff")$)
 
   set-style(stroke: blue)
   catmull((0, 1.6), (1, -1.6), (3, -0.2), (4, 0))
@@ -373,20 +373,18 @@ On regarde le graphe d'énergie mécanique:
 $E_m = 0$ est la première valeure possible en partant d'un état
 lié pour obtenir un état libre. On a:
 $ E_m = E_c + E_p $
-On se place dans l'hypothèse d'un satellite sur une trajectoire
-circulaire de rayon $R$
+On évalue l'énergie au rayon de départ $R$ :
 $ => E_p = (- G M m)/R $
 Pour avoir:
 $ E_c = 1/2 m v_L^2 "avec" v_L "la vitesse de libération" $
-$ 1/2 m v_L^2 - (G M m)/R = 0 => v_L = sqrt(2 (G M m)/R) = sqrt(2) v_0 $
+$ 1/2 m v_L^2 - (G M m)/R = 0 => v_L = sqrt(2 (G M)/R) = sqrt(2) v_0 $
 
 == Satellite géostationnaire
 
-Un satellite géostationnaire tourne à la même vitesse
-que la vitesse de rotation de la Terre (il reste au-dessus du même point
-tout le temps).
+Un satellite géostationnaire décrit une orbite circulaire équatoriale dans le sens de rotation de la Terre.
+Sa vitesse angulaire est égale à celle de la rotation terrestre (il reste au-dessus du même point tout le temps).
 
-Il faut donc que la période de rotation $T$ valle $T = 24 " " "H"$
+Il faut donc que la période de rotation $T$ valle un jour sidéral, soit environ $23 "h" 56 "min"$
 
 On a:
 $ T^2/R^3 = (4 pi^2)/(G M) => R = root(3, T^2 (G M)/(4 pi^2)) $

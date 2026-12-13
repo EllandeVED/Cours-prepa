@@ -15,7 +15,7 @@
 
 == Electrisation
 
-Phénomène qui permet de faire apparaître des charges par frottement ou déplacement, qui vont notemment appliquer des forces en utilisant la force de Coulomb:
+Phénomène de transfert ou de redistribution des charges par frottement ou déplacement. Les charges exercent des forces décrites par la loi de Coulomb :
 $ arw(f)_(1->2) = 1/(4pi epsilon_0) (q_1 q_2)/(M_1 M_2)^3 arw(M_1 M_2) $
 
 Avec $M_1$, $M_2$ les positions des particules, $q_1$, $q_2$ leur charge.
@@ -30,7 +30,7 @@ La charge électrique est dîte:
 - Scalaire, c'est un nombre (et pas un vecteur)
 - Conservative, la quantité totale de charge dans un système fermé reste la même
 - Invariante, quel que soit le référentiel, la charge aura la même mesure
-- Quantifiée, $q = plus.minus Z e $ avec $Z$ un entier, et $e$ la charge élémentaire ($approx 1.6 dot 10^(-19)$)
+- Quantifiée, $q = plus.minus Z e $ avec $Z$ un entier, et $e$ la charge élémentaire ($approx 1.6 dot 10^(-19) "C"$)
   Les échanges de charges ne sont pas continus, on ne peut pas ajouter ou retirer moins de $e$ charge électrique. 
 - Extensive, on peut prendre un système, le sub-diviser en sous-systèmes,
   chacun ayant sa propre charge, et la charge du système sera la sommes charges des sous-systèmes.
@@ -41,10 +41,10 @@ La charge électrique est dîte:
 On a différents moyens de transporter des charges:
 - Les électrons dans les métaux qui se déplacent dans les lattices.
 - les ions (anions ou cations) permettent d'assurer la conduction dans les solutions
-- Les électrons dans le plasma (milieu ionisé)
+- Les électrons et les ions dans le plasma (milieu ionisé)
 - Dans les semi-conducteurs:
-  - Par des électrons qui se déplacent et qui crée des charges négatives (dopés N)
-  - Par des trous (manque d'électrons) qui se déplacent et qui crée des charges positives (dopés P)
+  - Par les électrons, porteurs majoritaires dans un semi-conducteur dopé N
+  - Par des trous (manques d'électrons), qui se déplacent comme des charges positives (dopage P)
 
 Les porteurs de charges sont soumis à des mouvements:
 
@@ -62,7 +62,7 @@ On parle de mouvement d'ensemble quand on a un même déplacement pour de nombre
 
 On va s'intéresser plus particulier aux mouvements d'ensemble d'origine électrique.
 
-Si on place de nombreuses charge dans un même champ électrique, toutes les charges subiront le même mouvement #sym.arrow mouvement d'ensemble électrique.
+Si on place de nombreuses charges dans un même champ électrique, elles subissent une force $q arw(E)$ dont le sens dépend du signe de $q$. Dans un conducteur, ce champ entraîne un mouvement d'ensemble des porteurs de charge.
 
 $ arw(f)_(1->2) = q_2 underbrace((1/(4 pi epsilon_0) q_1/(M_1 M_2)^3) arw(M_1 M_2), arw(E)(M_2)) $
 $ arw(f)_(1->2) = q_2 arw(E)(M_2) $
@@ -74,7 +74,7 @@ On va principalement utiliser les mouvement résultant de ce genre de champs.
 
 == Définition
 
-#def[Courant électrique]: Le déplacement des charges électriques dans un fil sous l'action d'un champ électrique
+#def[Courant électrique]: Le déplacement d'ensemble des charges électriques, par exemple dans un fil sous l'action d'un champ électrique.
 
 #figure(canvas({
   import draw: *
@@ -106,7 +106,7 @@ Le courant possède un sens conventionnel arbitraire: il est opposé au sens des
   line((-3, -1), (3, -1))
   line((-3, 0.8), (3, 0.8))
 
-  point((0, 0), value: $e$, color: yellow)
+  point((0, 0), value: $-e$, color: yellow)
   line((0, -0.2), (-1, -.2), mark: (end: "straight"), name: "f", stroke: yellow)
   content("f.end", $arw(f) = q arw(E)$, anchor: "east")
 
@@ -121,8 +121,8 @@ Le courant possède un sens conventionnel arbitraire: il est opposé au sens des
 == Intensité
 
 On appelle la grandeur $I$ l'intensité du courant électrique, exprimée par
-la mesure du débit des particules.
-C'est à dire, le nombre de charge qui traverse une section $S$ du fil, par unité de temps.
+la mesure du débit de charge.
+C'est à dire, la charge algébrique qui traverse une section $S$ du fil, par unité de temps.
 
 #let dq = $dif q$
 
@@ -161,7 +161,7 @@ $ U_(B A) = V_B - V_A = -U_(A B) $
 
 == Ordre de grandeur des tensions
 
-- Potentiel d'action (nom donné à la tension en biologie...): $75 "mV"$
+- Potentiel d'action (variation transitoire du potentiel de membrane): $75 "mV"$
 - Piles électriques: quelques volts
 - Tension du secteur: de $120$ à $250$ V
 - Réseau de distribution: $500$ V, $10 "kV"$, $125 "kV"$
@@ -192,7 +192,7 @@ on peut court-circuiter des éléments en la plaçant à deux endroits à la foi
 Si on place une autre terre:
 
 (Par exemple, en essayant de faire une mesure à l'oscilloscope,
-la masse de l'oscilloscope étant toujours reliée à la terre)
+la masse de l'oscilloscope étant généralement reliée à la terre)
 
 #figcan({
   resistor((1, 0), name: "d1")
@@ -245,22 +245,22 @@ On va comparer deux temps:
 
 On va se placer dans l'approximation des régimes quasi-stationnaires quand $tau << T$
 
-Autre manière de le voir: les signaux électriques (électromagnétiques donc) se propagent à la vitesse de la lumière.
+Autre manière de le voir: les signaux électriques (électromagnétiques donc) se propagent à une vitesse $v$ qui dépend du milieu.
 On peut donc utiliser une notion de distance plutôt que de temps:
-- $L = c tau$, la longueur du circuit
-- $lambda = c T$, la longueur caractéristique du circuit
+- $L = v tau$, la longueur du circuit
+- $lambda = v T$, la longueur d'onde pour un signal de période $T$
 
 On se place dans l'ARQS quand $L << lambda$.
 
-En pratique, en électricité, on l'applique tout le temps.
+Elle cesse d'être valable lorsque le temps de propagation devient comparable à $T$.
 
 == Régime continu, permanent, ou transitoire
 
 Deux grandes catégories de régimes:
-1. Stationnaire / permanent
+1. Permanent
 2. Transitoire
 
-Un régime sera dit stationnaire ou permanent si les *caractéristiques du signal* seront constantes au cours du temps.
+Un régime sera dit permanent si les *caractéristiques du signal* seront constantes au cours du temps.
 
 Par exemple: si on a un signal (intensité ou tension à un point du circuit) sinusoïdale, défini donc par:
 
@@ -269,13 +269,13 @@ $ s(t) = S cos(omega t + phi) $
 Avec $S$ l'amplitude, $omega$ la pulsation et $phi$ la phase initiale.
 
 Le signal est trivialement variable, mais
-si ces caractéristiques restent constantes, il sera dit stationnaire/permanent.
+si ces caractéristiques restent constantes, il sera dit permanent.
 
-En général, un signal avec une période et une amplitude constante sera dit stationnaire.
+En régime permanent périodique, le signal se répète avec une période et une amplitude constantes.
 
-Un régime continu est stationnaire, mais un régime stationnaire ne sera pas toujours continu.
+Un régime continu est permanent, mais un régime permanent ne sera pas toujours continu.
 
-Tout ce qui n'est pas stationnaire ou permanent sera dit transitoire.
+Le régime transitoire précède l'établissement du régime permanent.
 
 #def[Temps caractéristique de charge du condensateur]: ordre de grandeur du régime transitoire de charge du condensateur
 
@@ -339,9 +339,9 @@ $ i_1 + i_2 + i_4 + i_6 = i_3 + i_5 $
 
 == Loi des mailles
 
-Dans un régime continu et dans une maille:
+Dans l'approximation des régimes quasi stationnaires et dans une maille:
 
-#resultb[*La somme des potentiels dans le sens de la maille est égale à la somme des potentiels dans le sens inverse à la maille.*
+#resultb[*Dans une maille, la somme algébrique des tensions est nulle.*
   $ sum_k epsilon_k u_k = 0 $
 Avec:
   $ epsilon_k = cases(+1 "si" u_k "dans le sens de la maille", -1 "si" u_k "dans le sens opposé à la maille") $

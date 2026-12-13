@@ -13,7 +13,7 @@
 	À tout système thermodynamique, on associe une fonction d'état appelée
 	énergie interne, notée $U$ et vérifiant:
 	+ $U$ est une _grandeur extensive_
-	+ La variation d'énergie totale dans un système
+	+ La variation d'énergie totale dans un système fermé
 	  est la somme des échanges énergétiques:
 	  $ Delta (U + E_m) = Q + W $
 ]
@@ -54,8 +54,7 @@ et pas des transformations qui ont été appliquées jusqu'à ce moment.
 	- Le calcul de la variation de cette transformation est très compliqué 
 	- Une autre transformation nous permet d'arriver à l'état $B$ et
 	  est plus simple à calculer
-	On peut alors calculer la variation de cette transformation pour
-	connaître la valeur de l'énergie interne en $B$.
+	On peut alors calculer la même variation d'énergie interne, puis en déduire $U(B)$ si $U(A)$ est connue.
 ]
 
 Deuxièmement, l'énergie interne est extensive.
@@ -64,16 +63,16 @@ résoudre l'énergie interne pour chacun des sous-systèmes,
 puis faire la somme pour trouver l'énergie interne totale,
 
 Troisièmement, ce principe traduit la *conservation de l'énergie*.
-À condition d'être un système fermé (de ne rien échanger avec l'extérieur),
+À condition d'être un système isolé (de ne rien échanger avec l'extérieur),
 l'énergie totale reste constante.
 
 == Quelques cas particuliers
 
 === Système isolé
 
-Un système est isolé s'il n'y a aucun transfert énergétique.
+Un système est isolé s'il n'y a aucun transfert d'énergie ni de matière.
 
-$ cases(Q = 0, W = 0) => Delta (E_m + Q) = 0 $
+$ cases(Q = 0, W = 0) => Delta (E_m + U) = 0 $
 
 === Systèmes à énergie mécanique constante
 
@@ -82,11 +81,9 @@ On aura alors:
 $ Delta U = W + Q $
 
 On différencie encore deux cas particuliers.
-- Dans le cas où $W = 0$,
-  si le seul travail présent est celui des forces de pression,
-  on peut alors affirmer que toutes les transformations sont _isochores_. \
-  (On ne peut pas l'affirmer directement si par exemple une autre force compense le travail des forces de pression)
-- Dans le cas où $Q = 0$, toutes les transformations seront _adiabatiques_. 
+- Si le seul travail présent est celui des forces de pression, une transformation isochore vérifie $W = 0$. \
+  On ne peut pas déduire que la transformation est isochore de $W = 0$ : par exemple, le gaz peut se détendre dans le vide, ou un autre travail peut compenser celui des forces de pression.
+- Une transformation est _adiabatique_ si $delta Q = 0$ à chaque étape.
 
 #pagebreak()
 
@@ -94,11 +91,10 @@ On différencie encore deux cas particuliers.
 
 == Expression générale
 
-On a besoin de deux variables intensives pour décrire l'état
-d'un système.
+Deux variables d'état indépendantes suffisent pour décrire une phase simple compressible de composition et de quantité de matière fixées.
 
 L'énergie interne $U$ étant une fonction d'état, elle peut obligatoirement
-s'exprimer à l'aide des deux variables intensives choisies.
+s'exprimer à l'aide des deux variables d'état choisies.
 
 Dans le cas de l'énergie interne, on choisit d'utiliser le volume $V$ et la
 température $T$:
@@ -109,7 +105,7 @@ On comprend la logique:
 la température est liée aux transferts thermiques,
 et on a exprimé le travail des forces de pression avec un $dif V$.
 
-Une variation de volume impliquera une variation d'énergie interne.
+Une variation de volume peut entraîner une variation d'énergie interne.
 ]
 
 De ce fait, en dérivant $U$, on va avoir:
@@ -126,8 +122,7 @@ L'énergie interne ne dépendant que de la température,
 les gaz parfaits monoatomiques respectent la première loi de Joule.
 
 #note[
-Les gaz parfait non-monoatomiques la respecte aussi, avec:
-$ U = C_V T "avec" C_V >= 3/2 n R $
+Les autres gaz parfaits la respectent aussi : $dif U = C_V(T) dif T$ à quantité de matière fixée.
 ]
 
 == Capacité thermique à volume constant $C_V$
@@ -136,7 +131,7 @@ La *capacité thermique à volume constant* (aussi appelée *capacité thermique
 est une grandeur extensive définie pour n'importe quel système par:
 $ C_V = ((diff U)/(diff T))_V $
 Elle représente la chaleur absorbée par le système à volume constant
-rapportée à la variation de température de la transformation.
+rapportée à la variation de température, en l'absence d'autre travail que celui des forces de pression : $delta Q = C_V dif T$.
 
  \
 En reprenant la dérivée de l'énergie interne au-dessus, on a:
@@ -151,20 +146,17 @@ $ U = 3/2 n R T  $
 $ C_V = ((diff U)/(diff T))_V = 3/2 n R $
 
 Dans le cas d'un gaz parfait non-monoatomique:
-$ U = A T "avec" A >= 3/2 n R "donc" C_V >= 3/2 n R $
+$ dif U = C_V(T) dif T $
 
 #caution[
-  La capacité thermique isochore n'est défini qu'à *volume constant*.
-  Elle ne permet pas de
-  calculer l'énergie interne quand le volume change.
+  La dérivée qui définit $C_V$ est prise à volume constant. Pour un gaz parfait, $dif U = C_V dif T$ même si le volume varie.
 ]
 
 #warn[
   Dans le cas général, la capacité thermique isochore est une fonction
   $C_V (n, V, T)$ dépendant de la quantité de matière, du volume, et de la température.
 
-  Les gaz parfaits sont un cas spécifique où elle ne dépend que de
-  la quantité de matière.
+  Pour un gaz parfait, elle dépend de la quantité de matière et peut aussi dépendre de la température.
 ]
 
 == Cas des gaz réels - Modèle de Van der Waals
@@ -177,19 +169,16 @@ U =  3/2 n R T - (n² a)/V\
 dif U = 3/2 n R dif T +
 underbrace((n^2 a)/V^2 dif V, "vient du terme: " \ ((diff U)/(diff V))_T)
 $
-On constate que l'énergie interne dans le modèle
-de Van der Waals ne dépend que d'un des paramètres en plus du modèle:
-la pression moléculaire.
+Dans cette expression, le paramètre d'attraction $a$ intervient dans l'énergie interne, tandis que le covolume $b$ n'y intervient pas.
 
 == Énergie interne des phases condensées - Capacité thermique
 
 Pour modéliser les phases condensées, on utilise le modèle des fluides incompressibles.
 $ V = "constante" => dif V = 0 $
 
-L'énergie interne est donc proportionnelle à la température:
-$ U = C T $
+Dans le modèle incompressible et indilatable, $dif U = C dif T$, donc $Delta U = C Delta T$ si $C$ est constante.
 
-Dans le cas des solides, $C = 3 n R$
+Pour un solide cristallin à température suffisamment élevée, $C approx 3 n R$ ($n$ moles d'atomes).
 
 = Transformation monobare ou isobare - Enthalpie
 
@@ -199,18 +188,18 @@ Dans le cas des transformations monobares et isobares, on définira une nouvelle
 
 Une manière de calculer les transferts thermiques est d'utiliser le 
 premier principe: on sait calculer la différence d'énergie interne $Delta U$,
-et la différence de travail $Delta W$, et on a alors:
-$ Delta Q = Delta U - Delta W $
+et le travail reçu $W$, et on a alors :
+$ Q = Delta U - W $
 
 #note[On devra alors calculer le travail des forces de pression.
 Il serait pratique de pouvoir calculer les transferts thermiques directement.
 ]
 
-Dans le cas d'une transformation isochore, $W = 0$
+Dans le cas d'une transformation isochore avec le seul travail de pression, $W = 0$
 et on a:
 $ Delta U = cancel(W) + Q = Q $ 
 Dans le cas d'une transformation monobare,  $P_("ext") = c^("te")$
-et on a: $
+et, à l'équilibre mécanique initial et final, on a : $
 P_"init" = P_("ext") "et" P_"fin" = P_("ext")\
 W = -P_("ext")(V_"fin" - V_"init")\
 = -P_"fin" V_"fin" + P_"init" V_"init" \
@@ -256,7 +245,7 @@ Ainsi, comme pour l'énergie interne:
 Un système respecte la *seconde loi de Joule* si son enthalpie ne 
 dépend que de la température. 
 
-Dans le cas des gaz parfaits, $P V = n R T$ ne dépend que de la 
+Dans le cas d'une quantité fixée de gaz parfait, $P V = n R T$ ne dépend que de la
 température, et l'énergie interne ne dépend que de la température
 par première loi de Joule, donc les gaz parfaits respectent
 la seconde loi de Joule.
@@ -322,11 +311,10 @@ Super paragraphe très informatif
 
 On reprend la définition de l'enthalpie:
 $ H = U + P  V $
-Les phases condensées sont incompressibles, donc le volume reste constant.
+On modélise la phase condensée comme incompressible et indilatable, donc son volume reste constant.
 
 \ \
-Loi empirique: dans les phases condensées,
-$P V << U$, donc $H approx U$ et $dif H approx dif U $
+On a alors $dif H = dif U + V dif P$, d'où $dif H = dif U$ à pression constante.
 
 Donc:
 $
@@ -355,8 +343,8 @@ Par la première et seconde loi de Joule: $
 C_P dif T = C_V dif T + n R dif T\
 dif T ( C_P - C_V - n R) = 0
 $
-Cette relation est valide peut importe la variation $dif T$ (qui est non nulle).
-On en déduit la *relation de Meyer*, qui lie les capacités thermiques:
+Cette relation est valable pour toute variation $dif T$, en particulier une variation non nulle.
+On en déduit la *relation de Mayer*, qui lie les capacités thermiques:
 $ C_P - C_V = n R  $
 
 On peut l'exprimer avec les capacités thermiques massiques:
@@ -371,9 +359,9 @@ ou à volume constant, ne sont pas indépendantes
 (on peut en exprimer une en fonction de l'autre)
 
 On définit $gamma$ le rapport entre les deux capacités thermiques:
-$ gamma = C_P/C_V = c_p/c_V = c_(p,m)/(c_(p,V))  $
+$ gamma = C_P/C_V = c_p/c_V = c_(p,m)/(c_(V,m))  $
 
-En utilisant la relation de Meyer: $
+En utilisant la relation de Mayer: $
 C_p - C_v = n R\
 gamma = C_p / C_v ==> C_p = gamma C_v\
 (gamma - 1)C_v = n R\
@@ -381,14 +369,14 @@ gamma = C_p / C_v ==> C_p = gamma C_v\
 $
 On est bien d'accord,
 On en déduit également:$
-C_(v,m) = R/(gamma - 1)\
-C_p,m = (gamma R)/(gamma - 1)\
+c_(V,m) = R/(gamma - 1)\
+c_(p,m) = (gamma R)/(gamma - 1)\
 c_v = R/(M(gamma - 1))\
 c_p = (gamma R)/(M(gamma - 1))
 $
 
 #tip[
-  Vu qu'elles sont liées par les relations de Meyer,
+  Vu qu'elles sont liées par les relations de Mayer,
   $gamma$ suffit à caractériser les capacités thermiques.
   Souvent, on nous donnera seulement la valeur de $gamma$ d'un gaz parfait. 
 ]
@@ -401,7 +389,7 @@ $ delta Q = 0 $
 En reportant dans l'expression du premier principe:
 $ Delta U = W + Q ==> Delta U = W $
 
-Or, dans le cas du gaz parfait:$
+Or, dans le cas d'un gaz parfait à $C_V$ constant:$
 W = Delta U = C_V Delta T
 = (n R Delta T)/(gamma - 1)
 = (Delta (n R T))/(gamma - 1)
@@ -411,25 +399,25 @@ $
 Or, quand on avait calculé les travaux des forces de pression pour une transformation polytropique d'ordre $k$, on avait trouvé que:
 $ W = Delta(P V)/(k - 1)  $
 
-On en déduit que la transformation est polytropique d'ordre $gamma$ (raisonnement douteux).
+On en déduit que la transformation est polytropique d'ordre $gamma$ (la comparaison ne suffit pas à le démontrer).
 
 Cette relation nous permet d'éliminer différentes expressions comme constantes.
-On part de $P V^gamma "constante"$.
+On part de $P V^gamma = "constante"$.
 Par loi des gaz parfaits,$
 P V = n R T\
 ==> V = (n R T)/P "et" P = (n R T)/V
 $
 On substitue (on ignore $n R$ qui est constant):$
-P T^gamma/P^gamma = P^(1-gamma) T^gamma "constante et" T/V V^gamma = T V^(gamma-1) "constante"\
-C_V dif t = -P dif V
+P T^gamma/P^gamma = P^(1-gamma) T^gamma = "constante" quad "et" T/V V^gamma = T V^(gamma-1) = "constante"\
+C_V dif T = -P dif V
 $
 Comme gaz parfait: $ P = (n R T)/V $
 donc $
 C_V (dif T) / T = -n R (dif V)/V\
-C_V ln t = - n R ln V + "constante"
+C_V ln T = - n R ln V + "constante"
 $
 Qu'on peut écrire sous la forme:$
-ln T^(C_V) V^(n R) = "constante"\
+ln(T^(C_V) V^(n R)) = "constante"\
 T^((n R)/(gamma - 1)) V^(n R) = "constante"
 $
 d'où $ T V^(gamma - 1) = "constante" $
@@ -437,8 +425,8 @@ d'où $ T V^(gamma - 1) = "constante" $
 #warn[
   Ces relations nécessitent de nombreuses hypothèses:
   - La transformation est adiabatique
-  - La transformation est quasistatique
-  - Le système étudié est un gaz parfait (on oublie les fluides incompressibles)
+  - La transformation est mécaniquement réversible, avec pour seul travail celui des forces de pression
+  - Le système étudié est une quantité fixée de gaz parfait à $gamma$ constant (on oublie les fluides incompressibles)
 ]
 
 #resultb[Les 3 lois de Laplace en résumé
@@ -503,7 +491,7 @@ Comparons les deux courbes:
 Si on fait le rapport de la pente de la transformation adiabatique sur la pente
 de la transformation isotherme:$
 ((dif P)/(dif V))_"adia"/((dif P)/(dif V))_"iso"
-= (-gamma P V^(gamma - 1))/(-P V^(gamma - 1))
+= (-gamma P/V)/(-P/V)
 = gamma > 1
 $
 
@@ -543,10 +531,8 @@ Pour calculer le transfert thermique,
 on calcule $Delta U$ à partir de l'expression de l'énergie interne
 
 En général, on sera dans une des deux situation suivantes:
-- Cas d'un gaz parfait:
-  $ U = C_V T => Delta U = C_V Delta T $
-- Cas avec un solide ou d'un liquide:
-  $ U = C T => Delta U = C Delta T $ 
+- Gaz parfait à $C_V$ constant : $Delta U = C_V Delta T$
+- Solide ou liquide incompressible et indilatable à $C$ constant : $Delta U = C Delta T$
 
 Ensuite, on calcule le travail $W$ des forces de pression.
 
@@ -613,8 +599,8 @@ $P V = n R T <=> T = (P V)/(n R)$
   columns: 4,
   [Point], $P$, $V$, $T$,
   [A], $1$, $22.4$, $273$,
-  [B], $5$, $22.4$, $1366$,
-  [C], $5$, $44.8$, $273$,
+  [B], $5$, $22.4$, $1365$,
+  [C], $5$, $44.8$, $2730$,
   [D], $1$, $44.8$, $546$,
 ))
 
@@ -624,15 +610,15 @@ Les transformations isochores ont un travail nul.
 Pour les deux autres, elles sont isobares, donc:
 $ W_(D -> A) = P_(A,D) (V_D - V_A)  $
 $ W_(B -> C) = -P_(B,C) (V_C - V_B)  $
-$ W = W_(B->C) + W_(D->A) = - 9 "kJ"  $
+$ W = W_(B->C) + W_(D->A) approx -9.1 "kJ"  $
 
 On a:
 $ Q = Delta U - W  $
 
 Or on remarque que les transformation suivent un cycle:
-l'énergie interne reste donc constante. Donc $Delta U = 0$.
+l'énergie interne retrouve sa valeur initiale. Donc $Delta U = 0$.
 On en déduit:
-$ Q = - W = 9 "kJ" $
+$ Q = - W approx 9.1 "kJ" $
 
 === Variation d'énergie interne la plus grande au cours du cycle
 
@@ -667,17 +653,17 @@ $ Delta U_"max" = C_V (T_max - T_min) = C_V (T_C - T_A) = 30.6 "kJ" $
 === Échange de quantités de chaleurs
 
 $ 
-Delta U_i = phi_i + W_i $
+Delta U_i = Q_i + W_i $
 $
 Q_i &= Delta U_i - W_i \
-&= C_V (T_("if") T_i) - W_i $
+&= C_V (T_f - T_i) - W_i $
 $
-Q_(A -> B) = C_V (T_B - T_A) - W_(A B) = 13.7 "kJ" \
+Q_(A -> B) = C_V (T_B - T_A) - W_(A B) = 13.6 "kJ" \
 Q_(B -> C) = C_V (T_C - T_B) - W_(B C) \
-= C_B (T_C - T_B) + P_B (V_C - V_B) = 28.3 "kJ" \
+= C_V (T_C - T_B) + P_B (V_C - V_B) = 28.4 "kJ" \
 Q_(B->C) = C_P (T_C - T_B) = Delta H_( B C) \
-Q_(C->D) = C_V (T_D - T_C) - W_(C D) = -27.3 "kJ" \
-Q_(D->A) = C_V (T_A - T_D) - W_(D A) = C_P (T_D - T_A) = -5.7 "kJ"
+Q_(C->D) = C_V (T_D - T_C) - W_(C D) = -27.2 "kJ" \
+Q_(D->A) = C_V (T_A - T_D) - W_(D A) = C_P (T_A - T_D) = -5.7 "kJ"
 $
 
 
@@ -736,12 +722,12 @@ On fait ensuite l'ajout de la masse $m_2$ à la température $T_2$.
 
 La température $T_2$ sera elle mesurée à l'extérieur du calorimètre.
 
-$ Delta H = m_1 c_e (T_f - T_1) + C_"cal" (T_f - T_1) + m_2 c_2 (T_f - T_2) $
+$ Delta H = m_1 c_e (T_f - T_1) + C_"cal" (T_f - T_1) + m_2 c_e (T_f - T_2) $
 
-Ici, expérimentalement, on mesure $m_1$, $m_2$, $T_1$ et $T_2$.
+Ici, expérimentalement, on mesure $m_1$, $m_2$, $T_1$ et $T_2$ ainsi que $T_f$.
 La seule chose qu'on ne connaît pas, c'est la capacité du calorimètre,
 qu'on peut donc obtenir:
-$ C_"cal" = - c_e (m_1 (T_F - T_1) + m_2 (T_f - T_2))/(T_f - T_1) $
+$ C_"cal" = - c_e (m_1 (T_f - T_1) + m_2 (T_f - T_2))/(T_f - T_1) $
 
 En général, plutôt que de calculer la capacité du calorimètre,
 on utilise plutôt le rapport $alpha = C_"cal"/c_e$
@@ -753,14 +739,12 @@ $alpha$ représente la masse d'eau qui aurait le même comportement vis-à-vis d
 
 ==  Méthode électrique
 
-Il y a aussi la méthode électrique où on plonge un résistance thermique dans l'eau et donc par effet joule de la puissance est délivrée dans l'eau.
+Il y a aussi la méthode électrique où on plonge une résistance électrique dans l'eau et donc par effet joule de la puissance est délivrée dans l'eau.
 
-Le système n'est pas calorifugé dans le sens qu'on rajoute de
-l'énergie avec une résistance thermique, il y a donc un échange
-thermique avec l'environnement extérieur et la transformation
-n'est pas adiabatique.
+Le système formé par l'eau et le calorimètre reçoit de l'énergie par échange thermique avec la résistance électrique.
+Si on inclut la résistance dans le système calorifugé, l'apport extérieur est un travail électrique.
 
-Au bilan, comme $W$ et $Q$ jouent le même rôle, le résultat est le même. (par rapport à _quoi?_)
+Pour un même apport d'énergie, le bilan du premier principe donne la même variation d'énergie totale.
 
 On met une masse $m$ d'eau dans le calorimètre. \
 On tient compte de la valeur en eau du calorimètre $alpha$.
@@ -781,7 +765,7 @@ $ Delta H = Q \ Delta H = Delta H_"eau" + Delta H_"cal" = (m + alpha) c_"eau" (T
 
 Ainsi : 
 $ (m + alpha) c_"eau" (T_f - T_i) = U I Delta t  $
-$ T_f = T_i + (U I Delta t)/((m + alpha) c_"eau")
+$ T_f = T_i + (U I Delta t)/((m + alpha) c_"eau") \
 T(t) = T_i + (U I t)/((m + alpha) c_"eau")
 $
 
@@ -818,10 +802,10 @@ Or, on a : $ x_1 + x_2 = 1 => x_2 = 1 - x_1 $
 Donc:
 $ u = x_1 u_1 + (1 - x_1) u_2 $
 Ainsi:
-#resultb[$ x_1 = (u - u_1)/(u_1 - u_2) $]
+#resultb[$ x_1 = (u - u_2)/(u_1 - u_2) $]
 
 On peut faire exactement la même chose sur $H$:
-#resultb[$ x_1 = (h - h_1)/(h_1 - h_2)  $]
+#resultb[$ x_1 = (h - h_2)/(h_1 - h_2)  $]
 
 
 == Enthalpie ou chaleur latente de changement d'état
@@ -829,8 +813,7 @@ J'ai perdu
 
 Moi aussi
 
-Le changement d'état s'opère toujours à température et
-à pression constante.
+À pression constante, un corps pur change de phase à température constante à l'équilibre.
 
 Comme on travaille à pression constante, la grandeur énergétique
 appropriée est l'enthalpie.
@@ -839,9 +822,9 @@ On définit l'*enthalpie de changement de phase* comme étant
 l'énergie nécessaire pour effectuer le changement de phase
 de 1kg du corps étudié.
 
-Comme $H$ dépend de la température et de la pression
-
-$dif H = C_p dif T\ dif H = h_(1->2) dif m$
+Comme $H$ dépend de la température et de la pression, en phase unique et à pression constante,
+$dif H = C_p dif T$.
+Pendant le changement de phase à pression constante, $dif H = h_(1->2) dif m$ pour une masse $dif m$ transférée de la phase 1 à la phase 2.
 
 
 los dieciocho mejores peces : 

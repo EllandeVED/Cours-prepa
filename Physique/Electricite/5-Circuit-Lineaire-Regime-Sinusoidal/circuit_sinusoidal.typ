@@ -33,7 +33,7 @@ $ f = 1/T $
 On peut mesurer la période $T$ d'un signal en regardant un graphique:
 #plotnot((0, 5*calc.pi), y: (-2, 2), x => calc.sin(x))
 
-On peut utiliser un analiseur de spectre (une transformation de Fourrier...) pour obtenir la fréquence ou les fréquences qui compose le signal:
+On peut utiliser un analyseur de spectre (transformée de Fourier) pour obtenir les fréquences qui composent le signal :
 
 Exemple:
 
@@ -92,12 +92,12 @@ $ phi = phi_2 - phi_1 $
 
 #note[Cette expression est le déphasage du deuxième signal par rapport au premier. Le déphasage du premier par rapport au deuxième est opposé.]
 
-On peut trouver le déphasage entre deux signaux expérimentalement en mesurant $Delta t$ le décalage entre deux crêtes des deux signaux. On a alors:
+On peut trouver le déphasage entre deux signaux expérimentalement en mesurant $Delta t$ la différence $t_1-t_2$ entre les instants de deux crêtes correspondantes. On a alors:
 $ phi = underbrace((2pi)/T, omega) Delta t $
 
 Attention au signe!
 
-Le signal qui passe par son maximum en premier sera considéré comme l'origine des phases.
+Le signal qui passe par son maximum en premier est en avance de phase.
 
 = Interêt de la notation complexe
 == Exemple du circuit RC <avomir>
@@ -121,7 +121,7 @@ $ (dif u)/(dif t) + u/(R C) = E/(R C) cos(omega t) $
 $ u(t) = u_H (t) + u_P (t) $
 $ u(t) = U e^(-t/(R C)) + u_P (t) $
 
-Pour trouver une solution particulière, on fait une variation de la constante:
+Pour trouver une solution particulière, on cherche une sinusoïde de même pulsation:
 $ u_P (t) = V cos(omega t + phi) $
 $ (dif u_P (t))/(dif t) = - V omega sin(omega t + phi) $
 
@@ -137,7 +137,7 @@ $
 
 D'où:
 $ cases(
-	-R C V omega cos(phi) - sin(phi) = 0,
+	-R C V omega cos(phi) - V sin(phi) = 0,
 	V(cos(phi) - R C omega sin(phi)) = E
 ) $
 $ cases(
@@ -168,7 +168,7 @@ $ cases(V = E/(sqrt(R^2 C^2 omega^2 + 1)), tan(phi) = -R C omega) $
 
 On pose $j^2 = -1$.
 On a:
-$ x(t) = X cos(omega t + phi) = Re(X e^(j (omega + phi))) = Re(ux) $
+$ x(t) = X cos(omega t + phi) = Re(X e^(j (omega t + phi))) = Re(ux) $
 
 Donc:
 $ ux(t) &= X e^(j (omega t + phi)) \
@@ -235,12 +235,12 @@ De par l'ARQS, on peut passer à:
 $ sum_k epsilon_k i_k (t) = 0 $
 
 On passe en notation complexe:
-$ sum_k epsilon_k I_k e^(j(omega t + phi)) = 0 $
+$ sum_k epsilon_k I_k e^(j(omega t + phi_k)) = 0 $
 $ sum_k epsilon_k und(i_k) = 0 $
 
 On divise par $e^(j omega t)$:
 
-$ sum_k epsilon_k I_k e^(j phi) = 0 $
+$ sum_k epsilon_k I_k e^(j phi_k) = 0 $
 $ sum_k epsilon_k und(I_k) = 0 $
 
 == Loi des mailles
@@ -271,7 +271,7 @@ $ und(Z) = Z e^(j phi') $
 $ Z = abs(und(Z)) $
 
 On appelle $Z$ l'impédance, et $phi'$ le déphasage.
-Comme $und(U) = und(Z) und(I)$ doit rester vrai, on a $phi = -phi'$.
+Comme $und(U) = und(Z) und(I)$ doit rester vrai, on a $phi' = arg(und(U)) - arg(und(I))$.
 
 == Partie réelle et partie imaginaire
 
@@ -314,7 +314,7 @@ On revisite les dipôles habituels:
 
 $ und(u) &= und(u_1) + ... + und(u_4) \
 &= und(Z_1) und(i) + ... + und(Z_4) und(i) \
-&= und(i) ( und(Z_1) + ... und(Z_4) ) \
+&= und(i) ( und(Z_1) + ... + und(Z_4) ) \
 &= und(Z_"eq") und(i) $
 
 Comme avec des résistances normales:
@@ -350,7 +350,7 @@ $ und(u) = (und(Z_1) + und(Z_2)) und(i) <=> und(i) = und(u)/(und(Z_1) + und(Z_2)
 
 $ und(u_1) = und(Z_1) und(i) $
 D'où:
-$ und(u_1) = u und(Z_1)/(und(Z_1) + und(Z_2)) $
+$ und(u_1) = und(u) und(Z_1)/(und(Z_1) + und(Z_2)) $
 
 == Pont diviseur de courant
 

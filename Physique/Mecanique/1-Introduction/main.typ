@@ -18,8 +18,8 @@
 
 === Unités
 
-- #def[Mètre]: Distance parcourue par la lumière en $1/c$ seconde.
-- #def[Seconde]: Horloge atomique
+- #def[Mètre]: Distance parcourue par la lumière dans le vide en $1/299792458$ seconde.
+- #def[Seconde]: Durée de 9 192 631 770 périodes de la radiation correspondant à la transition hyperfine de l'état fondamental non perturbé du césium 133.
 
 === Hypothèse de la mécanique newtonienne
 
@@ -27,11 +27,11 @@ On considèra que:
 - La précision de la position et de la vitesse est illimité et absolue.
   - (Faux car principe d'incertitude quantique mais négligeable à l'échelle macroscopique)
 - Le temps avance à la même vitesse partout
-  - (Faux car relativité restreinte, mais négligeable à l'échelle macroscopique)
+  - (Faux car relativité restreinte, mais négligeable ici aux vitesses faibles devant $c$)
 - Espace euclidien = La somme des angles d'un triangle vaut $180 degree$, l'espace est plat
-  - (Faux car torsion de l'espace-temps)
+  - (Faux car courbure de l'espace-temps)
 - Le temps et l'espace sont continus
-  - (Faux car quantisation)
+  - (La quantification de certaines grandeurs ne signifie pas que l’espace ou le temps sont discrets.)
 
 = Systèmes de coordonnées
 
@@ -69,7 +69,7 @@ On obtient un parallépipède de coté $dif x$, $dif y$ et $dif z$.
 On appelle le volume de ce parallépipède le volume élémentaire:
 $ dif tau = dif x dif y dif z $
 
-Ce parallépipède possède 3 faces élémentaire:
+Ce parallépipède possède trois paires de faces élémentaires:
 - Une perpendiculaire à $arw(u_x)$, de surface $dif y dif z = dif S_x$
 - Une perpendiculaire à $arw(u_y)$, de surface $dif x dif z = dif S_y$
 - Une perpendiculaire à $arw(u_z)$, de surface $dif y dif x = dif S_z$
@@ -96,7 +96,7 @@ On prend $M_P$ le projeté orthogonal de $M$ dans le plan $arw(x) arw(y)$
 	content((1.2, 0.3), $theta$)
 })
 
-On prend la distance $O M_P$ dans ce plan, ainsi que l'angle $theta$ entre $arw(O M_P)$ et le vecteur $arw(x)$
+On prend la distance $O M_P$ dans ce plan, ainsi que l'angle orienté $theta$ de $arw(u_x)$ vers $arw(O M_P)$
 
 Coordonées cylindriques:
 - $r ->$ La distance $O M_P$ (qui est positive)
@@ -109,12 +109,15 @@ Autrement dit, on utilise des coordonnées polaires pour $x$ et $y$, et des coor
 
 On a:
 $ r = O M_P = sqrt(x^2 + y^2) $
-$ tan theta = y / x $
+$ tan theta = y / x quad (x != 0) $
 $ theta = cases(
-	arctan(y/x) "si" x >= 0 "et" y >= 0,
+	arctan(y/x) "si" x > 0 "et" y >= 0,
 	arctan(y/x) + pi "si" x < 0 "et" y >= 0,
-	arctan(y/x) + pi "si" x > 0 "et" y < 0,
-	arctan(y/x) + 2pi "si" x < 0 "et" y < 0,
+	arctan(y/x) + pi "si" x < 0 "et" y < 0,
+    arctan(y/x) + 2pi "si" x > 0 "et" y < 0,
+    pi/2 "si" x = 0 "et" y > 0,
+    3pi/2 "si" x = 0 "et" y < 0,
+    "indéfini" "si" x = y = 0,
 ) $
 $ z = z $
 
@@ -128,14 +131,14 @@ $ cases(x = r cos theta,
 
 On se place dans les coordonées polaires.
 
-On a la base du repère polaire $(arw(u_x), arw(u_y))$
+On a la base cartésienne fixe $(arw(u_x), arw(u_y))$
 
 On va prendre la base locale du point $M_P$.
 On pose $arw(u_r)$ le vecteur unitaire $hat(O M_P)$ et $arw(u_theta)$ son vecteur orthogonal unitaire (afin de former une base orthonormé), qu'on prendre dans le sens trigonométrique.
 
 $ cases(
-	u_r = arw(x) cos theta + arw(y) sin theta,
-	u_theta = - arw(x) sin theta + arw(y) cos theta
+	arw(u_r) = arw(u_x) cos theta + arw(u_y) sin theta,
+	arw(u_theta) = - arw(u_x) sin theta + arw(u_y) cos theta
 ) $
 
 #figcan({
@@ -186,7 +189,7 @@ $ cases(
 
 === Déplacement élémentaire
 
-- Pour passer de $x$ à $r + dif r$, le point $M$ s'est déplacé sur $O M_P$
+- Pour passer de $r$ à $r + dif r$, le point $M$ s'est déplacé sur $O M_P$
   de $dif r$ dans le sens de $u_r$, d'où un déplacement de $dif r arw(u_r)$
 - Pour passer de $z$ à $z + dif z$, le point $M$ subit une translation de $dif z arw(u_z)$
 - Pour passer de $theta$ à $theta + dif theta$, le point $M_P$ subit une rotation d'axe $(O, arw(z))$, donc:
@@ -239,7 +242,7 @@ On projete $M$ sur le plan $arw(x) arw(y)$ pour obtenir $M_P$
 
 On a:
 - $phi$ l'angle entre $arw(x)$ et $arw(O M_P)$, avec $phi in [0; 2pi[$
-- $theta$ l'angle entre $arw(z)$ et $arw(O M)$, avec $theta in [0; pi[$
+- $theta$ l'angle entre $arw(z)$ et $arw(O M)$, avec $theta in [0; pi]$
 
 #figcan({
 	import draw: *
@@ -404,8 +407,8 @@ Le vecteur orthogonal à $arw(u_r)$ et $arw(u_theta)$ est orthogonal au plan mé
 On a donc:
 $ arw(u) = cos phi arw(u_x) + sin phi arw(u_y) $
 $ arw(u_phi) = - sin phi arw(u_x) + cos phi arw(u_y) $
-$ arw(u_r) &= cos phi arw(u_z) + sin theta arw(u) \
-&= cos phi arw(u_z) + sin theta cos phi arw(u_x) + sin theta sin phi arw(u_y)
+$ arw(u_r) &= cos theta arw(u_z) + sin theta arw(u) \
+&= cos theta arw(u_z) + sin theta cos phi arw(u_x) + sin theta sin phi arw(u_y)
 $
 $ arw(u_theta) &= - sin theta arw(u_z) + cos theta arw(u) \
 &= - sin theta arw(u_z) + cos theta cos phi arw(u_x) + cos theta sin phi arw(u_y) $
@@ -431,7 +434,7 @@ $ dif tau = r^2 sin theta dif r dif theta dif phi $
 Et les surfaces perpendiculaires:
 - $dif S_r = r^2 sin theta dif theta dif phi$
 - $dif S_theta = r sin theta dif r dif phi$
-- $dif S_phi = r dif r dif phi$
+- $dif S_phi = r dif r dif theta$
 
 = Dérivée d'un vecteur unitaire tournant par rapport à son angle de rotation
 
@@ -492,12 +495,12 @@ Donc la dérivée d'un vecteur unitaire sera forcément orthogonal à ce vecteur
 
 == Base de Frenet
 
-#def[Base de Frenet]: Quatrième solution pour se repérer dans l'espace, liée à la trajectoire que l'on va suivre. \
+#def[Base de Frenet]: Quatrième solution pour se repérer dans l'espace, liée à la trajectoire que l'on va suivre, aux points réguliers où la courbure est non nulle. \
 On définit l'abscisse curviligne comme la distance sur la trajectoire que l'on suit. \
 On définit alors un vecteur unitaire $arw(u_t)$ qui va suivre la trajectoire, et un vecteur normal $arw(u_n)$ orthogonal à $arw(u_t)$.
 Le vecteur normal devera toujours pointer vers l'intérieur de la concavité de la courbe.
 
-Das le cas circulaire, on a donc $arw(u_t) = arw(u_theta)$ et $arw(u_n) = -arw(u_n)$
+Pour un cercle parcouru dans le sens trigonométrique, on a $arw(u_t) = arw(u_theta)$ et $arw(u_n) = -arw(u_r)$.
 
 #figcan({
 	import draw: *

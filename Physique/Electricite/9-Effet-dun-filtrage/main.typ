@@ -6,10 +6,9 @@
 #titleb[Effets du filtrage sur un signal]
 
 #warn[
-	Le filtrage est entièrement dépendant
-	de la linéarité des circuits utilisés.
+	La décomposition du filtrage harmonique par harmonique suppose un circuit linéaire et invariant dans le temps.
 
-	(Revoir Chapitre 5 - Circuits linéaires en régime continu)
+	(Revoir Chapitre 5 - Circuits linéaires en régime sinusoïdal forcé)
 ]
 
 = Décomposition harmonique
@@ -79,12 +78,12 @@ $ s_n (t) = 1/n sin(n t ) $
 
 Voir la #link("https://www.desmos.com/calculator/5d8drooit2")[version interactive].
 
-== Fonction périodique et série de Fourrier
+== Fonction périodique et série de Fourier
 
 #parachute[
-Si $f(t)$ est une fonction "plutôt régulière" de période $T$,
-on pourra toujours la décomposer
-en une somme infinie de sinusoïdes:
+Si $f(t)$ est une fonction de classe $C^1$ par morceaux et de période $T$,
+on peut la décomposer en une somme infinie de sinusoïdes.
+Cette somme vaut $f(t)$ aux points de continuité et la moyenne des limites latérales aux sauts :
 
 $ f(t) =
 a_0/2 + sum_(n=1)^(+oo) (a_n cos(n omega t) + b_n sin(n omega t))
@@ -97,11 +96,11 @@ a_n = 2/T integral_(t_0)^(t_0 + T) f(t) cos(n omega t) dif t \
 b_n = 2/T integral_(t_0)^(t_0 + T) f(t) sin(n omega t) dif t
 $
 
-On appelle cette décomposition la décomposition en série de Fourrier
+On appelle cette décomposition la décomposition en série de Fourier
 du signal.
 ]
 
-== Exemples de décomposition en série de Fourrier
+== Exemples de décomposition en série de Fourier
 
 === Signal créneau
 
@@ -109,7 +108,7 @@ du signal.
 
 == Analyse harmonique
 
-On utilise la décomposition en série de Fourrier
+On utilise la décomposition en série de Fourier
 pour analyser le signal.
 
 On distingue notemment:
@@ -122,8 +121,7 @@ Le coefficient $a_0/2$, c'est la  valeur moyenne du signal au cours du temps.
 
 On appelle la fréquence de la sinusoïde pour $n = 1$ la
 "fréquence fondamentale" du signal.
-C'est elle qui lui donne sa forme globale
-(et elle a la très grande majorité du temps la plus grande amplitude).
+Elle contribue à la forme globale du signal, mais une harmonique peut avoir une amplitude plus grande.
 
 Les harmoniques sont les composantes pour $n > 1$
 
@@ -132,7 +130,7 @@ Les harmoniques sont les composantes pour $n > 1$
 #def[Analyse harmonique]:
 détermination des fréquences présentes et des amplitudes
 correspondantes, autrement dit, détermination de la décomposition en 
-série de Fourrier.
+série de Fourier.
 
 = Analyse harmonique et circuits linéaires
 
@@ -140,8 +138,8 @@ série de Fourrier.
 
 Comme on ne s'intéresse qu'a des circuits linéaires
 (autrement dit, des circuits tels que $H(s_1 + s_2) = H(s_1) + H(s_2)$),
-pour *n'importe quel signal*, on peut:
-+ Le décomposer en série de Fourrier
+pour *un signal périodique régulier par morceaux*, en régime établi, on peut:
++ Le décomposer en série de Fourier
 + Déterminer la réponse du filtre pour chaque sinusoïdale
 + Refaire la somme des signaux en sortie  
 
@@ -155,7 +153,7 @@ Et ainsi obtenir la réponse du filtre pour ce signal.
 
 On regarde premièrement au diagramme de Bode en gain.
 Les harmoniques (les multiples de la fréquences fondamentale du signal)
-qui ne sont pas dans la bande passante du filtre sont coupés.
+qui ne sont pas dans la bande passante du filtre sont atténués de plus de 3 dB par rapport au gain maximal.
 
 === Cas de la composante continue
 

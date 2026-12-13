@@ -84,7 +84,7 @@ Donc:
 
   set-style(stroke: red)
   line((-1.8, 1.8), (1.8, -1.8))
-  content((2, -1.5), [Courbe $Q_c = Q_f$], anchor: "west")
+  content((2, -1.5), [Courbe $Q_c = -Q_f$], anchor: "west")
 
   content((-1, 1.4), [*1*])
   content((-2, 0.5), [*2*])
@@ -98,9 +98,9 @@ $ W + Q_c + Q_f = 0 <=> Q_c = - W - Q_f $
   $ cases(Q_C > 0, Q_F < 0, W > 0) $
   La machine reçoit de l'energie pour faire un transfert de la source chaude vers la source froide. La machine ne sert donc à rien.
 - Dans la zone *3*, on a:
-  $ cases(Q_C < 0, Q_F < 0, W > 0) <=> Q < 0 $
-  Pas intéressant car équivalent à une machine monotherme.
-- Dans la zone *1*, on a $W < 0$, donc $Q_c >= -Q_f$. C'est un moteur.
+  $ cases(Q_C < 0, Q_F < 0, W > 0) => Q < 0 $
+  Le travail reçu est dissipé en chaleur dans les deux sources, sans produire de travail utile.
+- Dans la zone *1*, on a $W < 0$, donc $Q_c > -Q_f$. C'est un moteur.
 - Dans la zone *4*, on a $W > 0$, $Q_F > 0$ et $Q_C < 0$. La machine reçoit
   un travail pour faire un transfert thermique de la source froide vers la source chaude (pour refroidir la source froide).
   La machine est donc un réfrigérateur ou une pompe à chaleur.
@@ -136,7 +136,7 @@ Une transformation isentropique (adiabatique et réversible) forme une droite ve
   line((2, 0.5), (2, 2))
 })
 
-Cas d'une transformation isochore, avec un gaz parfait:
+Cas d'une transformation isochore, avec un gaz parfait à $C_V$ constant:
 $ dif U = C_V dif T = T dif S - P dif V $
 $ dif S = C_V (dif T)/T + P/T dif V = C_V (dif T)/T + n R (dif V)/V $
 $ Delta S = C_V ln (T_F/T_i) + n R ln (V_f/V_i) $
@@ -155,7 +155,7 @@ La courbe aura donc une allure exponentielle:
   catmull((0.5, 0.5), (1, 0.6), (2, 1.3), (3, 2.5))
 })
 
-Dans le cas d'une transformation isobare avec un gaz parfait:
+Dans le cas d'une transformation isobare avec un gaz parfait à $C_P$ constant:
 $ dif H = C_P dif T = T dif S + V dif P $
 $ dif S = C_P (dif T)/T - V/T dif P $
 $ dif S = C_P (dif T)/T - n R (dif P)/P $
@@ -221,8 +221,7 @@ $ Q_F <= - T_F/T_C Q_C < 0 => Q_F < 0 $
 == Efficacité / Rendement
 
 La grosse différence entre les moteurs et les autres machines thermiques, c'est que le rendement d'un moteur sera toujours inférieur à $1$.
-Les pompes à chaleur et les réfrigérateurs permettent eux un
-rendement supérieur à $1$ (le travail est utilisé pour transférer la chaleur)
+Pour les pompes à chaleur et les réfrigérateurs, le coefficient de performance peut dépasser $1$ (le travail sert à transférer de la chaleur).
 
 On définit le rendement par:
 $ r = "grandeur utile"/"grandeur coûteuse" $
@@ -260,7 +259,7 @@ maximal obtenable avec un moteur:
 
 == Cycle de Carnot
 
-On étudie un gaz parfait.
+On étudie un gaz parfait à $gamma$ constant sur un cycle réversible.
 
 On pose le cycle suivant, avec
 deux transformations isothermes (avec $P V = "constante"$)
@@ -293,7 +292,7 @@ On veut calculer le travail et le transfert thermique pour chacune
 des transformations, afin de calculer le rendement de ce cycle:
 - Pour les transformations isothermes,
   $ Delta U = Q + W = 0 " par 1"^"ere" "loi de joule" $
-  $ W = - n R T ln (V_"f")/V_"i" $
+  $ W = - n R T ln (V_"f"/V_"i") $
   - Pour la transformation à température chaude:
     $ W = - n R T_C ln (V_B/V_A) $
     $ => Q_C = n R T_C ln (V_B/V_A) $
@@ -358,7 +357,7 @@ $ e = 1 - a^(1-gamma) $
 Le cycle de Rochas/Otto est celui sur lequel sont basés
 les moteurs thermiques à essence.
 
-=== Le cycle Desiel
+=== Le cycle Diesel
 
 #figcan({
   import draw: *
@@ -379,7 +378,7 @@ les moteurs thermiques à essence.
   content((3, -0.5), $V_A$)
 })
 
-Le cycle de __ est celui sur lequel sont basés les moteurs thermiques
+Le cycle de Diesel est celui sur lequel sont basés les moteurs thermiques
 diesel.
 
 On pose:
@@ -405,7 +404,7 @@ $ e = 1 - (alpha^(-gamma) - beta^(-gamma))/(gamma  (alpha^(-1) - beta^(-1))) $
 })
 
 $ a = P_max/P_min $
-$ e = 1 - a^((-1 - gamma)/gamma) $
+$ e = 1 - a^((1 - gamma)/gamma) $
 
 === Le cycle de Stirling (qu'on fera en TP)
 
@@ -424,7 +423,7 @@ $ e = 1 - a^((-1 - gamma)/gamma) $
   content((1.5, 0.5), $T_F$)
 })
 
-Il possède le même rendement que le cycle de Carnot:
+Avec des transformations réversibles et une régénération parfaite, il possède le même rendement que le cycle de Carnot:
 $ e = 1 - T_F/T_C = e_C $
 
 = Machines frigorifiques
@@ -491,7 +490,7 @@ Par le premier principe:
 $ W + Q_C + Q_F = 0 $
 $ => W = - Q_C - Q_F $
 Alors:
-$ e = Q_C/W = Q_C/(-Q_C-Q_F) = 1/(1+(Q_F/Q_C)) $
+$ e = -Q_C/W = (-Q_C)/(-Q_C-Q_F) = 1/(1+(Q_F/Q_C)) $
 
 Par le second principe:
 $ Q_F/T_F + Q_C/T_C <= 0 $
@@ -519,7 +518,7 @@ align(center, table(
   $approx 90 "%"$, [Entre $15$ et $36$ %],
   [Centrale thermique], [Eau, $300 "K"$],
   [Au plus $600 "K"$], $approx 50 "%"$, [Entre 30 et 40 %],
-  [Réfregirateur], [$-15 degree "C"$],$20 degree "C"$,[5],[Environ 2],
+  [Réfrigérateur], [$-15 degree "C"$], $20 degree "C"$, [7,4], [Environ 2]
   [Pompe à chaleur], [$7 degree "C"$], [$35 degree "C"$],
   $11$, [Entre 3 et 5]
 ))
@@ -576,8 +575,8 @@ Rochas/Otto:
 #figcan({
   import draw: *
 
-  arrow((0, 0), (4, 0), tip: $P$)
-  arrow((0, 0), (0, 4), tip: $V$)
+  arrow((0, 0), (4, 0), tip: $V$)
+  arrow((0, 0), (0, 4), tip: $P$)
 
   bezier-through((1, 3), (2, 2.3), (3, 2))
   line((3, 2), (3, 0.5))
@@ -603,8 +602,8 @@ correspondant à la phase d'admission et d'éjection:
 #figcan({
   import draw: *
 
-  arrow((0, 0), (4, 0), tip: $P$)
-  arrow((0, 0), (0, 4), tip: $V$)
+  arrow((0, 0), (4, 0), tip: $V$)
+  arrow((0, 0), (0, 4), tip: $P$)
 
   bezier-through((1, 3), (2, 2.3), (3, 2), mark: (end: "straight"))
   line((3, 2), (3, 0.5), mark: (end: "straight"))
@@ -624,8 +623,8 @@ Ou, dans la vrai vie:
 #figcan({
   import draw: *
 
-  arrow((0, 0), (4, 0), tip: $P$)
-  arrow((0, 0), (0, 4), tip: $V$)
+  arrow((0, 0), (4, 0), tip: $V$)
+  arrow((0, 0), (0, 4), tip: $P$)
 
   // bezier-through((1, 3), (2, 2.3), (3, 2), mark: (end: "straight"))
   // line((3, 2), (3, 0.5), mark: (end: "straight"))
@@ -655,7 +654,7 @@ Les étapes d'un réfrigérateur sont:
 + Vaporisation à pression et température constante $B C$ en recevant $Q_F$,
   de source froide (contenu du réfrigérateur)
 + Compression calorifugée $C D$
-+ Évolution isotherme et isobare dans condenseur cédant $Q_C$ à source
++ Condensation isotherme et isobare dans le condenseur, cédant $-Q_C$ à la source
   chaude (air de la pièce)
 
 #figure(image("diag_frigo.png", width: 60%))
@@ -664,7 +663,7 @@ Les étapes d'un réfrigérateur sont:
 
 Exercice: caluler l'efficacité.
 
-==  Machine de Sterling
+==  Machine de Stirling
 
 (On verra en TP)
 

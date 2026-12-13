@@ -10,8 +10,8 @@ Poser les chiffres significatifs.
 
 Les chiffres significatifs *doivent* être cohérents avec les incertitudes:
 - $15 plus.minus 1$ cm: OK
-- $15.0 plus.minus 1$ cm: Faux, le $.0$ implique une précision de $plus.minus 0.1$, donc problème de cohérence.
-- $15.450 <=> 15.45 plus.minus 0.001$
+- $15.0 plus.minus 1$ cm: Faux, le dernier chiffre de $15.0$ est au dixième alors que l'incertitude est à l'unité, donc problème de cohérence.
+- $15.450 plus.minus 0.001$ : les deux valeurs sont données au millième.
 
 Si la valeur obtenue est dans une borne d'incertitude, on arrondi:
 - On trouve la valeur $15.5$, mais on sait que notre précision est de 1 cm, on arrondi: 
@@ -35,5 +35,5 @@ Donc: connaître la précision des instruments
 On pose la formule, puis on remplace les valeures dedans.
 
 #figure(box(stroke: black, inset: 10pt,
-$ arrow(f) = 1 / (4 pi epsilon_0) (q_1 q_2) / (M_1 M_2^3) arrow(M_1 M_2) $
+$ arrow(f) = 1 / (4 pi epsilon_0) (q_1 q_2) / (M_1 M_2)^3 arrow(M_1 M_2) $
 ))

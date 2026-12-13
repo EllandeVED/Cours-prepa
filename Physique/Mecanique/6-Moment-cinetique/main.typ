@@ -55,7 +55,7 @@ On définit le moment cinétique par-rapport à l'axe $axe$ par:
 $ L_(axe ref) (M) = arw(L_(O ref)) (M) dot arw(u_axe) $
 
 #note[
-  Le point $O$ peut-être choisi arbitrairement.
+  Le point $O$ peut-être choisi arbitrairement sur l'axe.
   Démonstration en reprenant l'expression précedente avec $O'$ un autre point de $axe$:
   $ arw(L_(O' ref)) (M) dot arw(u_axe)
   &= (underbrace(arw(O' O) and m arw(v_ref), "perpendiculaire à" arw(u_Delta)) + arw(L_(O ref)) (M)) dot arw(u_axe) \
@@ -83,7 +83,7 @@ $ arw(L_(O ref)) (M) &= arw(O M) and m arw(v_ref) (M) \
 $
 
 On en déduit le moment cinétique par-rapport à l'axe $axe = (O_z)$
-$ arw(L_(axe ref)) (M) = m R^2 dot(theta) $
+$ L_(axe ref) (M) = m R^2 dot(theta) $
 
 == Cas général
 
@@ -219,7 +219,7 @@ Donc le moment cinétique est constant si:
 - La somme des forces est nulle
 - Que $arw(O M)$ et $arw(F)$ soient colinéaires.
 Dans ce dernier cas, on parle de *force centrale*, quand la force totale
-$arw(F)$ est toujours dirigée vers un point fixe $O$.
+$arw(F)$ est portée par la droite reliant $M$ au point fixe $O$.
 
 == Mouvement plan
 
@@ -258,7 +258,7 @@ et passant par $O$
   import draw: *
 
   arrow((-4, 0), (4, 0), tip: $x$)
-  arrow((0, -2), (0, 2), tip: $x$)
+  arrow((0, -2), (0, 2), tip: $y$)
 
   point((2, 1), value: $M$, name: "M")
   cetz.angle.angle((0, 0), (1, 0), "M")
@@ -362,7 +362,7 @@ $
 - Deuxième façon, par projection:
   $ m arw(g) = m g cos theta arw(u_r) - m g sin theta arw(u_theta) $
   $ arw(O M) = l arw(u_r) $
-  $ arw(O M) and m arw(g) &= l arw(u_r) (m g cos theta arw(u_r) - m g sin theta arw(u_theta)) \
+  $ arw(O M) and m arw(g) &= l arw(u_r) and (m g cos theta arw(u_r) - m g sin theta arw(u_theta)) \
 &= - l m g sin theta arw(u_z) 
 $
 - Troisième façon, par bras de levier:
@@ -391,9 +391,9 @@ $
   $ arw(O M) and m arw(g) = - l m g sin(theta) arw(u_z) $
  
 On se retrouve donc avec:
-$ (dif momcin (M))/(dif t) = (dif (m l^2 dot(theta)))/(dif t) 
+$ (dif L_((O z) ref))/(dif t) = (dif (m l^2 dot(theta)))/(dif t)
 = -l m g sin(theta) \
 <=> m l^2 diaer(theta) = - l m g sin(theta) \
-<=> l diaer(theta) + g sin(theta)
+<=> l diaer(theta) + g sin(theta) = 0
 $
 

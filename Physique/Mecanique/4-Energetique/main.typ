@@ -13,7 +13,7 @@ auquel on applique une force $arw(F)$,
 et qui est animé d'une vitesse $arw(v)_(\/cal(R)) (M)$
 
 On a un déplacement élémentaire:
-$ dif arw(O M) = lim_(dif t -> 0) arw(M (t) M(t + dif t)) $
+$ dif arw(O M) = arw(v)_(\/cal(R))(M) dif t $
 
 == Puissance d'une force
 
@@ -33,10 +33,8 @@ On perd de l'information.
 
 == Travail élémentaire
 
-On sait que la puissance est une énérgie 
-appliquée pendant un certain temps:
-
-$ cal(P) = "énérgie"/"temps" $
+La puissance instantanée est le travail transféré par unité de temps :
+$ cal(P) = (delta W)/(dif t) $
 $ "travail" = "grandeur énergétique" $
 
 #warn[Le travail dépend du chemin suivi.]
@@ -45,7 +43,7 @@ On pose le travail élémentaire (infinitésimal):
 $ delta W = cal(P) dif t $
 
 Ainsi que le travail intégral:
-$ W = cal(P) Delta t $
+$ W = integral_(t_1)^(t_2) cal(P)(t) dif t quad (= cal(P) Delta t "si la puissance est constante") $
 
 On utilise pas les même variables selon les situations:
 
@@ -97,7 +95,7 @@ $ E_(c \/cal(R)) (M) = 1/2 m v_(\/cal(R))^2 (M)
 = 1/2 m arw(v)_(\/cal(R)) dot arw(v)_(\/cal(R))
 $
 
-L'énergie cinétique dépend du point où on se place. \
+L'énergie cinétique dépend de la vitesse dans le référentiel choisi. \
 Dès lors que l'on connait la vitesse en des point $M_1$ et $M_2$, 
 on peut calculer l'énergie cinétique en ces points.
 
@@ -134,7 +132,7 @@ Pour passer de la forme (i) à la forme (ii), on fait un calcul d'intégral.
 
 On a, pour la forme (i):
 $ dif E_c = m arw(v)_ref (M) dot dif arw(v)_ref (M) $
-D'après le principe fondamental, la quantité de mouvement est égal à
+D'après le principe fondamental, la dérivée de la quantité de mouvement est égale à
 la somme des forces:
 $ m arw(a)_ref (M) = sum_i arw(f)_i $
 D'où:
@@ -142,7 +140,7 @@ $ m dif arw(v)_ref (M) = ( sum_i arw(f)_i ) dif t $
 Ainsi, on substitue $m dif arw(v)_ref (M)$:
 $ dif E_c = arw(v)_ref (M) dot (sum_i arw(f)_i) dif t $
 On rentre le $dif t$ dans la vitesse:
-$ dif E_c = sum_i arw(f)_i dif arw(O M) $
+$ dif E_c = sum_i arw(f)_i dot dif arw(O M) $
 #resultb[ $ dif E_c = sum_i delta W (arw(f)_i) $ ]
 
 #pagebreak()
@@ -175,7 +173,7 @@ Soit:
 
 #note[
 	Dans un système à un degré de liberté,
-	le théorème de l'énergie cinétique ne perd aucune information.
+	l'équation du mouvement se retrouve en divisant par la vitesse là où elle est non nulle.
 ]
 
 == Exemples
@@ -199,20 +197,20 @@ On a que le poids est orthogonal au mouvement,
 et que $arw(R_N)$ est orthogonal au mouvement
 
 On calcul le travail:
-$ delta W &= arw(F) dif arw(O M) \
+$ delta W &= arw(F) dot dif arw(O M) \
 &= - F_0 arw(u_x) dot dif x arw(u_x) $
 
 $ delta W &= - F_0 dif x $ 
-$ W &= - integral_0^(M_0) F_o dif x \
+$ W &= - integral_0^D F_0 dif x \
 &= - F_0 O M_0 \
 &= - F_0 D
 $
 
 3.
 On applique le théorème de l'énergie cinétique:
-$ Delta E C = 1/2 m v_f^2 - 1/2 m v_i^2 = - 1/2 m v_0^2 $
+$ Delta E_c = 1/2 m v_f^2 - 1/2 m v_i^2 = - 1/2 m v_0^2 $
 
-$ Delta E C = W(m arw(g)) + W(arw(R_N)) + W(arw(F)) $
+$ Delta E_c = W(m arw(g)) + W(arw(R_N)) + W(arw(F)) $
 $ -1/2 m v_0 ^2 = - F_0 D $
 $ v_0 = sqrt((2 F_0 D)/(m)) approx 0.27 " "upright(m dot s^(-1) ) $
 
@@ -265,7 +263,7 @@ On établit l'équation différentielle du mouvement:
   On applique le théorème de l'énergie cinétique:
   $ dif E_c = sum_i delta W (arw(f)_i) $
   On intègre:
-  $ Delta E_c = sum_i W (arw(f)_I) $
+  $ Delta E_c = sum_i W (arw(f)_i) $
   
   De plus, $E_c = 1/2 m v^2$
   On se place en coordonées polaires:
@@ -289,10 +287,10 @@ On établit l'équation différentielle du mouvement:
   &= m g a sin theta dif theta $
   $ a diaer(theta) = g sin theta $
   D'où:
-  #resultb[$ diaer(theta - g/a sin theta = 0) $]
+  #resultb[$ diaer(theta) - g/a sin theta = 0 $]
   
   On peut alternativement passer par la forme intégrale:
-  $ E_c (t) - E_c (0) &= W (m arw(g) + W (arw(R_N)) \
+  $ E_c (t) - E_c (0) &= W (m arw(g)) + W (arw(R_N)) \
   &= integral_0^t m g a sin theta underbrace(dot(theta), (dif theta)/(dif t)) dif t \
   &= integral_(theta(0))^(theta(t) = theta) m g a sin theta dif theta \
   &= m g a [- cos theta]_0^theta \
@@ -303,7 +301,7 @@ On établit l'équation différentielle du mouvement:
   $ E_c (t) - E_c (0) &= 1/2 m a^2 dot(theta)^2 -
   1/2 m a^2 underbrace(dot(theta)^2 (0), =0) $
   Donc:
-  $ 1/2  a^2 dot(theta)^2 = m g a (1 - cos theta) $
+  $ 1/2 m a^2 dot(theta)^2 = m g a (1 - cos theta) $
   On dérive:
   $ 1/2 m a^2 2 dot(theta) diaer(theta) = m g a sin theta dot(theta) $
   $ dot(theta) ( a diaer(theta) - g sin theta) = 0 $
@@ -336,7 +334,7 @@ On a $m g != 0$, donc on veut:
 $ 3 cos theta - 2 = 0 <=> cos theta = 2/3 $
 $ theta = arccos(2/3) approx 48 degree $
 
-Après décollage, il y a un mouvement de chute libre uniforme.
+Après décollage, il y a un mouvement de chute libre à accélération constante.
 
 #pagebreak()
 
@@ -360,7 +358,7 @@ $ dif E_c = - dif E_p <=> dif (E_c + E_p) = 0 $
 Donc:
 $ E_c + E_p = "constante" $
 
-L'énergie totale d'un système est conservée.
+L'énergie mécanique est alors conservée.
 
 On appelle énergie mécanique la somme des énergies cinétiques et de potentiel. 
 
@@ -381,7 +379,7 @@ Donc $dif E_m != 0 $ dans la majorité des cas.
 
 == Notion de gradient
 
-Un gradient est une fonction scalaire $f$ de l'espace.
+Le gradient d'une fonction scalaire $f$ de l'espace est un champ vectoriel.
 Par exemple:
 $ f(x, y, z) = ..., f(r, theta, z) = ..., f(r, theta, phi) = ... $
 
@@ -396,7 +394,7 @@ On va se placer dans différents systèmes de coordonées:
 
 Avec $f(x, y, z)$:
 
-$ diff f = 
+$ dif f =
 ((diff f)/(diff x))_(y,z) dif x 
 + ((diff f)/(diff y))_(x,z) dif y
 + ((diff f)/(diff z))_(x,y) dif z
@@ -414,7 +412,7 @@ $ grad f(M) = (diff f)/(diff x) arw(u_x) + (diff f)/(diff y) arw(u_y) + (diff f)
 === Cylindriques
 
 Avec $f(r, theta, z)$
-$ diff f = (diff f)/(diff r) dif r + (dif f)/(dif theta) dif theta
+$ dif f = (diff f)/(diff r) dif r + (dif f)/(dif theta) dif theta
 + (diff f)/(diff z) dif z
 $
 
@@ -425,13 +423,13 @@ $ dif arw(O M) = dif r arw(u_r) + r dif theta arw(u_theta)
 $
 
 On identifie:
-$ grad f = (diff f)/(diff r) arw(r)
+$ grad f = (diff f)/(diff r) arw(u_r)
 + 1/r (diff f)/(diff theta) arw(u_theta)
 + (diff f)/(diff z) arw(u_z)
 $
 
 === Sphériques
-$ diff f = (diff f)/(diff r) dif r
+$ dif f = (diff f)/(diff r) dif r
 + (diff f)/(diff theta) dif theta
 + (diff f)/(diff phi) dif phi
 $
@@ -442,14 +440,14 @@ $ grad f = (grad f)_r arw(u_r)
 $
 
 $ dif arw(O M) = dif r arw(u_r) 
-+ r dif phi arw(u_phi)
-+ r sin(theta) dif theta arw(u_theta)
++ r dif theta arw(u_theta)
++ r sin(theta) dif phi arw(u_phi)
 $
 
 D'où:
 $ grad f = (diff f)/(diff r) arw(u_r)
-+ 1/r (diff f)/(diff phi) arw(u_phi)
-+ 1/(r sin theta) (diff f)/(diff theta) arw(u_theta)
++ 1/r (diff f)/(diff theta) arw(u_theta)
++ 1/(r sin theta) (diff f)/(diff phi) arw(u_phi)
 $
 
 #pagebreak()
@@ -477,7 +475,7 @@ Donc, par identification:
 #tip[
 	Pour montrer qu'une force est conservative, 
 	on montrera que le travail $delta W$ a la forme
-	$- dif (...)$ ou $- grad (...)$, avec $dif$ l'opérateur différentiel
+	$- dif (...)$, ou la force $arw(f)$ sous la forme $- grad (...)$, avec $dif$ l'opérateur différentiel
 	et $grad$ le gradient.
 ]
 
@@ -553,17 +551,17 @@ $ E_p &= 1/2 k x^2 + C \
 === Forces newtoniennes
 
 On appelle force newtonienne une force $arw(f)$ qui est:
-- Centrale, c'est à dire toujours dirigée vers l'origine $O$
+- Centrale, c'est à dire toujours portée par la droite reliant le point à l'origine $O$
   (on utilisera donc les coordonnées sphériques)
 - Inversement proportionnelle au carré de la distance: $ arw(f) = K/r^2 arw(u_r) $
   Avec $K$ une constante (dans le cadre du mouvement, mais elle peut changer entre les objets).
 
 La gravitation ($K = -G m_1 m_2$) et 
-l'électromagnétisme quand les charges sont de signe différents ($K = 1/(4 pi epsilon_0) q_1 q_2$ négatif) sont des forces newtoniennes.
+la force électrostatique entre deux charges ponctuelles ($K = 1/(4 pi epsilon_0) q_1 q_2$) sont des forces newtoniennes.
 
 On pose le travail:
 $ delta W &= arw(f) dot dif arw(O M) \
-&= K/r^2 arw(u_r) dot (dif r arw(u_r) + r dif theta arw(u_theta) + r sin theta dif phi arw(u_theta)) \
+&= K/r^2 arw(u_r) dot (dif r arw(u_r) + r dif theta arw(u_theta) + r sin theta dif phi arw(u_phi)) \
 &= K/r^2 dif r \
 &= - dif (K/r)
 $
@@ -581,7 +579,7 @@ $ delta W &= arw(f) dot dif arw(O M) \
 &= - lambda arw(v) dot arw(v) dif t "  (rappel: " dif arw(O M) = arw(v) dif t ")"\
 &= - lambda v^2 dif t $
 
-On a une dépendance temporelle claire: on ne pourra jamais l'exprimer sous la forme d'une énergie potentielle (qui ne dépend que de l'espace)
+Le travail dépend de la vitesse le long du trajet. Il ne se déduit donc pas de la différence d'un potentiel de position.
 
 La force de frottement fluide est donc non conservative.
 
@@ -625,8 +623,8 @@ $dif arw(O M)$ n'aura pas la même expression selon le chemin suivi. \
   on separe le chemin en deux:
   $ W = W_(A B) + W_(B C) $
   Pour le chemin $A B$:
-  $ dif arw(O M) = - dif r arw(u_r) $
-  $ delta W_(A B) = - r^2 c^2 arw(u_theta) dot dif r arw(u_r) = 0 $
+  $ dif arw(O M) = dif r arw(u_r) $
+  $ delta W_(A B) = r^2 c^2 arw(u_theta) dot dif r arw(u_r) = 0 $
   $ W_(A B) = 0 $
   De même pour le chemin $B C$:
   $ dif arw(O M) = dif r arw(u_r) $
@@ -637,7 +635,7 @@ Donc la force $arw(F)$ est évidemment non conservative.
 
 Si on change le champ force à $arw(F) = r^2 c^2 arw(u_r)$,
 on a, pour tout chemin:
-$ delta W &= arw(F) dif arw(O M) \
+$ delta W &= arw(F) dot dif arw(O M) \
 &= r^2 c^2 arw(u_r) dot (dif r arw(u_r) + r dif theta arw(u_theta)) \
 &= r^2 c^2 dif r \
 &= - dif (-1/3 c^2 r^3) $
@@ -658,9 +656,8 @@ toute l'énergie conservative.
 
 == Conservation ou non conservation de l'énergie mécanique
 
-L'énergie mécanique se conservera que si l'on est uniquement face
-à des forces conservatives, et elle ne sera modifiée que par les forces
-non conservatives.
+L'énergie mécanique peut être modifiée par les forces non conservatives.
+Elle se conserve si le travail total de ces forces est nul, en particulier si l'on est uniquement face à des forces conservatives.
 
 == Théorème de l'énergie mécanique
 
@@ -731,9 +728,9 @@ On supposera dans cette partie que l'énergie mécanique est constante.
 On sait l'énergie mécanique est définie par:
 $ E_m = E_p + E_c <=> E_c = E_m - E_p $
 
-Or, l'énergie cinétique est toujours positive:
+Or, l'énergie cinétique est positive ou nulle:
 $ E_c = 1/2 m v^2 >= 0 $
-Donc l'énergie mécanique est toujours plus grande que
+Donc l'énergie mécanique est supérieure ou égale à
 l'énergie potentielle.
 $ E_m - E_p >= 0 $
 #resultb[$ E_m >= E_p $]
@@ -743,7 +740,7 @@ $ E_m - E_p >= 0 $
 Supposons que l'on a trouvé une expression $E_p (M)$ de
 l'énergie potentielle.
 Si on obtient une valeur $E_m$ de l'énergie mécanique (par exemple, avec une position et une vitesse initiale), on sait que
-cette énergie va rester constante, et on sait que
+cette énergie reste constante si le travail total des forces non conservatives est nul, et on sait que
 $E_m >= E_p$ est toujours vérifié.
 
 Cela permet de conclure que tout les points $M$ tels que
@@ -811,9 +808,9 @@ Donc $x_0$ est une position d'équilibre *potentielle* si,
 })
 
 On dit qu'un équilibre est #def[stable] si,
-quand on s'en écarte un peu, on y revient.
+après une petite perturbation de la position et de la vitesse, le mouvement reste proche de l'équilibre.
 
-On a $arw(f) = - grad(E_p) = - dif (E_p)$.
+On a $arw(f) = - grad(E_p) = - (dif E_p)/(dif x) arw(u_x)$.
 
 #let smallo(under) = $limits(o)_under$
 #let smalloat(x0, pow) = $smallo(x -> x0) ((x - x0)^pow)$
@@ -827,9 +824,9 @@ $ E_p (x) &= E_p (x_0) + (dif E_p)/(dif x) (x_0) (x - x_0)
 + smalloat(x_0, 2)
 $
 On dérive le DL:
-$ (dif E_p)/(dif x) = (dif^2 E_p)/(dif x) (x_0) (x - x_0)
+$ (dif E_p)/(dif x) = (dif^2 E_p)/(dif x^2) (x_0) (x - x_0)
 + smalloat(x_0, 1) $
-$ arw(f) = - (dif^2 E_p)/(dif x^2) (x_0) (x - x_0) arw(u_x) $
+$ arw(f) approx - (dif^2 E_p)/(dif x^2) (x_0) (x - x_0) arw(u_x) $
 
 Donc, si $x$ se déplace un peu par-rapport à $x_0$:
 #figcan({
@@ -863,14 +860,14 @@ On est donc sur un équilibre #def[stable] si:
 
 + $E_0$ a la dimension d'une énergie
 + Une position d'équilibre est obtenue si la somme des forces est nulle,
-  or $arw(f) = - dif (E_p)$, donc quand $(dif E_p)/(dif theta) = 0$,
+  or $arw(f) = - grad E_p$, donc quand $(dif E_p)/(dif theta) = 0$,
   donc:
   $ E_0 + m g R sin theta = 0 $
   On a:
   $ -1 <= sin theta <= 1 $
   $ E_0 - m g R <= (dif E_p)/(dif theta) <= E_0 + m g R $
   Donc $(dif E_p)/(dif theta)$ ne peut s'annuler que si
-  $E_0 <= m g R $
+  $abs(E_0) <= m g R $
 + On cherche les points d'annulation en $theta$. On a:
   $ sin theta = - E_0 / (m g R) $
   $ theta = arcsin( - E_0 / (m g R)) $
@@ -881,13 +878,13 @@ On est donc sur un équilibre #def[stable] si:
   On a:
   $ (dif^2 E_p)/(dif theta^2) (theta_1) 
   &= m g R cos (arcsin(E_0 / (m g R))) \
-  &= m g R sqrt(1 - underbrace((E_0/(m g R))^2, < 1))
+  &= m g R sqrt(1 - underbrace((E_0/(m g R))^2, <= 1))
   $
-  Donc $theta_1$ est un équilibre stable. À l'inverse:
+  Si $abs(E_0) < m g R$, $theta_1$ est un équilibre stable. À l'inverse:
   $ (dif^2 E_p)/(dif theta^2) (theta_2) 
   &= - m g R sqrt(1 - (E_0/(m g R))^2)
   $ 
-  Donc $theta_2$ est un équilibre instable.
+  Donc $theta_2$ est instable. Pour $abs(E_0)=m g R$, les deux positions coïncident et le potentiel n'a pas d'extremum : l'équilibre est instable.
 
 = Oscillateurs harmoniques
 
@@ -896,17 +893,17 @@ On est donc sur un équilibre #def[stable] si:
 On a déjà obtenu des oscillateurs harmoniques en mécanique
 dans au moins trois situations:
 - les ressorts (horizontaux et verticaux)
-- les pendules
+- les pendules aux petits angles
 
 On regarde le cas où on se place au voisinnage d'une position d'équilibre stable.
 
 On arrive à dire que la résultante des forces qui s'exercent est:
-$ arw(f) = - (dif^2 E_p)/(dif x^2) (x_0) (x - x_0) arw(u_x) $
+$ arw(f) approx - (dif^2 E_p)/(dif x^2) (x_0) (x - x_0) arw(u_x) $
 
 $arw(f)$ est la force qui s'exerce au voisinnage de la position
 d'équilibre, avec $x_0$ la position d'équilibre.
 
-Comme cette position d'équilibre est stable, on a:
+On suppose l'équilibre stable et non dégénéré, donc:
 $ (dif^2 E_p)/(dif x^2) (x_0) > 0 $
 
 On fait un bilan des forces:

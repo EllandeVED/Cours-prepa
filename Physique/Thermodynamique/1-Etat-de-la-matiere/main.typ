@@ -25,7 +25,7 @@ en utilisant l'outil statistique.
 == Équilibre thermodynamique
 
 #def[Équilibre thermodynamique]:
-un système où les variables macroscopique restent constantes.
+un système où les variables macroscopique restent constantes et où il n'existe aucun flux macroscopique dissipatif.
 On autorise un mouvement désordonné des particules elles même.
 (Il n'y a pas de mouvement d'ensemble).
 
@@ -44,7 +44,7 @@ Par exemple:
 
 On parle de variable d'état *extensive* si elle est
 proportionelle à la quantité de matière dans le système.
-Sinon, on parle de variable *intensive*.
+Une variable *intensive* est indépendante de la taille du système.
 
 #tip[On peut souvent parler de valeur extensive $V$ si en coupant 
 un système $Sigma$ en sous-systèmes $(Sigma_n)$, on peut obtenir la 
@@ -60,7 +60,7 @@ On a deux catégories de variables intensives:
   deux grandeurs extensives au pif et en faisant le rapport des deux.
   C'est une grandeur intensive fabriquées.
 
-#tip[La propriété d'extensif ou d'intrinsèque doit correspondre 
+#tip[La propriété d'extensif ou d'intensif doit correspondre
 des deux cotés d'une égalité.]
 
 == Phase
@@ -70,11 +70,9 @@ caractéristiques qualitatives partout
 des caractéristique quantitatives
 décritent par des fonctions continues de l'espace.
 
-Une phase est dîte homogène si il n'y a pas
-de changements brusques de paramètres intensifs.
-Sinon, le système est hétérogène, et
-on observera alors une interface entre les deux phases
-d'un système.
+Une phase est dite homogène si ses paramètres intensifs sont uniformes.
+Une phase peut aussi présenter un gradient continu, sans interface.
+Un changement brusque de propriétés peut marquer une interface entre deux phases du système.
 
 == Équation d'état
 
@@ -155,11 +153,11 @@ L'unité de température officielle, c'est le kelvin K.
 == Échelles centésimales linéaires
 
 Pour une grandeur thermométrique $g$,
-on peut définir une échelle centimétrique
+on peut définir une échelle centésimale
 en prenant deux points de référence
 (par exemple, le gel et l'ébullition de l'eau)
 $g_0$ et $g_100$, et en posant:
-$ g = (g_100 - g)/100 t + g_0 $
+$ g = (g_100 - g_0)/100 t + g_0 $
 $ t = 100 (g - g_0)/(g_100 - g_0) $
 
 = Étude expérimentale du gaz parfait
@@ -173,7 +171,7 @@ Quelques unités de pression:
 - Le pascal (Pa)
 - Le bar: $1 "bar" = 10^5 "Pa"$
 - L'atmosphère: $1 "atm" = 101325 "Pa"$
-- Le millimètre de mercure: $1 "mmhG" = 1/760 "atm"$
+- Le millimètre de mercure: $1 "mmHg" approx 1/760 "atm"$
 
 == Définition expérimentale du gaz parfait
 
@@ -198,7 +196,7 @@ Dire qu'un gaz est parfait ne marche donc que dans le cadre des pressions
 - Pour différents gaz parfaits, à $P$ constante, le rapport des 
   volumes à deux températures différentes est indépendant du gaz. 
 
-- Pour différents gaz parfaits, le rapport des pressions
+- Pour différents gaz parfaits, à volume constant, le rapport des pressions
   à deux températures différentes est indépendant du gaz.
 
 - Le produit $P V$ à une température $T$ fixée est proportionnel
@@ -226,7 +224,7 @@ On peut ainsi définir des rapports relatifs entre température.
 Ici, on a:
 $ (A_T_1)/(A_T_2) = T_1/T_2 "et" (A_T_2)/(A_T_3) = T_2/T_3 $
 
-On prend le point triple de l'eau comme origine des 
+Historiquement, on prenait le point triple de l'eau comme origine des
 rapports ($O = 273.16 " ""K"$).
 
 == Mesure des températures
@@ -243,8 +241,7 @@ est une sphère parfaite et ponctuelle, que les interactions
 entre les particules sont négligeables
 (d'où le fait que l'approximation ne marche que si les pressions sont faibles).
 
-Les seules intéractions qu'on considère, c'est les collisions des
-particules sur les parois du contenant du gaz.
+Dans le modèle cinétique, les collisions avec les parois et entre particules sont supposées élastiques.
 
 == Pression cinétique
 
@@ -290,8 +287,8 @@ Pour calculer la variation de la quantitée de mouvement,
 on distingue deux phases:
 - La phase d'adsorption, où la vitesse va de $arw(v)$ à $arw(0)$,
   donc $Delta arw(p_a) = m (arw(0) - arw(v)) = - m arw(v)$
-- La phase de désorption où la vitesse va de $arw(v)$ à $arw(0)$,
-  donc $Delta arw(p_d) = m (arw(v) - arw(0)) = m arw(v)$
+- La phase de désorption où la vitesse va de $arw(0)$ à la vitesse sortante $arw(v')$,
+  donc $Delta arw(p_d) = m arw(v')$
 
 === Calcul du nombre de particules ayant une vitesse $arw(v)$ arrivant pendant $dif t$ sur la surface élémentaire $dif S$
 
@@ -313,9 +310,8 @@ On pose $N_arw(v)$ le nombre de particules se déplaçant à la vitesse
 $arw(v)$ dans le cylindre, donc
 $N_arw(v)/V$ est la densité de particules se déplaçant à la vitesse $arw(v)$ dans le cylindre.
 
-On considère enfin le nombre de particules ayant la vitesse $arw(v)$
-*pendant* l'intervalle $dif t$:
-$ - N_arw(v)/V v'_x dif t dif S $
+Pour la population sortante de vitesse $arw(v')$ avec $v'_x < 0$, le nombre de particules pendant $dif t$ vaut :
+$ - N_(arw(v'))/V v'_x dif t dif S $
 
 === Variation de quantité de mouvement de l'ensemble des particules ayant la vitesse $arw(v)$ arrivant pendant $dif t$
 
@@ -323,17 +319,16 @@ La variation de la quantité de mouvement totale,
 c'est la variation de la quantité de mouvement d'une particule ayant
 la vitesse $arw(v)$, fois le nombre de particule ayant cette vitesse arrivant pendant l'intervalle $dif t$ sur la surface:
 - Pendant la face d'adsorption:
-  $ dif^2 arw(p)_(a,arw(v)) = N_arw(v)/V arw(v_x) dif t dif S (- m arw(v)) = - N_arw(v)/V arw(v)_x dif t dif S m arw(v) $
+  $ dif^2 arw(p)_(a,arw(v)) = N_arw(v)/V v_x dif t dif S (- m arw(v)) = - N_arw(v)/V v_x dif t dif S m arw(v) $
 - Pendant la face de désorption
-  $ dif^2 arw(p)_(a,arw(v)) = - N_arw(v')/V arw(v'_x) dif t dif S (- m arw(v')) = - N_arw(v')/V arw(v')_x dif t dif S m arw(v') $
+  $ dif^2 arw(p)_(d,arw(v')) = - N_(arw(v'))/V v'_x dif t dif S m arw(v') $
 
 === Variation de la quantité de mouvement pour l'ensemble des particules ayant n'importe quelle vitesse
 
 Comme on est dans un milieu isotrope,
 il y a autant de particule arrivant d'un coté comme de l'autre.
 
-Ainsi les vitesses horizontales/verticales s'annulent:
-il ne reste que les forces s'appliquant parallèlement à la paroi.
+Les composantes tangentielles se compensent. La force résultante est normale à la paroi.
 
 === On trouve ainsi la force élémentaire exercée par la paroi sur l'ensemble des particules
 
@@ -344,7 +339,7 @@ $
 
 === Par troisième loi de Newton
 
-$ arw(F)_("particule"->"paroi") =  $
+$ dif arw(F)_("particule"->"paroi") = -dif arw(F)_("paroi"->"particule") $
 
 === Pression cinétique
 
@@ -359,13 +354,13 @@ On définit l'énergie interne $U$ comme l'énergie mécanique
 contenue dans le gaz, c'est à dire la somme
 des énergies mécaniques de chaque particule:
 
-$ U = sum_(i=0)^N E_(c,i) + E_(p,i) = E_(c,"micro") + E_(p,"micro") $
+$ U = sum_(i=1)^N (E_(c,i) + E_(p,i)) = E_(c,"micro") + E_(p,"micro") $
 
 Or, on considère qu'il n'y a pas d'interaction entre les particules
 dans un gaz parfait, donc les particules n'ont
 aucune énergie potentielle: $E_(p,"micro") = 0$
 
-On fait la moyenne des énergies cinétiques:
+Pour un gaz parfait monoatomique, on fait la moyenne des énergies cinétiques:
 $ U = 1/2 N m u^(*2) $
 
 == Température cinétique
@@ -390,9 +385,7 @@ On retrouve ainsi la formule des gaz parfaits:
 $ P V = k_B N T $
 
 #note[La constante $3/2$ correspond à un gaz monoatomique.
-Pour un gaz qui n'est pas monoatomique, les interactions intermoléculaire
-	change l'agitation thermique. La constante sera souvent $5/2$.
-	La constante sera en tout cas toujours supérieur à $3/2$.
+Pour un gaz parfait polyatomique, des degrés de liberté internes peuvent aussi contribuer à l'énergie. Pour un gaz diatomique à température ordinaire, on obtient souvent $U=5/2 N k_B T$.
 ]
 
 = Mélange idéal de gaz parfaits
@@ -413,13 +406,13 @@ Un mélange idéal de gaz parfait est un gaz parfait.
 Étant donné un mélange parfait $M$ d'une espèce $A$ avec une espèce $B$,
 ce mélange possédant un certain volume et une certaine température,
 on appelle *pression partielle* de $A$ la pression $P_A$
-qu'aurait $A$ dans les même conditions de pression et de volume que $M$.
+qu'aurait $A$ dans les même conditions de température et de volume que $M$.
 
 On se place dans le cas où
 $ P_i V = n_i R T $
 $ P_i = n_i (R T)/V $
 $ P_"tot" = n_"tot" (R T)/V <=> (R T)/V = P_"tot"/n_"tot" $
-$ P_i = n_i P_"tot"/n_"tot" = underbrace(x_i, "fonction molaire") P_"tot"  $
+$ P_i = n_i P_"tot"/n_"tot" = underbrace(x_i, "fraction molaire") P_"tot"  $
 
 == Loi de Dalton
 
@@ -475,8 +468,8 @@ moins le volume pris par les particules.
 
 On considère $r$ le rayon d'une particule,
 et on pose $b$ le co-volume:
-le volume pris par un nombre d'avogadro de particule:
-$ b = cal(N)_a 4/3 pi r^3 $
+pour des sphères dures, le covolume molaire vaut quatre fois leur volume propre molaire :
+$ b = 4 cal(N)_a 4/3 pi r^3 $
 
 D'où le terme de volume total:
 $ V - n b $
@@ -485,30 +478,25 @@ $ V - n b $
 == Pression moléculaire
 
 La pression moléculaire, c'est le terme en:
-$ (n^2 a^2)/V^2 $
+$ (n^2 a)/V^2 $
 
-Une particule individuelle peut soit:
-- Heurter une paroi et contribuer à la pression $P$
-- Heurter une autre particule, qui va appuyer sur une autre
-  particule, etc... ce qui va éventuellement appliquer une pression sur
-  la surface
-
-Les interactions inter-particules contribuent donc à la pression totale!
-C'est la pression moléculaire.
+Une particule peut heurter une paroi et contribuer à la pression $P$.
+Les attractions entre particules contribuent aussi à la pression totale :
+elles diminuent la pression exercée sur la paroi par rapport à un gaz sans attractions.
+Le terme de pression moléculaire représente cette diminution.
 
 Les molécules auront plus d'interactions entre elles
 quand le volume est plus petit, et à l'inverse moins d'interactions
 si elles ont plus d'espace.
 
-On divise donc la pression moléculaire par le volume.
+Le modèle fait intervenir le carré de la concentration molaire $n/V$.
 
-On considère $a$ la "quantité d'interaction par nombre d'Avogadro de
-particules".
+On note $a$ le paramètre d'attraction du gaz.
 
 D'où le terme de pression total:
 $ P + (n^2 a)/(V^2) $
 
-#note[La puissance de deux est complètement empirique.]
+#note[Le carré de la concentration traduit, dans ce modèle, des interactions entre paires de molécules.]
 
 = Cas des liquides 
 

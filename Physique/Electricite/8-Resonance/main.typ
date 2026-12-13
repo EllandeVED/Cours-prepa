@@ -76,21 +76,21 @@ On utilisera donc des impédances.
 - Aux bornes de $C$ (@figc):
 $ e &= u_L + u_R + u_C \
 &= L (dif i)/(dif t) + R i + u_C \
-&= L C (dif^2 u)/(dif t^2) + R C (dif u_C)/(dif t) + u_C
+&= L C (dif^2 u_C)/(dif t^2) + R C (dif u_C)/(dif t) + u_C
 $
 
 #resultb[$
-e/(L C) &= (dif^2 u)/(dif t^2) + R/L (dif u_C)/(dif t) + u_C / (L C)
+e/(L C) &= (dif^2 u_C)/(dif t^2) + R/L (dif u_C)/(dif t) + u_C / (L C)
 $]
 
 - Aux bornes de $R$: (@figr)
 $ 
 e &= u_L + u_C + u_R \
-&= L (dif t)/(dif t) + u_C + u_R
+&= L (dif i)/(dif t) + u_C + u_R
 $
 On a $i = u_R/R$, on dérive l'équation précédente:
-$ (dif e)/(dif t) &= L/R (dif^2 u)/(dif t^2) + (dif u_C)/(dif t) + (dif u_R)/(dif t) \
-&= L/R (dif^2 u_R)/(dif t^2) + u_R/(R C) + (dif u_C)/(dif t)
+$ (dif e)/(dif t) &= L/R (dif^2 u_R)/(dif t^2) + (dif u_C)/(dif t) + (dif u_R)/(dif t) \
+&= L/R (dif^2 u_R)/(dif t^2) + u_R/(R C) + (dif u_R)/(dif t)
 $
 #resultb[$ 
 R/L (dif e)/(dif t) = (dif^2 u_R)/(dif t^2) + R/L (dif u_R)/(dif t)
@@ -119,16 +119,16 @@ $
   cette équation différentielle pour toutes les entrées, donc on a 
   trouvé l'équation différentiel du circuit.
   
-  $ ee &= R ii + j omega ii + 1/(j C omega) ii $
+  $ ee &= R ii + j L omega ii + 1/(j C omega) ii $
   $ uu = (j L omega + 1/(j C omega)) ii $
   $ ii = uu/(j L omega + 1/(j C omega)) $
   $ uu = (1/(L C) - omega^2)/(1/(L C) + j R/L omega - omega^2) ee $
   $ (dif^2 u)/(dif t^2) + R/L (dif u)/(dif t) + 1/(L C) u = 1/(L C) e + (dif^2 e)/(dif t^2) $
 
 
-== Régime transitoire et régime force
+== Régime transitoire et régime forcé
 
-On trouve toujours la même équation différentielle, ce qui change c'est ce qui se passe de l'autre coté.
+Le membre de gauche est le même pour les différentes tensions de sortie. Le second membre dépend de la sortie choisie.
 
 On aura juste à résoudre l'équation homogène (comme pour un régime
 transitoire normal), puis à ajouter une solution particulière,
@@ -160,13 +160,13 @@ On se retrouve avec des fonctions qui ressemblent étrangement à des fonctions 
 On regarde le comportement asymptotique des filtres:
 
 - Aux bornes de $L$: \
-  Quand $omega -> +oo$, $uu_R -> ee$ \
-  Quand $omega -> 0$, $uu_R -> 0$ \
+  Quand $omega -> +oo$, $uu_L -> ee$ \
+  Quand $omega -> 0$, $uu_L -> 0$ \
   Le filtre semble être passe-haut
 
 - Aux bornes de $C$: \
-  Quand $omega -> +oo$, $uu_R -> 0$ \
-  Quand $omega -> 0$, $uu_R -> ee$ \
+  Quand $omega -> +oo$, $uu_C -> 0$ \
+  Quand $omega -> 0$, $uu_C -> ee$ \
   Le filtre semble être passe-bas
 
 - Aux bornes de $R$: \
@@ -253,17 +253,17 @@ $G$ est croissant jusqu'a $omega_0$, et il est decroissant après.
 Pour tracer  le diagramme de Bode, on passe au gain décibel:
 $ G_"dB" = 20 log R - 20 log sqrt(R^2 + (L omega - 1/(C omega))^2) $
 - Quand $omega -> 0$, \
-  $ R^2 + (L omega - 1/(C omega))^2 approx 1/(C omega) $
+  $ R^2 + (L omega - 1/(C omega))^2 approx 1/(C omega)^2 $
   Donc $G_"dB" = 20 log R - 20 log 1/(C omega) = 20 log R C omega = 20 log omega/omega_1$
   avec $omega_1 = 1/(R C)$
 
-  On observe une pente de $20 "dB/décal"$
+  On observe une pente de $20 "dB/décade"$
 - Quand $omega -> +oo$,
-  $ R^2 + (L omega - 1/(C omega))^2 approx L omega $
+  $ R^2 + (L omega - 1/(C omega))^2 approx (L omega)^2 $
   Donc $G_"dB" = 20 log R - 20 log L omega = - 20 log (L omega)/R = -20 log omega/omega_2$
   avec $omega_2 = R/L$
 
-  On observe une pente de $-20 "dB/décal"$
+  On observe une pente de $-20 "dB/décade"$
 
 On cherche une valeur de référence de $omega$.
 On prend $omega_0$ tel que:
@@ -271,10 +271,10 @@ $ 20 log R C omega_0 = - 20 log (L omega_0)/R $
 $ 20 log (L C omega_0^2) = 0 $
 $ omega_0 = 1/sqrt(L C) $
 
-En évaluant le gain en $omega_0$, on trouve que:
-$ G_"dB" (omega_0) = 20 log (R C)/sqrt(L C) 
-= 20 log R sqrt(C/L) 
-= -20 log 1/R sqrt(L/C) $
+En évaluant les asymptotes en $omega_0$ (le gain réel y vaut $0 "dB"$), on trouve que:
+$ G_"dB,asymptote" (omega_0) = 20 log ((R C)/sqrt(L C))
+= 20 log (R sqrt(C/L))
+= -20 log (1/R sqrt(L/C)) $
 
 On retrouve l'expression du facteur de qualité $Q$ de la forme canonique.
 
@@ -327,14 +327,14 @@ Jusqu'a maintenant, on a fait que étudier l'amplitude/le gain du circuit.
 Pour obtenir le phase, on reprend la fonction de transfert:
 
 $ phi = arg und(H) = arg R - arg (R + j (L omega - 1/(C omega)))
-= psi
+= -psi
 $
 $ psi = arg (R + j (L omega - 1/(C omega))) $
 $ cases(tan psi = (L omega - 1/(C omega))/R, cos psi "du signe de R donc" > 0) $
 
-$ phi = arctan((L omega)/R - 1/(R C omega)) $
+$ phi = -arctan((L omega)/R - 1/(R C omega)) $
 
-#note[#def[Forme canonique]: on peut mettre toute les fonctions de transfert du 1#super[er] et du 2#super[nd] ordre sous la même forme:
+#note[#def[Forme canonique]: on peut mettre la fonction de transfert de ce passe-bande du deuxième ordre sous la même forme:
 $ und(H) = (H_0 (j 1/Q omega/omega_0))/(1 + j 1/Q omega/omega_0 - (omega/omega_0)^2) $
 	On peut faire l'étude de la phase et de l'amplitude avec la forme
 	canonique, mais cela est plus laborieux qu'avec la forme précendente.
@@ -342,8 +342,9 @@ $ und(H) = (H_0 (j 1/Q omega/omega_0))/(1 + j 1/Q omega/omega_0 - (omega/omega_0
 	$ phi = arg H_0 + psi$
 	$ arg H_0 = cases(0 "si" H_0 > 0, pi "si" H_0 < 0)$
 	$ psi = cases(
-		arctan((1/Q omega/omega_0)/(1 - (omega/omega_0)^2)) "si" omega < omega_0,
-		arctan((1/Q omega/omega_0)/(1 - (omega/omega_0)^2)) "si" omega > omega_0
+		pi/2 - arctan((1/Q omega/omega_0)/(1 - (omega/omega_0)^2)) "si" omega < omega_0,
+		0 "si" omega = omega_0,
+    -pi/2 - arctan((1/Q omega/omega_0)/(1 - (omega/omega_0)^2)) "si" omega > omega_0
 	) $
 
 	Ce qui n'est pas très sexy...
@@ -377,10 +378,10 @@ Ici, $G_"max" = 1$, donc on cherche $omega$ tel que:
 $ R/(sqrt(R^2 + (L omega - 1/(C omega))^2)) >= 1/sqrt(2) $
 $ (R^2 + (L omega - 1/(C omega))^2)/R^2 <= 2 $
 $ R^2 + (L omega - 1/(C omega))^2 <= 2 R^2 $
-$ R^2 - (L omega - 1/(C omega))^2 <= 0 $
-$ (R + L omega - 1/(C omega))(R - L omega + 1/(C omega)) <= 0 $
-On met tout au même dénominateur et on divise par $C omega$:
-$ (R C omega + L C omega^2 - 1)(R C omega - L C omega^2 + 1) <= 0 $
+$ R^2 - (L omega - 1/(C omega))^2 >= 0 $
+$ (R + L omega - 1/(C omega))(R - L omega + 1/(C omega)) >= 0 $
+On met tout au même dénominateur et on multiplie par $(C omega)^2$:
+$ (R C omega + L C omega^2 - 1)(R C omega - L C omega^2 + 1) >= 0 $
 $ underbrace((- L C omega^2 - R C omega + 1), A)underbrace((L C omega^2 - R C omega - 1), B) >= 0 $
 
 $ Delta = (R C)^2 + 4 L C > 0 $
@@ -426,7 +427,7 @@ $ phi(omega_2) = - arctan(-1) = pi/4 $
 
 == Facteur de qualité et bande passante
 
-On pose $Delta omega = omega_2 - omega_1$ la largeur de la bande passante.
+On pose $Delta omega = omega_1 - omega_2$ la largeur de la bande passante.
 En reprenant les expressions de $omega_1$ et de $omega_2$,
 on trouve $Delta omega = R/L$ dans ce circuit.
 
@@ -436,7 +437,7 @@ et une résonnance aïgue si $Delta omega$ est petit.
 
 #todo[
 #plot((0, 5), x-tick: none, y-tick: none,
-	x-ticks: ((2, $omega_1$), (3, $omega_0$), (4, $omega_2$)),
+	x-ticks: ((2, $omega_2$), (3, $omega_0$), (4, $omega_1$)),
 	(x => x)
 )
 ]
@@ -460,7 +461,7 @@ $ uu_C
 &= 1/(1 + j R C omega - L C omega^2) und(e)
 $
 
-Avec $omega_0 =  1/sqrt(R C)$ et $Q = 1/R sqrt(L/C)$, on a:
+Avec $omega_0 =  1/sqrt(L C)$ et $Q = 1/R sqrt(L/C)$, on a:
 $ uu_C = 
 ee/(1 + j 1/Q omega/omega_0 - (omega/omega_0)^2)
 $
@@ -473,7 +474,7 @@ Pour alléger la notation, on pose $f(omega) = 1/G^2$:
 $ f(omega) = (1- (omega/omega_0)^2)^2 + 1/Q^2 (omega/omega_0)^2 $
 $ f'(omega)
 &= 2 (1 - (omega/omega_0)^2) (- 2 omega/omega_0^2) + 1/Q^2 (2 omega/omega_0^2) \
-&= (2 omega)/omega_0 (1/Q^2 - 2 + 2 (omega/omega_0)^2)
+&= (2 omega)/omega_0^2 (1/Q^2 - 2 + 2 (omega/omega_0)^2)
 $
 
 On a $omega/omega_0 > 0$,
@@ -484,7 +485,7 @@ et on se retrouvera avec une variation croissante.
   $ 1/Q^2 >= 2 <=> 1/Q >= sqrt(2) <=> Q <= 1/sqrt(2) <=> R >= sqrt((2 L)/C) $
 
   On aura alors nécéssairement $f'(omega) > 0$, donc $f$ croissante,
-  donc $uu_C$ décroissante.
+  donc $abs(uu_C)$ décroissante.
 
   La tension ne passe pas par un maximum: on n'observe pas de résonnance.
 
@@ -516,7 +517,7 @@ On fait une étude asymptotique rapide:
 #align(center, table(
 	columns: 3,
 	align: horizon,
-	[Circuit], [Haute fréquence], [Basse fréquence],
+	[Circuit], [Basse fréquence], [Haute fréquence],
 	figcan({ bobine((0, 0)) }),
 	figcan({ fil((0, 0), (1, 0)) }),
 	figcan({ serie((0, 0), apply(interrupteur)) }),
@@ -568,7 +569,7 @@ $ G_"dB" &= -20 log sqrt((1 - (omega/omega_0)^2)^2 + 1/Q^2 (omega/omega_0)^2) $
 - Quand $omega -> 0$, $G_"dB" approx - 20 log 1 = 0$,
   donc on observe une asymptote horizontale en basse fréquences.
 - Quand $fromage -> +oo$, $G_"dB" approx - 20 log sqrt((omega/omega_0)^4) = - 40 log omega/omega_0 $
-  donc on observe une asymptote diagonale en $-40 "dB/décal"$ 
+  donc on observe une asymptote diagonale en $-40 "dB/décade"$
   en $+oo$.
 
 On analyse la phase
@@ -576,23 +577,23 @@ $ phi = arg und(H) &= arg H_0 - arg(1 - (fromage/fromage_0)^2 + j 1/Q fromage/fr
 &= arg H_0 - psi
 $
 
-$ arg H_0 = cases(0 "si" H_0 >= 0, pi "si" H_0 < 0) $
+$ arg H_0 = cases(0 "si" H_0 > 0, pi "si" H_0 < 0) $
 
 $ tan psi = (1/Q fromage/fromage_0)/(1 - (fromage/fromage_0)^2) $
 $ cos psi "est du signe de " 1 - (omega/omega_0)^2 $
 
 $ 
-phi = cases(0 "si" H_0 >= 0, pi "si" H_0 < 0)
+phi = cases(0 "si" H_0 > 0, pi "si" H_0 < 0)
 - cases(
 	arctan((1/Q fromage/fromage_0)/(1 - (fromage/fromage_0)^2))
-	"si" fromage <= fromage_0,
+	"si" fromage < fromage_0,
+    pi/2 "si" fromage = fromage_0,
 	pi + arctan((1/Q fromage/fromage_0)/(1 - (fromage/fromage_0)^2))
 	"si" fromage > fromage_0
 )
 $
 
-La phase sera la même qu'il
-y ai résonnance ou non.
+La phase passe par $arg H_0 - pi/2$ en $omega_0$, qu'il y ait résonance ou non.
 
 
 En visualisant sur un oscilloscope en mode XY la sortie du filtre
@@ -635,7 +636,7 @@ und(H)
 &= (j L omega)/(R + j (L omega - 1/(C omega))) \
 &= (- L C omega^2)/(j R C omega + (1 - L C omega^2)) \
 &= (- omega^2/omega_0^2)/(1 - (omega/omega_0)^2 + j 1/Q omega/omega_0) \
-&= 1/(1 - (omega_0/omega)^2 + j 1/Q omega_0/omega)
+&= 1/(1 - (omega_0/omega)^2 - j 1/Q omega_0/omega)
 "(on ne veut pas de" fromage "au numérateur)"
 $
 
@@ -648,7 +649,7 @@ On regarde la tension aux bornes de $L$ et $C$ (@figlc)
 #align(center, table(
 	columns: 3,
 	align: horizon,
-	[Circuit], [Haute fréquence], [Basse fréquence],
+	[Circuit], [Basse fréquence], [Haute fréquence],
 	figcan({ bobine((0, 0)) }),
 	figcan({ fil((0, 0), (1, 0)) }),
 	figcan({ serie((0, 0), apply(interrupteur)) }),
@@ -693,7 +694,6 @@ On regarde la tension aux bornes de $L$ et $C$ (@figlc)
 == Étude du gain
 
 $ 
-und(H) &= R + j L omega + 1/(j C omega) \
-&= ((R + j L omega)(j C omega))/(j C omega) \
-&= (-L C omega)
+und(H) &= (j L omega + 1/(j C omega))/(R + j L omega + 1/(j C omega)) \
+&= (1 - L C omega^2)/(1 - L C omega^2 + j R C omega)
 $

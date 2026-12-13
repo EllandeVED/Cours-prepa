@@ -46,7 +46,7 @@ Certains dipôles ne sont pas symmétriques. Les bornes $A$ et $B$ ne répondron
 
 #figure(caption: [Dipôle linéaire et non-linéaire], image("dipole-lineaire-non-lineaire.png", width: 80%))
 
-Deux dipôles connus qui ne rentrent pas dans cette catégorie sont les condensateurs et les bobines. En statique, il n'existe pas de caractéristique de ces éléments.
+Le condensateur et la bobine idéaux sont linéaires. En régime continu, ils vérifient respectivement $i=0$ et $u=0$.
 
 Tant qu'on ne s'intéresse qu'à des dérivées ou à des intégrales (comme pour les condensateurs ou les bobines), les opérations resterons linéaires ($(f + g)' = f' + g'$, $integral (f + g) = integral f + integral g$).
 
@@ -191,7 +191,7 @@ $ u = R dot i $
 Donc:
 $ cal(P)_"reçue" = R i^2 = u^2/R $
 
-Donc $cal(P)_"reçue" > 0$ en convention récepteur.
+Donc $cal(P)_"reçue" >= 0$ en convention récepteur.
 
 == Bobine d'inductance $L$
 
@@ -230,7 +230,7 @@ $ u &= u_1 + u_2 + u_3 \
 &= (L_1 + L_2 + L_3) (dif i)/(dif t)
 $
 
-Les inductances s'ajoutent en série.
+Les inductances non couplées s'ajoutent en série.
 $ L = sum_k L_k $
 
 === Association en parallèle
@@ -247,7 +247,7 @@ $ i = i_1 + i_2 \
 = underbrace((1/L_1 + 1/L_2), "1/L_eq")u 
 $
 
-L'inverse des inductances s'ajoutent en parallèle:
+Les inverses des inductances non couplées s'ajoutent en parallèle:
 $ 1/L_"eq" = sum_k 1/L_k $
 
 === Puissance
@@ -266,12 +266,12 @@ $
 
 Or, on a aussi que la puissance est l'énergie au cours du temps:
 $E = cal(P) dot T$ pour une puissance constante, et pour une puissance variable:
-$ E(t) = integral_0^t cal(P)(x)dif x \
+$ E(t) - E(0) = integral_0^t cal(P)(x)dif x \
 = integral_0^t (dif)/(dif x) (1/2 L dot i^2(x)) dif x \
-= 1/2 L dot i^2 (t)
+= 1/2 L dot (i^2(t) - i^2(0))
 $
 
-Intuition: si l'intensité augmente, la bobine est réceptrice. Si l'intensité diminue, la bobine est génératrice. Elle lisse les changement d'intensité dans le circuit.
+Intuition: si la valeur absolue de l'intensité augmente, la bobine est réceptrice. Si cette valeur diminue, la bobine est génératrice. Elle lisse les changement d'intensité dans le circuit.
 
 On a l'inductance définie en Henry, $H = V dot A^-1 dot s$
 
@@ -321,7 +321,7 @@ $ u = u_1 + u_2 \
 = (1 / C_1 + 1/C_2)i
 $
 
-En série, la somme des capacité s'additionnent
+En série, les inverses des capacités s'additionnent : $1/C_"eq" = sum_k 1/C_k$.
 
 === Association en parallèle:
 
@@ -341,7 +341,7 @@ $
 En parallèle, les capacité s'ajoutent:
 $ C_"eq" = sum_k C_k $
 
-#caution[Les règles d'ajout des tensions/intensités sont inversées entre les capaciteurs et les autres dipôle.]
+#caution[Les capacités se combinent à l'inverse des résistances et des inductances non couplées.]
 
 === Puissance
 
@@ -391,7 +391,7 @@ Il existe une combinaison des deux, avec une caractéristique "carré" (de tensi
 
 == Source réelle = modèle de Thévenin
 
-La caractéristique d'une source réelle est une droite qui n'est pas horizontale, pas verticale, et qui ne passe pas par l'origine.
+La caractéristique d'une source réelle modélisée par un générateur de Thévenin linéaire est une droite qui n'est pas horizontale, pas verticale, et qui ne passe pas par l'origine.
 
 Cette droite a donc une pente, notée $-R$, elle intersecte l'axe des ordonnées en $E$, la tension quand l'intensité est nulle, et elle intersecte l'axe des abscisses en $I_0$, l'intensité quand la tension est nulle.
 
@@ -402,7 +402,7 @@ Par homogénéité, $E$ et $R dot i$ sont en Volts, donc on peut poser les tensi
 $ u = u_1 + u_2 $
 Avec $u_1 = E$ et $u_2 = -R dot i$
 
-On peut représenter un dipôle de tension constante $u_1$ par une source idéale de courant de tension $E$, et un dipôle de tension $-R dot i$ avec un résistor de résistance $R$ en convention générateur:
+On peut représenter un dipôle de tension constante $u_1$ par une source idéale de tension de valeur $E$, et un dipôle de tension $-R dot i$ avec un résistor de résistance $R$ en convention générateur:
 
 #figcan({
   //serie()
@@ -434,7 +434,7 @@ $ R dot i &= E - u \
 
 Par homogénéité, $i = i_1 + i_2$ avec:
 - $i_1 = E/R = I_0$ (modélisable par une source idéale de courant d'intensité $I_0$)
-- $i_2 = -1/R$ (modélisable par un résistor de résistance $R$)
+- $i_2 = -u/R$ (modélisable par un résistor de résistance $R$)
 
 On a:
 #figcan({

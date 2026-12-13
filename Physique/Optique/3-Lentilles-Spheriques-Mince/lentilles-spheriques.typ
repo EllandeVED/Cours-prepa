@@ -27,7 +27,7 @@ Une lentille est composée de deux dioptres formant un volume d'indice $n$ plac�
 
 == Lentille sphérique
 
-Dans une lentille sphérique, les deux dioptres sont des sphères.
+Dans une lentille sphérique, les deux dioptres sont des portions de sphère, l'une des faces pouvant être plane.
 
 == Lentille sphérique mince
 
@@ -99,7 +99,7 @@ En déplaçant le point objet perpendiculairement, on voit que tant qu'on reste 
 
 == Stigmatisme et aplanétisme des conditions de Gauss
 
-Les conditions de Gauss assurent le stigmatisme et l'aplanétisme peut importe la lentille (tant qu'elle est centrée).
+Les conditions de Gauss assurent le stigmatisme et l'aplanétisme approchés peut importe la lentille (tant qu'elle est centrée).
 
 == Caractère focal d'une lentille
 
@@ -202,14 +202,14 @@ $ ov(A B)/ov(A F) = ov(A'B')/ov(O F) <=> ov(A'B')/ov(A B) = ov(O F)/ov(A F) $
 
 
 On place l'angle $beta$:
-$ beta approx tan beta &= ov(O I)/ov(O F') = ov(A B)/ov(O F) "(dans le triangle OIF')" \
+$ beta approx tan beta &= ov(O I)/ov(O F') = ov(A B)/ov(O F') "(dans le triangle OIF')" \
 &= ov(A' B')/ov(A'F') = ov(O J)/ov(A' F') "(dans le triangle F'A'B')" $
 
 On a donc que:
 $ ov(A B)/ov(O F') = ov(A' B')/ov(A'F') <=> ov(A'B')/ov(A B) = ov(A'F')/ov(O F') $
 
 Ce qui implique:
-$ ov(O F)/ov(A F) = ov(A' F')/o(O F') \
+$ ov(O F)/ov(A F) = ov(A' F')/ov(O F') \
 <=> ov(O F) dot ov(O F') = ov(A F) dot ov(A' F') = ov(F A) dot ov(F' A') $
 #resultb($ ov(F' A') dot ov(F A) = ov(O F) dot ov(O F') = -f'^2 $)
 
@@ -217,7 +217,7 @@ $ ov(O F)/ov(A F) = ov(A' F')/o(O F') \
 
 Le grandissmenet $gamma$ est $gamma = ov(A'B')/ov(A B)$ par définition. \
 On a l'expression du grandissement avec origines aux foyers:
-#resultb($ gamma = ov(O F)/ov(A F) = ov(A F')/ov(O F') $)
+#resultb($ gamma = ov(O F)/ov(A F) = ov(A' F')/ov(O F') $)
 
 Expression avec origines aux centre:
 $ delta approx tan delta $
@@ -337,11 +337,11 @@ $ x_1 = (D + sqrt(D(D - 4f')))/2 $
 $ x_2 = (D - sqrt(D(D - 4f')))/2 $
 ]]
 
-On a $D >= 0$, donc $sqrt(D(D - 4f')) >= 0$, donc $x_1 > x_2$. \
+On a $D >= 0$, donc $sqrt(D(D - 4f')) >= 0$, donc $x_1 >= x_2$. \
 $x_1$ est trivialement positif. \
 $sqrt(D(D - 4f')) = sqrt(D^2 - 4D f') < sqrt(D^2)$, donc $x_2$ est positif.
 
-On a donc deux positions valides.
+Les deux positions sont distinctes si $D>4f'$ et confondues si $D=4f'$.
 
 On définit le grandissement:
 $ gamma = ov(O A')/ov(O A) $
@@ -370,7 +370,7 @@ On prend la valeur absolue (on prend l'opposé pour avoir une fraction positive)
 $ abs(gamma_1) = (D + sqrt(D (D - 4f')))/(D - sqrt(D (D - 4f'))) $
 $ abs(gamma_2) = (D - sqrt(D (D - 4f')))/(D + sqrt(D (D - 4f'))) $
 
-On a donc: $abs(gamma_1) > 1$ et $abs(gamma_2) < 1$.
+Pour $D>4f'$, on a $abs(gamma_1) > 1$ et $abs(gamma_2) < 1$.
 Quand on a besoin d'aggrandir un objet, on utilisera donc la solution $x_1$, et quand on a besoin de réduire (téléscope), on utilisera $x_2$.
 
 == Choix de la lentille
@@ -398,7 +398,7 @@ $ f' = (ov(O A) times ov(O A'))/(ov(O A) - ov(O A')) $
 == Méthode de Silbermann
 
 La méthode de Silbermann a pour but de former une image de même taille que l'objet.
-On pose un objet et une lentille sur notre axe optique, ainsi qu'un écran qu'on va bouger jusqu'a trouver une image de la même taille que l'objet.
+On pose un objet et une lentille sur notre axe optique, ainsi qu'un écran et on ajuste la position de la lentille et de l'écran jusqu'a trouver une image de la même taille que l'objet.
 
 #figure(caption: [Méthode de Silbermann], canvas({
   import draw: *
@@ -419,7 +419,7 @@ On pose un objet et une lentille sur notre axe optique, ainsi qu'un écran qu'on
 
 On aura donc:
 $ gamma = ov(O A')/ov(O A) = -1 $
-$ <=> ov(O A') = ov(-O A) $
+$ <=> ov(O A') = -ov(O A) $
 
 $ 1/ov(O A') - 1/ov(O A) = 1/f' \
 <=> -1/ov(O A) - 1/ov(O A) = 1/f' \
@@ -452,7 +452,7 @@ On utilise les formules de projection d'un objet réel vers une image réelle qu
 }))
 
 On place la lentille dans une des deux positions valides.
-On utilise la distance entre l'objet et son image pour calculer la distance focale.
+On utilise la distance objet-écran et l'écart entre les deux positions de la lentille pour calculer la distance focale.
 
 On a donc:
 $ x_1 = (D + sqrt(D(D - 4f')))/2 $
@@ -503,4 +503,4 @@ $ A -> cal(L) -> A_1 -> m -> A'_1 -> cal(L) ("dans le sens inverse") -> A' $
 On veut que $A$ soit posé au foyer objet de la lentille, ce qui nous donnera donc:
 $ F -> cal(L) -> oo -> m -> oo -> cal(L) ("dans le sens inverse") -> F'_"retour" $
 
-On regarde sur le plan de l'objet si l'image s'est bien formée "à l'identique". Il suffit de mesurer la distance entre l'objet et la lentille pour obtenir la distance focale.
+On regarde sur le plan de l'objet si l'image s'est bien formée de même taille et renversée. Il suffit de mesurer la distance entre l'objet et la lentille pour obtenir la distance focale.

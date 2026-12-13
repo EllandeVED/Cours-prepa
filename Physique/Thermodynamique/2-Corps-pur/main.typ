@@ -23,7 +23,7 @@ Exemple:
 
 On considère les phases habituelles:
 - Solide, liquide, gas
-- Il existe aussi des variétés dîts allotropiques.
+- Il existe aussi des variétés cristallines, dites polymorphes.
   C'est à dire différentes phases usuelles ayant des propritétés
   différentes (par exemple Glace I à IX)
 
@@ -113,7 +113,7 @@ $ x_i = m_i/m_"tot" "  " x_i^* = n_i/n_"tot" $
 
 == Fusion ou solidification
 
-Le changement d'état s'opère à température constante.
+À pression constante et à l'équilibre, le changement d'état s'opère à température constante.
 
 #figcan({
 	import draw: *
@@ -162,7 +162,7 @@ De même quand on chauffe le liquide:
 l'unique pression où le liquide et la vapeur co-existent.
 
 Par exemple, à $100 degree "C"$, la seul pression où l'eau peut-être à la fois
-liquide et gazeuse, c'est $1 "bar"$.
+liquide et gazeuse, c'est environ $1.01 "bar"$.
 
 En graphant le point d'équilibre, on obtient un pseudo-diagramme
 de phase:
@@ -199,10 +199,10 @@ de phase:
 	content(("c.55%", "-|", (0, 0)), [Pression de vapeur \ saturante en $T_2$ ], padding: 4pt, anchor: "east")
 })
 
-== Sublimation - solidification
+== Sublimation - condensation solide
 
 On obtient le même diagramme si on cherche le point d'équilibre
-dans le changement de phase entre liquide et solide
+dans le changement de phase entre solide et gaz
 
 = Étude du diagramme $(P, T)$
 
@@ -239,11 +239,11 @@ de changement de phase:
 
 == Point triple
 
-Chaque corps pur possède un unique point triple,
+Pour trois phases données d'un corps pur, un point triple est
 un couple $(P, T)$ où les trois phases coexistent.
 
 Point triple de l'eau:
-$(6.026 times 10^(-3) "atm", -0.01 degree "C")$
+$(611.657 "Pa", 0.01 degree "C")$
 
 #note[
 	La notion d'*unique* point triple devient floue
@@ -263,7 +263,7 @@ $(6.026 times 10^(-3) "atm", -0.01 degree "C")$
 
 Chaque corps pur possède aussi un *point critique*.
 
-Pour des températures ou des pressions supérieures à celles
+Pour des températures et des pressions supérieures à celles
 du point critique, le corps passera par une phase dîte *supercritique*.
 
 La phase supercritique est spéciale par l'absence d'apparition d'interface
@@ -280,7 +280,7 @@ inverse. \
 L'eau prend plus de place sous
 forme solide que sous forme liquide, et une plus grande pression
 peut transformer de la glace en eau liquide, jusqu'a un certain point
-(vrai que pour la glace classique, soit environ $10 "kbar"$).
+(vrai que pour la glace classique, soit environ $2.1 "kbar"$).
 
 #tip[Certains khôlleurs prefèrent faire comme si les autres phases solides de l'eau n'existent pas, donc mieux vaut éviter d'en parler.]
 
@@ -293,25 +293,23 @@ peut transformer de la glace en eau liquide, jusqu'a un certain point
 On parle d'équilibre liquide-vapeur quand une phase
 liquide et une phase de vapeur coexistent.
 
-On réalise le diagramme de Clapeyron à température fixée.
+Le diagramme de Clapeyron représente $P$ en fonction du volume massique $v$. Chaque isotherme y correspond à une température fixée.
 
 == Courbe d'ébuillition de rosée et de saturation
 
 On appelle *courbe d'ébullition* la courbe qui relie
-les points pression-température entre
-l'apparition de la première goutte de vapeur
-ou  la disparition de la dernière goutte d'eau.
+les états de liquide saturé dans le diagramme $(P,v)$ :
+apparition de la première bulle de vapeur ou disparition de la dernière bulle.
 
 De même, on appelle *courbe de rosée* la courbe qui relie
-l'apparition de la première goutte d'eau et la disparition
-de la dernière goutte de vapeur.
+les états de vapeur saturée : apparition de la première goutte de liquide
+ou disparition de la dernière goutte.
 
 Ensemble, ces courbes sont appellées courbes de saturation.
 
 == Point critique - Opalescence critique
 
-Certains corps pur change de propriétés optiques quand ils
-passent à la phase supercritique.
+Au voisinage du point critique, les fluctuations de densité peuvent diffuser fortement la lumière : c'est l'opalescence critique.
 
 Voir #link("https://fr.wikipedia.org/wiki/Opalescence_critique")[https://fr.wikipedia.org/wiki/Opalescence_critique].
 

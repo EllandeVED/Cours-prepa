@@ -11,16 +11,13 @@
 === Propriétés de symétrie du champ magnétique et conséquence
 
 Le champ magnétique $arw(B)$ est un pseudovecteur.
-Le symétrique du champ magnétique par-rapport à un plan $cal(P)$ est
-l'opposé du vecteur $arw(B)$ par-rapport à $cal(P)$.
+Par réflexion dans un plan $cal(P)$, le champ transformé est l'opposé du symétrique géométrique de $arw(B)$.
 
-Avoir un plan de symétrie dans un champ magnétique est très pratique
-car on a plus qu'un seul axe.
+En un point d'un plan de symétrie de la distribution des courants, $arw(B)$ est normal au plan.
 
 == Dépendance de la norme du champ magnétique
 
-Le programme se limite à l'étude des lignes de champ, donc on se fiche
-de la norme du champ magnétique.
+La carte des lignes de champ renseigne aussi sur la norme de $arw(B)$. On doit connaître quelques ordres de grandeur.
 
 
 

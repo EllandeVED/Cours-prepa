@@ -36,9 +36,9 @@ on associe à chaque point $M_i$ sa masse $m_i$:
 La masse totale du système est donc définit par 
 $m_"tot" = sum_i m_i$
 
-On peut aussi se placer d'un point de vu continu (pour modéliser un solide par une infinité de points), avec $m_"tot" = integral_Omega m(x) dif x$
+On peut aussi se placer d'un point de vu continu (pour modéliser un solide par une infinité de points), avec $m_"tot" = integral_Omega rho(M) dif tau$
 
-== Centre d'intertie ou de gravité
+== Centre d'inertie (confondu avec le centre de gravité en pesanteur uniforme)
 
 On appelle $G$ le centre d'inertie.
 
@@ -74,7 +74,7 @@ Tous les référentiels ne sont pas équivalents:
 il y a des référentiels dîts "galiléens" et "non-galiléens".
 
 Pour savoir si un référentiel galiléen:
-- On prend un point matériel isolé (donc aucune force ne s'applique à lui)
+- On considère tout point matériel isolé (donc aucune force ne s'applique à lui)
 - On regarde son mouvement
 - Si il est rectiligne et uniforme, notre référentiel est galiléen
 
@@ -82,7 +82,7 @@ Toutes nos propriétés seront énoncés dans des référentiels galiléens.
 
 Il existe une infinité de référentiels galiléens.
 En utilisant la loi de composition des vitesses (qui est admise pour l'instant):
-$ arw(v_(\/R') (M)) = arw(v_(\/R)) (M) + arw(v_(e)) (R'\/R) $
+$ arw(v_(\/R') (M)) = arw(v_(\/R)) (M) - arw(v_(e)) (R'\/R) $
 
 On prend un point $M$ isolé, et le référentiel est galiléen,
 donc $M$ possède un mouvement rectiligne uniforme. \
@@ -104,7 +104,7 @@ On prend un objet. On le lâche d'une certaine hauteur. Il se déplace un peu ve
 La Terre tourne sur elle même, donc le référentiel n'est pas galiléen.
 On prend donc le centre de la Terre. Mais la Terre, elle tourne autour du Soleil. Mais le Soleil, etc...
 
-En toute rigueur, on devrait prendre le centre de l'univers comme référentiel galiléen. Malheureusement, on ne sait pas où il est.
+En mécanique newtonienne, aucun centre de l'univers n'est nécessaire pour définir un référentiel galiléen.
 
 Selon la précision demandée, on peut considérer ces différents référentiels comme à peu près galiléens.
 
@@ -136,10 +136,10 @@ $G = 6.67 times 10^(-11) upright(N dot "kg"^(-2) dot m^2)$.
 
 Soient deux points masses $(A_1, m_1), (A_2, m_2)$:
 
-$ arw(f_(2->1)) = G arw(A_2 A_1) (m_1 m_2)/(A_1 A_2)^3 $
+$ arw(f_(2->1)) = -G arw(A_2 A_1) (m_1 m_2)/(A_1 A_2)^3 $
 
 Aussi noté:
-$ arw(f_(2->1)) = G hat(u)_(2->1) (m_1 m_2)/r^2 $
+$ arw(f_(2->1)) = -G hat(u)_(2->1) (m_1 m_2)/r^2 $
 
 Avec $r = A_1 A_2$, $hat(u) = arw(A_2 A_1)/norm(arw(A_2 A_1))$ le vecteur normalisé de $A_2$ vers $A_1$.
 
@@ -200,7 +200,7 @@ $ arw(f)_(2->1) = 1/(4 pi epsilon_0) (q_1 q_2)/(A_1 A_2)^3 arw(A_2 A_1) $
 Très similaire à l'attraction gravitationelle,
 mais la force peut être répulsive si les charges sont de même signe.
 
-$epsilon_0$ est la permissivité électrique du vide avec 
+$epsilon_0$ est la permittivité électrique du vide avec
 $epsilon_0 = 8.854 dot 10^(-12) upright(" " F dot m^(-1))$
 
 === Interaction forte
@@ -244,7 +244,7 @@ Un problème de mécanique se résout en quatres points:
 
 == Poids
 
-#def[Poids]: Le poids est la force appliquée par la Terre sur un objet. Il tient compte de l'attraction gravitationelle et de la rotation de la Terre  (donc en général il n'est pas dirigé exactement vers le bas, on le verra en spé). On n'en tiendra pas rigueur, notre poids sera strictement vers le bas.
+#def[Poids]: Le poids est la force appliquée par la Terre sur un objet. Il tient compte de l'attraction gravitationnelle et de la rotation de la Terre (la verticale locale, dirigée selon le poids vers le bas, ne passe donc pas exactement par le centre de la Terre). Dans les exercices, on prendra le poids vertical, vers le bas.
 
 On pose le poids $arw(P)$
 $ arw(P) = m arw(g) $
@@ -264,7 +264,7 @@ En suivant notre plan de route:
   $ arw(a) = arw(g) $
 
 Par la suite on dinstinguera deux cas:
-- La chute libre, on laisse tomber un objet avec une vitesse initiale nulle 
+- La chute libre sans vitesse initiale, on laisse tomber un objet avec une vitesse initiale nulle
 - Le tir, on lance un objet et on voit où il tombe
 
 == Mouvement en chute libre
@@ -300,7 +300,7 @@ $ dot(z) = -g sqrt((2h)/g) = -sqrt(2 h g) $
 
 1. On peut séparer le problème en deux partie: l'ascension parfaitement verticale, le moment où la vitesse s'annulle, la chute libre.
 
-On supposera donc $alpha in.not {-1/2, 1/2}$
+On supposera donc $alpha in.not {-pi/2, pi/2}$
 
 2. On fait la somme des forces ($arw(a) = arw(g)$):
 
@@ -316,7 +316,7 @@ $ cases(
 ) $
 
 4. Pour obtenir l'équation de la trajectoire, on veut éliminer la variable $t$:
-$ t = x/(cos(alpha) v_0) (alpha != 0) $
+$ t = x/(cos(alpha) v_0) (cos(alpha) != 0) $
 $ z &= x sin(alpha)/cos(alpha) - 1/2 g x^2/(cos(alpha)^2 v_0^2)
 $
 
@@ -335,7 +335,7 @@ $ cases(
 	z = (sin(alpha)^2 v_0^2)/g - (sin(alpha)^2 v_0^2)/(2 g) = (sin(alpha)^2 v_0^2)/(2 g)
 ) $
 
-$z >= 0$, donc cet extremum est un maximum.
+$diaer(z) = -g < 0$, donc cet extremum est un maximum.
 
 6. On cherche le $x_P$ où la balle retombe au sol. On utilise l'équation de la trajectoire:
 $ z = 0 $
@@ -350,8 +350,8 @@ $ x_P (alpha_1) = x_P (alpha_2) $
 $ sin(2 alpha_1) v_0^2/g = sin(2 alpha_2) v_0^2/g $
 $ sin(2 alpha_1) - sin(2 alpha_2) = 0 $
 $ sin(alpha_1) cos(alpha_1) - sin(alpha_2) cos(alpha_2) = 0 $
-$ sin(alpha_1 - alpha_2) = 0 $
-$ alpha_1 eq.triple alpha_2 [pi] "ou" alpha_1 eq.triple - alpha_2 [pi] $
+$ 2 cos(alpha_1 + alpha_2) sin(alpha_1 - alpha_2) = 0 $
+$ alpha_1 eq.triple alpha_2 [pi] "ou" alpha_1 eq.triple pi/2 - alpha_2 [pi] $
 
 #figcan({
 	import draw: *
@@ -400,13 +400,13 @@ L'effet du fluide est la somme des deux.
 1. On définit notre système: le point $M$ \
   On fait un bilan des forces: gravitation $m arw(g)$, et frottement fluide $- k arw(v)$ \
   On établit l'équation différentielle du mouvement:
-  $ (dif arw(v))/(dif t) + k/v arw(v) = arw(g) $
+  $ (dif arw(v))/(dif t) + k/m arw(v) = arw(g) $
 
 2. En sah il y a pas de vitesse horizontale ou en profondeur, donc $v = (dif z)/(dif t)$, \
   mais on peut juste intégrer les vecteurs.
 
 3. $ arw(v) (t) = arw(v_H) (t) + arw(v_P)(t) $
-  Donc solution particulière de la forme:
+  Donc solution homogène de la forme:
   $ arw(v_H) = arw(V) e^(-k/m t) $
   On peut poser $tau = m/k$
   
@@ -414,7 +414,7 @@ L'effet du fluide est la somme des deux.
   de la forme d'une constante. Donc:
   $ (dif arw(v_P))/(dif t) = arw(0) $
   D'où:
-  $ k/m arw(v_P) = arw(g) <=> arw(v_P) = m/k arw(v_P) $
+  $ k/m arw(v_P) = arw(g) <=> arw(v_P) = m/k arw(g) $
   $ arw(v) (t) = arw(V) e^(-t/tau) + tau arw(g)  $
   Pas de vitesse initiale, donc:
   $ arw(v)(0) = arw(0) = arw(V) + tau arw(g) $
@@ -437,10 +437,10 @@ L'effet du fluide est la somme des deux.
 
   On fait le bilan des forces:
   - Le poids $m arw(g)$
-  - Le frottement $k v arw(v)$
+  - Le frottement $- k v arw(v)$
   
   On applique le principe fondamental de la dynamique:
-  $ m (dif arw(v))/(dif t) = m arw(g) + k v arw(v) $
+  $ m (dif arw(v))/(dif t) = m arw(g) - k v arw(v) $
   
   On projète sur l'axe $O arw(z)$ (car les autres axes ne servent à rien):
   $ m (dif v)/(dif t) = m g - k v^2 $
@@ -449,8 +449,7 @@ L'effet du fluide est la somme des deux.
   On remplace:
   $ m g - k v_cal(l)^2 = 0 $
   $ v_cal(l) = sqrt((m g)/k) $
-  Mais si $k$ n'a pas d'unité, $v_cal(l)$ n'est pas homogène à une vitesse:
-  il faut changer l'unité de $k$
+  L'homogénéité de $k v^2$ à une force impose à $k$ l'unité $"kg/m"$.
   
   De là, on récupère:
   $ m g = k v_cal(l)^2 $
@@ -464,7 +463,7 @@ L'effet du fluide est la somme des deux.
   des maths de physiciens. \
   On fait une décomposition en élément simple:
   $ 1/(v_cal(l)^2 - v^2) &= a/(v_cal(l) - v) + b/(v_cal(l) + v) \
-&= (a(v_cal(l) + v) + v(v_cal(l) - v))/((v_cal(l)+v)(v_cal(l)-v)) \
+&= (a(v_cal(l) + v) + b(v_cal(l) - v))/((v_cal(l)+v)(v_cal(l)-v)) \
 &= ((a + b)v_cal(l) + (a - b)v)/((v_cal(l)+v)(v_cal(l)-v))
   $
   Donc:
@@ -531,7 +530,7 @@ On applique le principe fondamentale de la dynamique.
 $ m arw(a) = m arw(g) + arw(R) - k arw(v) $
 
 On passe par la vitesse:
-$ v = dot(r) arw(u_r) + r dot(theta) arw(u_theta) + underbrace(dot(z) arw(u_r), =0) $
+$ arw(v) = dot(r) arw(u_r) + r dot(theta) arw(u_theta) + underbrace(dot(z) arw(u_z), =0) $
 $ r = l => dot(r) = 0 $
 Donc:
 $ arw(v) = l dot(theta) arw(u_theta) $
@@ -574,7 +573,7 @@ $ diaer(theta) dot(theta) + g/l sin theta dot(theta) = 0 $
 On intègre:
 $ 1/2 dot(theta)^2 - g/l cos theta = "constante" $
 On a les conditions initiales:
-en $t = 0$, $theta = theta_0$, donc $dot(theta) = 0$
+en $t = 0$, $theta = theta_0$, et $dot(theta) = 0$ (lâcher sans vitesse initiale)
 
 $ 1/2 dot(theta)^2 - g/l cos theta = 0 - g/l cos theta_0 $
 $ dot(theta)^2 = (2 g)/l (cos theta - cos theta_0) $
@@ -590,7 +589,7 @@ C'est l'équation d'un oscillateur harmonique: \
 On a la pulsation $omega_0 = sqrt(g/l)$.
 
 En rajoutant les frottements fluides:
-$ diaer(theta) + k/m dot(theta) + theta = 0 $
+$ diaer(theta) + k/m dot(theta) + g/l theta = 0 $
 On sait aussi résoudre ce genre d'équation.
 
 = Poussée d'archimède
@@ -700,8 +699,8 @@ On se place dans le référentiel terrestre galiléen.
 
 On fait le bilan des forces:
 - Poids $m arw(g)$
-- Réaction du ressort $arw(R_N)$,
-  normale au mouvement dû à l'absence de frottements.
+- Réaction normale du support $arw(R_N)$ (pas de frottement)
+- Force de rappel du ressort
 
 #figcan({
 	import draw: *
@@ -751,7 +750,7 @@ On projette sur l'axe de $arw(u)_"ext"$: \
 $k (l - l_a) = m g <=> l_a = l - (m g)/k$
 
 2.
-Si on est pas à l'équilibre, on a $arw(a) != 0$, donc:
+Si on n'impose pas l'équilibre, l'équation du mouvement est :
 - $m diaer(x) = m g - k(l - l_a)$
 - $$
 
@@ -779,7 +778,7 @@ On résout l'équa diff
 	- Intensité $i$ = $dot(q)$
 	- Inductance $L$
 	- Résistance $R$
-	- Capacité $C$
+	- Inverse de la capacité $1/C$
 	],
 	[Pulsation], $sqrt(k/m)$, $sqrt(1/(L C))$
 ))
@@ -794,13 +793,13 @@ car c'est tout une surface qui va frotter, donc c'est délicat de ramener tout c
 
 On considère la normale à la surface au point $M$, et le plan tangentiel à la surface au point.
 
-On décompose la force de friction en une force normale, et une force tangente (dans le plan tangentiel):
+On décompose la réaction de contact en une force normale, et une force tangente (dans le plan tangentiel):
 #align(center, image("coulomb.png", width: 30%))
 
 $ arw(R) = arw(R_N) + arw(R_T) $
 
 - En l'asbence de frottements solides, on a juste $arw(R_T) = 0$
-- Si on a des frottements, si la vitesse de glissement $arw(v_g)$ (qui dans le cas d'un système point sera juste la vitesse du point, mais différent dans un solide) est non nulle, le frottement tangent $arw(R_T)$ sera opposé (en terme de direction, PAS en terme de norme) à $arw(v_g)$, et on aura $arw(R_T) = f arw(R_N)$, avec $f$ le coefficient de frottement.
+- Si on a des frottements, si la vitesse de glissement $arw(v_g)$ (qui dans le cas d'un système point sera juste la vitesse du point, mais différent dans un solide) est non nulle, le frottement tangent $arw(R_T)$ sera opposé (en terme de direction, PAS en terme de norme) à $arw(v_g)$, et on aura $norm(arw(R_T)) = f norm(arw(R_N))$, avec $f$ le coefficient de frottement.
 
 
 == Exemple du skieur
@@ -902,10 +901,10 @@ D'où:
 $ cases(R_N = m g cos alpha, R_T = m g sin alpha) $
 
 À l'équilibre, quand $arw(v) = arw(0)$:
-$ R_T < f_0 R_N $
+$ R_T <= f_0 R_N $
 
 On reste à l'équilibre tant que 
-$ R_T < f_0 R_N $
-$ m g sin alpha < f_0 m g cos alpha $
-$ tan alpha < f_0 $
+$ R_T <= f_0 R_N $
+$ m g sin alpha <= f_0 m g cos alpha $
+$ tan alpha <= f_0 $
 

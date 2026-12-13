@@ -14,7 +14,7 @@ Si tout le monde dans la classe fait une mesure avec le même dispositif, on obs
 
 == Définitions
 
-#def[Mesure]: Ensemble des opérations permettant de définir la (ou les) valeur(s) d'une grandeur physique $X$ qu'on appelle *mesurande*. Une mesure parfaite n'existe pas (on observera toujours une fluctuation entre chaque mesure).
+#def[Mesure]: Ensemble des opérations permettant de définir la (ou les) valeur(s) d'une grandeur physique $X$ qu'on appelle *mesurande*. Une mesure parfaite n'existe pas (des mesures répétées peuvent donner la même indication).
 
 On définit l'écart de mesure $E_R$ par la différence entre la valeur mesurée $x$ et la valeur vraie $X_"vrai"$.
 
@@ -22,12 +22,12 @@ $ E_R = x - X_"vrai" $
 
 On doit être capable d'estimer l'intervalle autour de notre mesure dans laquelle $X_"vrai"$ a le plus de chance de tomber.
 
-L'idée d'incertitude, c'est se demander si, si quelqu'un refait une mesure dans les même conditions et avec les même outils, est-ce que sa mesure tombera dans notre intervalle de confiance.
+L'incertitude caractérise la dispersion des valeurs que l'on peut raisonnablement attribuer au mesurande.
 
 == Variabilités
 
 On caractérise deux types de variabilité:
-- #def[Variabilité systématique]: Un écart de mesure toujours dans le même sens sur plusieurs mesures. La faute est souvent sur le manipulateur qui a mal réglé le 0. On ne peut pas la traiter.
+- #def[Erreur systématique]: Composante de l'erreur qui reste constante ou varie de façon prévisible lors de mesures répétées. Par exemple, un mauvais réglage du zéro peut introduire un décalage. On peut corriger un biais identifié, en tenant compte de l'incertitude de la correction.
 - #def[Variabilité aléatoire]: Variabilité causée par la nature du système ou des instruments utilisés. On peut la traiter statistiquement.
 
 #figure(caption: [Pas de variabilité systématique, haute variabilité aléatoire], canvas({
@@ -53,7 +53,7 @@ On caractérise deux types de variabilité:
 
 Il faut être capable de déterminer si on est dans le cas d'une incertitude de type A ou de type B.
 
-Grossièrement: si on fait plusieurs fois la même mesure, on est dans le type A, et si on en fait qu'une seule, on est dans le type B.
+Le type A repose sur une analyse statistique de mesures répétées. Le type B repose sur d'autres informations, par exemple la résolution d'un appareil.
 
 == Evaluation des incertitudes de type A
 
@@ -66,16 +66,16 @@ On peut calculer l'écart-type de nos mesures, et on essaye d'estimer la loi de 
 import numpy as np # pour la manipulation des tableaux
 import matplotlib.pyplot as plt # pour les représentations graphiques
 # Saisie des données expérimentales
-x = np.array([...]] #valeurs de x
+x = np.array([...]) # Remplacer ... par les valeurs de x
 # Tracé de l’histogramme
 plt.figure()
-plt.hist(x, bins=’rice’) # la commande ’rice’ permet d’optimiser les intervalles de l’histogramme
+plt.hist(x, bins='rice') # la commande ’rice’ permet d’optimiser les intervalles de l’histogramme
 plt.title("Histogramme des valeurs de x")
 plt.show()
 ```
 
-Généralement, on va donner un résultat avec l'incertitude correspondante: $x plus.minus u(x)$, avec:
-$ u(x) = sqrt(1/N) sigma(x) $
+Généralement, on va donner un résultat avec l'incertitude correspondante: $overline(x) plus.minus u(overline(x))$, avec:
+$ u(overline(x)) = sigma(x)/sqrt(N) quad (sigma(x) " : écart-type expérimental de" N "mesures indépendantes") $
 
 == Evaluation des incertitudes de type B
 
@@ -85,7 +85,7 @@ Il faut être capable d'estimer la précision de la mesure faite.
 
 Exemple: la plupart des pHmètres affichent 2 chiffres après la virgule, mais presque aucun constructeur ne garantit les chiffre après le premier.
 
-Si on se base sur le choix d'une graduation comme écart maximal autorisé, on peut écrire le résultat avec comme incertitude:
+Si on se base sur une distribution uniforme sur un intervalle de largeur égale à une graduation, on peut écrire le résultat avec comme incertitude:
 $ u(x) = "graduation"/sqrt(12) $
 
 ou en prenant une demi-graduation:

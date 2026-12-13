@@ -14,7 +14,7 @@ La fréquence de cette onde caractérise l'énergie et le type de lumière.
 
 == Effet photoélectrique
 
-On pose une plaque de zinc initialement chargée positivement.
+On pose une plaque de zinc initialement chargée négativement.
 
 En dessous, on pose l'électroscope qui permet de détecter des
 charges de même signe.
@@ -29,14 +29,13 @@ L'intensité mesurée augmente avec l'intensité lumineuse.
 La fréquence impact l'effet photoélectrique.
 On observe un seuil de fréquence en-dessous duquel
 aucun effet photoélectrique est observé. De plus,
-l'augmentation de la fréquence ne cause pas plus d'arrachage,
-toute l'énergie d'un photon est transmis à l'électron (sous la
-forme d'énergie cinétique).
+l'augmentation de la fréquence augmente l'énergie cinétique maximale des électrons arrachés.
+Une partie de l'énergie du photon sert à extraire l'électron, le reste peut se retrouver sous forme d'énergie cinétique :
+$ E_(c,"max") = h nu - W_0 $.
 
-L'énergie d'un photon est ammené "par paquet": ces paquets (quanta)
-d'énergie sont indivisibles
-(un même photon ne peux pas arracher deux électrons) et non accumulable
-(deux photons ne peuvent pas s'ajouter pour arracher un électron).
+L'énergie est apportée « par paquets » (quanta).
+Dans l'effet photoélectrique à un photon étudié ici, un électron absorbe un photon entier d'énergie $h nu$.
+L'absorption de plusieurs photons par un même électron est possible dans d'autres régimes.
 
 Pour pouvoir arracher un électron,
 l'énergie apportée par la lumière $E = h nu$  doit être supérieur
@@ -46,7 +45,7 @@ l'énergie apportée par la lumière $E = h nu$  doit être supérieur
   + L'effet photoélectrique ne se produit qu'au-delà d'une fréquence
     seuil $nu_0$ dont la valeur dépend du métal
   + L'émission est quasi-instantanéé même à faible intensité lumineuse
-  + L'énergie cinétique des photoélectrons ne dépend pas de l'intensité
+  + Pour un métal donné, l'énergie cinétique maximale des photoélectrons ne dépend pas de l'intensité
     lumineuse mais uniquement de la fréquence de rayonnement
 ]
 
@@ -56,7 +55,7 @@ On définit le *photon* comme étant une particule de masse nulle,
 se déplaçant à la vitesse de la lumière dans le vide.
 
 On lui associe une énergie $E = planck nu = (h c)/(lambda)$ avec
-$planck = 6.62 dot 10^(-34) " J" dot "S"$ la constante de 
+$planck approx 6.626 dot 10^(-34) " J" dot "s"$ la constante de
 Planck et $nu$ la fréquence de l'onde associée.
 
 On lui associe aussi une quantité de mouvement $p$.
@@ -70,30 +69,28 @@ $ E^2 = p^2 c^2 => p = E/c = h/lambda $
 
 == Absorption et émission de photons
 
-Les atomes ont des niveaux discrets d'énergie entre les électrons,
-et l'énergie d'un photon doit correspondre exactement à ce niveau
-pour être émis ou absorbé, d'où l'apparition de raies
+Les niveaux d'énergie liés d'un atome sont discrets. L'énergie d'un photon émis ou absorbé correspond à la différence entre les deux niveaux de la transition, d'où l'apparition de raies
 à des fréquences spécifiques.
 
 == Compléments - Effet Compton
 
 #figure(image("compto.png", width: 40%))
 
-#let pi = $"photon incident"$
+#let photoninc =  $"photon incident"$
 #let er = $"e"^- "au repos"$
 #let pd = $"photon diffusé"$
 #let ed  = $"e"^- "diffusé"$
 
 On utilise (dans le cadre relativiste):
 - La conservation totale de l'énergie:
-  $ E_pi + E_er = E_pd + E_ed $
-  #resultb[$ h v + m_e c^2 = h v' + sqrt(p^2 c^2 + m_e^2 c^4) $]
+  $ E_(photoninc) + E_er = E_pd + E_ed $
+  $ h nu + m_e c^2 = h nu' + sqrt(p^2 c^2 + m_e^2 c^4) $
 - La conservation de la quantité de mouvement:
-  $ p_pi + p_er = p_pd + p_ed $
+  $ arw(p)_(photoninc) + arw(p)_er = arw(p)_pd + arw(p)_ed $
   #resultb[$ h/lambda arw(u) = h/(lambda') arw(u)' + arw(p)_ed $]
 
 On récupère la nouvelle quantité de mouvement de l'électron:
-$ arw(p_e) = h/lambda arw(u) - h/(lambda) arw(u)' $
+$ arw(p_e) = h/lambda arw(u) - h/(lambda') arw(u)' $
 On prend le produit scalaire:
 $ p_e^2 = h^2/lambda^2 + h^2/lambda'^2 - 2 h/lambda h/lambda' cos theta $
 $ p_e^2 c^2 = (h^2 c^2)/lambda^2 + (h^2 c^2)/lambda'^2 - 2 (h^2 c^2)/(lambda lambda') cos theta $
@@ -141,7 +138,7 @@ et du temps dans $CC$.
 
 La probabilité $dif P$ qu'une particule se trouve à l'instant $t$
 au sein d'un volume élémentaire $dif tau$ autour d'un point $M(x, y, z)$
-vaut le module de la fonction d'onde:
+vaut le carré du module de la fonction d'onde multiplié par ce volume:
 $ dif P(x, y, z, t) = abs(psi(M, t))^2 dif tau $
 
 == Inégalité de Heisenberg
@@ -150,10 +147,9 @@ $ dif P(x, y, z, t) = abs(psi(M, t))^2 dif tau $
 
 #let pi = math.pi
 
-On ne peut pas à la fois connâitre parfaitement la position et la 
-vitesse d'un objet. On peut connaître les deux à la fois mais
-avec une incertitude plus grande. En posant $Delta x$
-et $Delta p_x$ les incertitudes sur la position et sur la 
+On ne peut pas préparer un état quantique où la position et la quantité de mouvement sont toutes deux parfaitement déterminées.
+Leurs dispersions peuvent être toutes deux non nulles, avec une borne inférieure sur leur produit. En posant $Delta x$
+et $Delta p_x$ les écarts-types sur la position et sur la
 quantité de mouvement, ainsi que $planck.reduce = h/(2 pi)$, on a:
 $ Delta x Delta p_x >= planck.reduce/2 $
 
@@ -180,8 +176,8 @@ est discret.
 
 == Spectre de l'atome d'hydrogène
 
-En notant $R_H$ la constante de Rydberg, $n$ et $m$ les niveaux d'énergie
-de l'atome, on obtient la fréquence de la lumière émise par:
+En notant $R_H$ la constante de Rydberg, $n$ et $m>n$ les nombres quantiques principaux
+de l'atome, on obtient le nombre d'onde de la lumière émise par:
 $ 1/lambda = R_H (1/n^2 - 1/m^2) $
 
 == Modèle Plantétaire de Bohr
@@ -195,9 +191,9 @@ On considère le système de l'électron dans le référentiel
 On fait un bilan des forces:
 - La force électromagnétique: $arw(f)_e = 1/(4 pi epsilon_0) (q_e q_p)/r^2 arw(u_r)$
 
-Par le premier principe (actions réciproques):
+Par la troisième loi de Newton (actions réciproques):
 $ m_p (dif arw(v_p))/(dif t) = - m_e (dif arw(v)_e)/(dif t) $
-$ norm(arw(v)_p)/norm(arw(v_e)) = m_e/m_p << 1 $
+Dans le référentiel du centre de masse, $norm(arw(v)_p)/norm(arw(v_e)) = m_e/m_p << 1 $
 On considère donc que le proton est quasi-immobile par-rapport à 
 l'électron, et on prend le proton $P$ comme origine .
 
@@ -212,7 +208,7 @@ $ L_P = m_e r^2 dot(theta) $
 ]
 
 On calcule l'énergie mécanique:
-$ E_m = E_c + E_p = 1/2 m v^3 - e^2/(4 pi epsilon_0 r) $
+$ E_m = E_c + E_p = 1/2 m_e v^2 - e^2/(4 pi epsilon_0 r) $
 
 On fait un PFD:
 $ m arw(a) = -1/(4 pi epsilon_0) e^2/r^2 arw(u_r) $
@@ -237,22 +233,22 @@ $ sqrt((e^2 m_e r)/(4 pi epsilon_0)) = n hbar $
 
 Donc:
 $ r = (4 pi epsilon_0 n^2 hbar^2)/(m_e e^2) $
-$ v = (n hbar)/(m_e r) = (n hbar m_e e^2)/(m_e 4 pi epsilon_0 n^2 h^2)
+$ v = (n hbar)/(m_e r) = (n hbar m_e e^2)/(m_e 4 pi epsilon_0 n^2 hbar^2)
 = e^2/(4 pi epsilon_0 n hbar)
 $
 
-$ E_m = 1/2 m_e v^2 = e^2/(4 pi epsilon_0 r) $
+$ E_m = 1/2 m_e v^2 - e^2/(4 pi epsilon_0 r) $
 $ E_m = 1/2 m_e e^4/((4 pi epsilon_0)^2 n^2 hbar^2)
 - (m_e e^4)/((4pi epsilon_0)^2 n^2 hbar^2) \
 = - (m_e e^4)/(32 pi^2 epsilon_0^2 n^2 hbar^2) \
-= - E_1/n^2
+= - E_"ion"/n^2
 $
 
-$ E_1 = (m_e e^4)/(32 pi^2 epsilon_0^2 hbar^2) = 2.18 times 10^(-12) "J" = 13.6 "eV" $
+$ E_"ion" = (m_e e^4)/(32 pi^2 epsilon_0^2 hbar^2) approx 2.18 times 10^(-18) "J" approx 13.6 "eV" $
 
-$ Delta E = - E n + E m
+$ Delta E = E_m - E_n
 = (-13.6 "eV")/m^2 + (13.6 "eV")/n^2 \
-= 13.6 (1/n^2 - 1/m^2)
+= 13.6 "eV" (1/n^2 - 1/m^2)
 $
 
 $ Delta E = h c/lambda $

@@ -36,7 +36,7 @@ Branchement en courte dérivation:
   amperemetre((3, 0), name: "Am")
 
   fil("A", "r.l", "B", "r.r", i: $i_R$)
-  fil("V.l", "A", "V.r", "B", i: $i_A$)
+  fil("V.l", "A", "V.r", "B", i: $i_V$)
   fil("B", "Am.l")
   fil((-3, 0), "A", "Am.r", (4, 0), i: $i$)
 })
@@ -186,7 +186,7 @@ En choissisant judicieusement les valeurs de $R_1$ et $R_2$, on peut choisir exa
 
 On peut utiliser les ponts pour connaître la tension et l'intensité à n'importe quel point du circuit.
 
-== Lois de Kirchehhofhf
+== Lois de Kirchhoff
 
 Example de circuit:
 
@@ -194,7 +194,7 @@ Example de circuit:
 	carre((0, 0), 
 		branch(apply(source-ideale, u: tenserl($E_1$))),  
 		apply(resistor, label: $R_1$),
-		branch(top: "A", bot: "B", apply(resistor)), 
+		branch(top: "A", bot: "B", apply(resistor, label: $R_3$)),
 		apply(resistor, label: $R_2$), 
 		branch(apply(source-ideale, u: tenserl($E_2$)))
 	)
@@ -223,8 +223,8 @@ cases(
 ) \
 <=> cases(
   i_3 = -i_1 - i_2,
-  R_3 E_1 - R_3^2 i_2 - (R_1 + R_3)E_2 + (R_2 + R_3)(R_1 i R_3) = 0,
-  (R_2 + R_3)E_1 - (R_2 + R_3)(R_1 + R_2)i_1 - R_3 E_2 + R_3^2 i_1 = 0
+  R_3 E_1 - R_3^2 i_2 - (R_1 + R_3)E_2 + (R_2 + R_3)(R_1 + R_3)i_2 = 0,
+  (R_2 + R_3)E_1 - (R_2 + R_3)(R_1 + R_3)i_1 - R_3 E_2 + R_3^2 i_1 = 0
 ) \
 <=> cases(
   i_3 = -i_1 - i_2,
@@ -233,7 +233,7 @@ cases(
 )
 $
 
-$ (V dot A^(-1) dot V - V dot A^(-1) dot V)/(V^2) \
+$ (V dot A^(-1) dot V - V dot A^(-1) dot V)/((V dot A^(-1))^2) \
 (V^2 dot A^(-1))/( V^2 dot A^(-2) ) = A
 $
 
@@ -246,7 +246,7 @@ $
 			apply(source-ideale, label: tenserl($E$))
 		),
 		apply(resistor, label: $2R$),
-		branch(top: "B", down: "A", u: tenserl($u$),
+		branch(top: "B", bot: "A", u: tenserl($u$),
 			apply(resistor, label: $3R$)
 		),
 		apply(resistor, label: $R$),
@@ -258,7 +258,7 @@ $
 D'abord, on réduit notre circuit au maximum (résistances en série et en parallèle).
 On a:
 1. $ R_2 = R + 2R = 3R $
-2. $ 3R parallel 2R => R_"eq" = 1/(1/(3R) + 1/(2R)) = 1/(6/R) = (6R)/5 $
+2. $ 3R parallel 2R => R_"eq" = 1/(1/(3R) + 1/(2R)) = 1/(5/(6R)) = (6R)/5 $
 
 On réduit les deux résistances maintenant en parallèle:
 
@@ -273,8 +273,7 @@ Une fois que notre circuit est réduit à:
 	carre((0, 0), 
 		branch(apply(source-ideale)),
 		apply(resistor, label: $3R$),
-		branch(top: "B", down: "A", apply(resistor, label: $3R$)),
-		branch(apply(resistor, label: $(6R)/5$)),
+		branch(top: "B", bot: "A", apply(resistor, label: $R_1 = 33/26 R$)),
 		// (branch: )
 	)
 })
@@ -283,7 +282,7 @@ On veut connaître la tension $u_1$.
 
 On applique le pont diviseur de tension:
 
-$ u _1 = R_1 E(R_1 + R_2) = (33/26 R)/(33/26 R + 3 R) E \
+$ u _1 = (R_1 E)/(R_1 + R_2) = (33/26 R)/(33/26 R + 3 R) E \
 = (3 times 11)/(3 times 11 + 3 times 26)E = 11/37 E
 $
 
@@ -296,7 +295,7 @@ Mettons qu'on veuille connaître la tension $v$ comme il suit:
 			apply(source-ideale, u: tenserl($E$))
 		),
 		apply(resistor, label: $2R$),
-		branch(top: "B", down: "A",
+		branch(top: "B", bot: "A",
 			apply(resistor, label: $3R$)
 		),
 		apply(resistor, label: $R$),
@@ -308,7 +307,7 @@ Mettons qu'on veuille connaître la tension $v$ comme il suit:
 On se place sur la droite du circuit, et on utilise la tension de $u_1$ qu'on a déjà caculé.
 
 On trouve:
-$ v = (R_"eq" u)/(R + R_"eq") = ((6R)/5 (11E)/37)/(R + (6R)/5) = (6E)/37 $
+$ v = (R_"eq" u_1)/(R + R_"eq") = ((6R)/5 (11E)/37)/(R + (6R)/5) = (6E)/37 $
 
 == Utilisation du pont diviseur de courant
 
@@ -323,35 +322,35 @@ $ v = (R_"eq" u)/(R + R_"eq") = ((6R)/5 (11E)/37)/(R + (6R)/5) = (6E)/37 $
 	)
 })
 
-On veut connaître le courant $i_1$ passant par la résistance $R_2$.
+On veut connaître le courant $i_1$ passant par la résistance $R_1 = 3R$.
 
 On va fusionner toutes les autres résistances en une grosse résistance $R_2$, et on va appliquer le pont diviseur de courant pour trouver l'intensité $i_1$.
 
 #todo[]
 
 On calcule la valeur de la résistance $R_2$:
-1. On a l'association en série de $R$ et de $2R$ de résistance $R_"eq" = 3R$
-2. $R_"eq"$ et $3R$ en parallèle, d'où: $ R'_"eq" = 1/(1/R_"eq" + 1/(3R)) = 1/(1/(3 R) + 1/(3R)) = (3 R)/2 $
-3. $R'_"eq"$ et $R$ en série: $R_2 = (3R)/2 + R = 5/2 R$
+1. La branche de gauche comporte une résistance $R_"eq" = 2R$
+2. $R_"eq"$ et $3R$ en parallèle, d'où: $ R'_"eq" = 1/(1/R_"eq" + 1/(3R)) = 1/(1/(2R) + 1/(3R)) = (6 R)/5 $
+3. $R'_"eq"$ et $R$ en série: $R_2 = (6R)/5 + R = 11/5 R$
 
 Il ne reste plus qu'a appliquer le pont diviseur de courant:
 
 $ R_1 i_1 = R_2 i_2 <=> i_2 = R_1/R_2 i_1 $
 $ I_0 = i_1 + i_2 = i_1 + R_1/R_2 i_1 = i_1 (R_1 + R_2)/R_2 $
 $ i_1 = (R_2 I_0)/(R_1 + R_2) $
-$ i_1 = (5/2 R I_0)/(3R + 5/2 R) = 5/11 I_0 $
+$ i_1 = (11/5 R I_0)/(3R + 11/5 R) = 11/26 I_0 $
 
 On peut maintenant calculer l'intensité passant par la résistance du milieu:
 
-On dit que $R_2$ n'est plus que les deux résistances à la fin
+Au nœud du milieu, le courant $i_2$ se partage entre les résistances $2R$ et $3R$.
 
 On applique la loi des nœuds:
-$ i_2 = I_0 - i = I_0 - 5/11 I_0 = 6/11 I_0 $
+$ i_2 = I_0 - i_1 = I_0 - 11/26 I_0 = 15/26 I_0 $
 
-On a $R_1 = 3R$, $R_2 = R + 2R = 3R $
+On a deux résistances en parallèle, $3R$ et $2R$.
 
 On applique le pont diviseur de courant:
-$ i' = (3R 6/11 I_0)/(3R + 3R) = 3/11 I_0  $
+$ i' = (2R 15/26 I_0)/(3R + 2R) = 3/13 I_0 $
 
 == Double pont diviseur de tension
 

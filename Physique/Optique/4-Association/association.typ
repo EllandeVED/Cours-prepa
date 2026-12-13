@@ -19,7 +19,7 @@ On peut utiliser des conditions particulières dans ce schéma. Par exemple, si 
 $ oo -->^(lc_1) F'_1 -->^(lc_2) ... $
 
 Ou si on sait qu'une de nos lentilles donne une image à l'infini:
-$ F'_1 -->^(lc_1) oo -->^(lc_2) ... $
+$ F_1 -->^(lc_1) oo -->^(lc_2) ... $
 
 == Cas d'une système afocal
 
@@ -27,12 +27,12 @@ Mis à part les deux cas particuliers qu'on va voir (système afocal et lentille
 
 Dans un système afocal, l'infini est conjugué à l'infini:
 
-$ oo -->^(lc_1) F'_1 -->^(lc_2) ... --> F'_n -->^(lc_n) oo  $
+$ oo -->^(lc_1) F'_1 -->^(lc_2) ... --> F_n -->^(lc_n) oo  $
 
 Dans le cas particulier de deux lentilles, on a:
-$ oo -->^(lc_1) F'_1 = F'_2 -->^(lc_2) oo $
+$ oo -->^(lc_1) F'_1 = F_2 -->^(lc_2) oo $
 
-Les foyer images et objets des deux lentilles sont nécessairement confondues. On a:
+Le foyer image de la première lentille est confondu avec le foyer objet de la seconde. On a:
 $ ov(O_1 O_2) = ov(O_1 F'_1) + ov(F'_1 O_2) = f'_1 + f'_2 $
 
 == Lentilles accolées
@@ -67,7 +67,7 @@ L'œil est constitué de plusiers parties:
 2. La rétine, où les images se forment à l'aide de cellules photosensibles
 3. La pupille (la partie qui nous interésse)
 
-L'objet traverse un premier dioptre, l'humeure aqueuse, puis passe dans la pupille qui agit comme une lentille.
+La lumière traverse la cornée, l'humeur aqueuse puis la pupille, qui est l'ouverture de l'iris, avant d'atteindre le cristallin.
 
 L'œil capte des rayons de toute direction, on peut donc difficilement se placer dans les conditions de Gauss. L'iris agit ainsi comme un diaphragme qui va limiter l'angle des rayons incident.
 
@@ -78,7 +78,7 @@ L'indice entre l'humeur aqueuse et le cristallin sont généralement très proch
 === L'accomodation
 La principale caractéristique de l'œil est *l'accomodation*.
 
-Dans un œil, on ne peut déplacer ni l'écran, ni la lentille. Pour voir à différentes distances, le cristallin, qui est un muscle, va se contracter afin de modifier la distance focale de la pupille et changer.
+Dans un œil, on ne peut déplacer ni l'écran (la rétine), ni la lentille (le cristallin). Pour voir à différentes distances, le muscle ciliaire modifie la courbure du cristallin, ce qui change la distance focale de l'œil.
 
 De ce fait, cela permet de voir toute une zone. On va définir deux choses:
 - Le Punctum Remotum (PR), le point le plus éloigné qu'on peut observer.
@@ -86,10 +86,10 @@ De ce fait, cela permet de voir toute une zone. On va définir deux choses:
 
 Ces valeures sont des *points*, #underline[PAS] des distances.
 
-Lorsque l'œil regarde le PR avec la rétine, il est au repos. Le cristallin n'a pas besoin de se contracter. \
-Lorsque l'œil regarde le PP, il est le plus contracté.
+Lorsque l'œil regarde le PR avec la rétine, il est au repos. Le muscle ciliaire est relâché. \
+Lorsque l'œil regarde le PP, l'accommodation est maximale.
 
-Pour un œil normal, sans défaut, le PR est à l'infini et le PP est à $25 "cm"$.
+Pour un œil normal, sans défaut, le PR est à l'infini et on prend conventionnellement $25 "cm"$ comme distance minimale de vision distincte.
 
 === L'acuité visuelle
 
@@ -135,14 +135,14 @@ $ oo -->^(lc_c) "PR" -->^("œil myope") "rétine" $
 
 === Hypermétropie
 
-L'hypermétropie est l'inverse de la myopie. Le cristallin n'est pas assez convergent, les rayons convergent derrière la rétine.
+L'hypermétropie est l'inverse de la myopie. L'œil au repos n'est pas assez convergent pour sa longueur, les rayons convergent derrière la rétine.
 
-Or, tout les œils peuvent accomoder, l'hypermétropie peut se "régler d'elle même" en accomodant constamment. Cela-dit, l'accomodage est fatigant et l'hypermétropie se détecte par une fatigue visuelle constante.
+L'hypermétropie peut être compensée en accommodant si la capacité d'accommodation est suffisante. Cet effort peut entraîner une fatigue visuelle.
 
 Pour la rectifier, on place une lentille correctrice convergente avannt le cristallin.
 
 === Astigmatie
-Le cristallin n'est pas parfaitement sphérique, la lentille n'est pas symmétrique.
+La puissance optique de l'œil diffère selon les méridiens, le plus souvent à cause de la courbure de la cornée, parfois aussi à cause du cristallin.
 
 === Presbytie
 Le cristallin est moins souple, on peut moins accomoder.
@@ -262,8 +262,8 @@ $ oo -->^cal(L_1) F'_1 -->^cal(L_2) A $
 Il suffit que que $A$ soit situé entre le PP et le PR.
 On a deux positions extrêmes:
 - A au PR: $A = oo$, $F'_1 = F_2$
-- A au PP: $A = d_m$,
-  On a $F'_1 -->^cal(L_2) F_2 $
+- A au PP: $A$ est à la distance $d_m$ de l'œil,
+  On a $F'_1 -->^cal(L_2) "PP" $
 
 = Aberrations optiques
 
@@ -308,7 +308,7 @@ Pour réduire les aberrations chromatiques, on peut alterner lentille convergent
 
 === Aberration sphérique
 
-Lorsque les rayons n'arrivent pas dans les conditions de Gauss, l'astigmatisme n'est pas vérifié.
+Lorsque les rayons n'arrivent pas dans les conditions de Gauss, le stigmatisme approché peut être perdu.
 
 On peut placer un diaphragme sur la lentille pour limiter l'angle d'incidence des rayons incidents.
 

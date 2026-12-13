@@ -38,8 +38,8 @@ Lentille convergente:
 
 Lentille divergente:
 1. Un rayon passant par le centre de la lentille n'est pas dévié
-2. Un rayon arrivant parallèle a l'axe optique ressort en passant par l'image virtuelle $F'$
-3. Un rayon passant par le foyer objet virtuel $F$ ressort parallèlement à l'axe optique
+2. Un rayon arrivant parallèle a l'axe optique ressort comme s'il provenait du foyer image virtuel $F'$
+3. Un rayon dirigé vers le foyer objet virtuel $F$ ressort parallèlement à l'axe optique
 
 #figure(canvas({
   import draw: *

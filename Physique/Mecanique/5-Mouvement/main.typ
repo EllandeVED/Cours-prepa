@@ -6,20 +6,20 @@
 	électriques et magnétiques uniformes et stationnaires
 ]
 
-= Force de Lorenz
+= Force de Lorentz
 
-La force de Lorenz est la force qui s'exerce
+La force de Lorentz est la force qui s'exerce
 sur une particule chargée en présence d'un champ électrique
 ou magnétique.
 
 == Définition
 
-On définit la force de Lorenz $arw(f)$ par:
+On définit la force de Lorentz $arw(f)$ par:
 $ arw(f) = F_"elec" + F_"mag" =  q (arw(E) + arw(v) and arw(B))  \
 F_"elec" = q arw(E) "et" F_"mag" = q arw(v) and arw(B)
 $
 
-Avec $q$ la charge (en $"eV"$) qui peut être positive ou négative,
+Avec $q$ la charge (en $"C"$) qui peut être positive ou négative,
 $arw(v)$ la vitesse de la particule,
 $arw(E)$ le champ électrique et $arw(B)$ le champ magnétique.
 
@@ -32,10 +32,10 @@ par le champ magnétique.
 == Ordre de grandeur
 
 Les particules étudiées sont en genéral des particules possédant
-une charge élémentaire (protons ou neutrons), donc
+une charge élémentaire (protons ou électrons), donc
 $ abs(q) = e $
 
-On se place dans un environnement relativiste
+On se place dans un régime non relativiste
 (donc vitesses bien plus faible que la vitesse de la lumière),
 au max $v <= c/10$
 
@@ -47,10 +47,9 @@ Si on suppose que $F_"elec"$ est du même ordre de grandeur que $F_"mag"$, \
 on aurait alors $E approx v B approx 3 dot 10^6 " V m"^(-1)$,
 qui est un énorme champ électrique qui ne sera pas vu en général.
 
-La majorité du temps, la force électrique sera donc négligeable
-devant la force magnétique.
+Dans cet exemple avec $arw(v) perp arw(B)$, la force électrique est négligeable si $E << v B$.
 
-La force de gravitation est de l'ordre de
+La force de gravitation sur un électron est de l'ordre de
 $m g = 9.1 times 10^(-31) times 10 approx 10^(-29) "N"$ et est complètement négligeable.
 
 = Mouvement dans un champ électrique
@@ -100,7 +99,7 @@ cases(
 	dot(z) = 0
 ) \
 <=> cases(
-	x = (q E)/(2 m) t^2 + v_0 cos alpha,
+	x = (q E)/(2 m) t^2 + v_0 t cos alpha,
 	y = v_0 t sin alpha,
 	z = 0
 ) \
@@ -137,7 +136,7 @@ On sait que la force électrique est une force conservative
 #let grad = math.op("grad")
 
 On a donc:
-$ arw(F) = - grad(E_p) "avec" E_p = underbrace(q V, "potentiel électrique") + "constante" $
+$ arw(F) = - grad(E_p) "avec" E_p = underbrace(q V, "énergie potentielle électrique") + "constante" $
 
 On n'a que des forces conservatives, donc par
 théorème de l'énergie mécanique:
@@ -153,10 +152,9 @@ $Delta V$, c'est la différence de potentiel, autrement dit la tension $u$.
 
 $ Delta E_c = - q u $
 
-Si le champ éléctrique n'est pas nul, $Delta E_c$ sera forcément non-nul,
-donc la particule sera soit accélérée, soit chargée.
+Si $q Delta V != 0$, la particule gagne ou perd de l'énergie cinétique.
 
-Autrement dit, si la particule entre dans le champ magnétique en
+Autrement dit, si la particule entre dans le champ électrique en
 $x_1$ avec une vitesse $v_1$ et ressort en $x_2$, alors elle
 ressortira avec une vitesse $v_2$ soit plus grande soit plus petite que $v_1$.
 
@@ -167,7 +165,7 @@ ressortira avec une vitesse $v_2$ soit plus grande soit plus petite que $v_1$.
 	On a $arw(E) = - grad V$,
 	$ E = -(dif V)/(dif x) $
 	Donc $V = - E x + "constant"$, \
-	$ u = V_1 - V-2 = - E (x_1 - x_2) $
+	$ u = V_2 - V_1 = - E (x_2 - x_1) $
 	],
 	canvas({
 		import draw: *
@@ -178,7 +176,7 @@ ressortira avec une vitesse $v_2$ soit plus grande soit plus petite que $v_1$.
 
 		content((1, 2), $x_1$)
 		content((3, 2), $x_2$)
-		arrow((3, -0.8), (1, -0.8))
+		arrow((1, -0.8), (3, -0.8))
 		content((2, -1), $u$)
 
 		point((1, 0.5))
@@ -191,8 +189,8 @@ ressortira avec une vitesse $v_2$ soit plus grande soit plus petite que $v_1$.
 
 Si on fait l'hypothèse que la vitesse initiale est nulle
 $(v(t = 0) = 0)$, on pose $v_f$ la vitesse finale, alors on a:
-$ 1/2 m (v_f)^2 = - q U $
-$ v_f = sqrt((-2 q u)/m) "si" q "et" u "sont de signe différent, on prend l'opposé sinon" $
+$ 1/2 m (v_f)^2 = - q u $
+$ v_f = sqrt((-2 q u)/m) quad (q u <= 0) $
 
 == Déviation d'une particule chargée par un champ électrique
 
@@ -231,7 +229,7 @@ au champ électrique, limité à la distance $L$. On se place dans le plan $x, y
 On pose $theta$ la déviation entre $arw(v_0)$ la vitesse
 initiale et $arw(v_1)$ la vitesse finale.
 
-$ tan theta = diaer(x_1)/dot(y_1) $
+$ tan theta = dot(x_1)/dot(y_1) $
 
 On pose $t_1$ le temps de sortie:
 $ tan theta = (q E t_1)/(m v_0) $
@@ -252,7 +250,7 @@ Donc #resultb[$ tan theta = (q E L)/(m v_0^2) $]
 On étudie le système $q$ de masse $m$,
 on se place dans le RefTerGal, on fait un bilan des forces:
 - Le poids qui est négligeable
-- La force de Lorenz $arw(f) = q arw(v) and arw(B)$
+- La force de Lorentz $arw(f) = q arw(v) and arw(B)$
 
 == Travail de la force magnétique - Mouvement uniforme
 
@@ -349,7 +347,7 @@ En substituant $R$:
 $ T = (2 pi m)/(abs(q) B) $
 
 Dans le cas d'un champ magnétique, la vitesse angulaire $omega$
-est aussi appellée *pulsation synchrotron*:
+est aussi appellée *pulsation cyclotron*:
 $ omega = (2pi)/T = (abs(q) B)/m $
 
 #tip[
@@ -361,14 +359,11 @@ $ omega = (2pi)/T = (abs(q) B)/m $
 
 == Déviation d'une particule chargée par un champ magnétique
 
-À force équivalente, la déviation par un champ magnétique
-sera plus forte que par un champ électrique, car
-le champ magnétique va modifier la direction du vecteur vitesse,
-alors que le champ électrique va ajouter une composante
-au vecteur vitesse.
+Le champ magnétique va modifier la direction du vecteur vitesse sans changer sa norme,
+alors qu'un champ électrique uniforme fait varier la composante de la vitesse parallèle au champ.
+À norme de force égale, la déviation dépend de la composante de la force perpendiculaire à la vitesse.
 
-On ne pourra jamais suivre une trajectoire circulaire avec un champ
-électrique constant.
+Un champ électrique uniforme et constant, agissant seul, ne peut pas produire une trajectoire circulaire.
 
 #figcan({
 	import draw: *
@@ -443,10 +438,9 @@ $arw(B)$ en même temps que le champ électrique $arw(E)$.
 Donc, une fois arrivés dans la zone $a$, les électrons seront à la fois
 affectés par le champ électrique et le champ magnétique.
 
-On va modifier le champ magnétique jusqu'à ce que les deux champs
-s'annulent complètement (que l'électron suive une ligne droite).
+On règle le champ magnétique jusqu'à ce que les forces électrique et magnétique se compensent et que l'électron suive une ligne droite.
 
-On aura donc $m arw(a) = q E - q V B = 0$. \
+On aura donc $m a_y = q E - q v B = 0$. \
 En réinjectant, on aura $q/m = (d E)/(a L B^2)$
 
 == Spectromètre de masse
@@ -454,13 +448,12 @@ En réinjectant, on aura $q/m = (d E)/(a L B^2)$
 On peut utiliser les champs électriques et les champs magnétiques
 pour différencier les isotopes d'un même élément.
 
-Deux isotopes possèdent un même nombre de protons et d'électrons,
-donc possèdent une même charge.
+Deux isotopes ont le même nombre de protons. On compare ici des ions de même charge.
 
 Cependant, ils ont un nombre de neutrons différent,
 et donc une masse différente.
 
-On devra travailler avec des ions (chargés positivement)
+On devra travailler avec des ions (ici chargés positivement)
 pour pouvoir les accélerer avec des champs électromagnétiques.
 
 #grid(
