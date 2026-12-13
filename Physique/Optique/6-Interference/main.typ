@@ -65,8 +65,8 @@ contribue $0$, donc on ne voit aucune interférence.
 
 = Somme de deux sinusoïdes de même fréquence
 
-On sait qu'on peut toujours se ramener à une somme (possiblement
-infinie) d'onde harmoniques avec la transformée de Fourrier.
+On peut décomposer un signal périodique régulier par morceaux en une somme
+(possiblement infinie) d'ondes harmoniques avec la série de Fourier.
 
 On va donc simplifier le problème et se limiter à la superposition de deux ondes sinusoïdales.
 
@@ -119,7 +119,7 @@ D'où:
 $ A^2 + B^2 = X^2 cos^2(phi) + X^2 sin^2(phi) = X^2 $
 Donc $X = sqrt(A^2 + B^2)$
 $ X^2 &= (S_1 cos(phi_1) + S_2 cos(phi_2))^2 + (S_1 sin(phi_1) + S_2 sin(phi_2))^2  \
-&= S_1^2 cos^2(phi) + 2 S_1 S_2 cos(phi_1) cos(phi_2)
+&= S_1^2 cos^2(phi_1) + 2 S_1 S_2 cos(phi_1) cos(phi_2)
 + S_2^2 cos^2 (phi_2) \
 &+ S_1^2 sin^2(phi_1) + 2 S_1 S_2 sin(phi_1) sin(phi_2)
 + S_2^2 sin^2(phi_2) \
@@ -172,7 +172,7 @@ avec $lambda$ la longueur d'onde et $d_1$, $d_2$ le déphasage en longueur:
 $ phi_1 = (2pi d_1)/lambda $
 $ phi_2 = (2pi d_2)/lambda $
 
-Par exemple, on peut dire que des vagues ont une longueur d'onde (distance crête à crête) de $2$ m, et qu'une vague est en retard sur une autre de 1 m (ce qui correspond à un déphasage de $pi/2$)
+Par exemple, on peut dire que des vagues ont une longueur d'onde (distance crête à crête) de $2$ m, et qu'une vague est en retard sur une autre de 1 m (ce qui correspond à un déphasage de $pi$)
 
 \ \
 On a donc:
@@ -244,7 +244,7 @@ mis par la lumière pour parcourir une certaine distance.
 
 On note $(S M)$ le chemin optique pour aller du point $S$ à $M$.
 $ (S M) = c tau $
-Avec $tau$ le temps mis pour aller de $S$ à $M$ dans le vide.
+Avec $tau$ le temps mis pour aller de $S$ à $M$ dans le milieu parcouru.
 
 Si on se déplace dans un milieu d'indice $n$, on a:
 $ n = c/v => c = v n $
@@ -253,13 +253,13 @@ $ (S M) = n v tau
 
 == Lien entre déphasage et différence de chemin optique
 
-On pose $phi$ le déphasage entre les deux signaux $phi = phi_1 - phi_2$
+On pose $phi$ la différence des retards de phase dus à la propagation, pour deux sources en phase $phi = phi_1 - phi_2$
 
 $ phi &= phi_1 - phi_2 \
 &= (2pi)/lambda d_1 - (2pi)/lambda d_2 \
 &= k d_1 - k d_2 "avec" k = (2pi)/lambda \
 &= k (d_1 - d_2) \
-&= omega/c (d_1 - d_2) "avec" omega = k c "le vecteur d'onde"
+&= omega/c (d_1 - d_2) "avec" omega = k c "la pulsation"
 $
 
 On peut ensuite déterminer la distance avec le chemin optique:
@@ -313,7 +313,7 @@ On considère $x$ la hauteur de point $M$ sur l'écran.
 Pour obtenir le déphasage entre les deux signaux,
 on cherche à calculer $delta$, la différence de marche, avec:
 $ delta &= (S S_1 M) - (S S_2 M) \
-&+ (S S_1) + (S_1 M) - (S S_2) - (S_2 M) $
+&= (S S_1) + (S_1 M) - (S S_2) - (S_2 M) $
 On est dans un milieu homogène et isotrope, et le point $S$ est
 sur la médiatrice des points $S_1$ et $S_2$,
 donc $(S S_1) = (S S_2)$, donc:
@@ -354,30 +354,30 @@ De là, on calcule le déphasage:
 $ phi = (2pi)/lambda delta $
 
 #parachute[
-	L'intensité lumineuse $I$ est le carré de l'amplitude
+	L'intensité lumineuse $I$ est proportionnelle au carré de l'amplitude
 	lumineuse $S$.
 ]
 
 On utilise la formule d'interférence (@formula) pour des signaux
 d'amplitude égale:
-$ S^2 = 2 S^2 (1 + cos phi) $
-$ I &= I_0 (1 + cos phi) $
+$ X^2 = 2 S^2 (1 + cos phi) $
+$ I &= 2 I_0 (1 + cos phi) quad (I_0 " : intensité de chaque onde seule") $
 
-$ I &= I_0 (1 + cos((2pi)/lambda delta)) \
-&= I_0 (1 + cos(- 2pi (a x)/(lambda D))) \
-&= I_0 (1 + cos(2pi (a x)/(lambda D))) $
+$ I &= 2 I_0 (1 + cos((2pi)/lambda delta)) \
+&= 2 I_0 (1 + cos(- 2pi (a x)/(lambda D))) \
+&= 2 I_0 (1 + cos(2pi (a x)/(lambda D))) $
 
 == Notion d'interfrange
 
 On appelle interfrange $i$ la distance entre deux franges
-"blanche" (deux crêtes d'interférences constructive).
+brillantes consécutives.
 
-On mesure l'écart de déphasage entre deux crêtes:
-$ Delta phi = 2pi delta/lambda = 2pi x/i "(par définition de l'interfrange)"  $
+On mesure le déphasage en $x$ par rapport au centre de la figure :
+$ abs(Delta phi) = 2pi abs(delta)/lambda = 2pi abs(x)/i $
 
 De là, on remonte les expression pour trouver l'expression de l'interfrange:
-$ delta/lambda = x/i \
-(a x)/(D lambda) = x/i $
+$ abs(delta)/lambda = abs(x)/i \
+(a abs(x))/(D lambda) = abs(x)/i $
 
 #resultb[$ i = (D lambda)/a $]
 
@@ -419,9 +419,7 @@ $ delta/lambda = x/i \
 === Miroir de Fresnel
 
 On ajoute un deuxième miroir, on bloque les
-rayons qui sortent directement de la deuxième source
-virtuelle ($S_2$) pour éviter d'avoir des interférences
-à trois sources.
+rayons qui proviennent directement de la source réelle pour éviter une superposition à trois ondes.
 
 #figcan({
 	import draw: *

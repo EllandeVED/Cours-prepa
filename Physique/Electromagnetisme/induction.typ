@@ -14,8 +14,8 @@ circuit mobile et champ magnétique stationnaire]
 On prend deux bobines de cuivre adjacentes mais qui ne se touchent pas.
 On alimente une des bobine avec un courant éléctrique. 
 Si on déplace une des deux bobines, on observe
-un courant électrique dans l'autre bobine:
-le courant est transmit "sans fil".
+un courant induit dans l'autre bobine si son circuit est fermé :
+l'énergie est transmise « sans fil » par induction.
 
 === Expérience avec un aimant
 
@@ -48,7 +48,7 @@ ce contour:
 
 Si on a pris le "mauvais" sens par-rapport au sens du champ magnétique, il faudra rajouter des $-$ un peu partout.
 
-On définit le *flux* du champ magnétique par:
+Pour un champ uniforme et une surface plane, le *flux* du champ magnétique vaut:
 $ phi.alt = arw(B) dot S arw(n) = arw(B) dot arw(S) "en T" dot "m"^2 = "Wb (weber)" $
 
 #figcan({
@@ -119,15 +119,15 @@ variable.*
   (après tout, on genère un courant dans le fil).
 ]
 
-== Limites de la loi de Faradary
+== Limites de la loi de Faraday
 
 - Il faut qu'on puisse définir un flux à chaque instant. 
   Si, par exemple, à un moment le circuit s'ouvre, on ne peut plus
   définir de surface, donc on ne peut plus définir de flux.
   Pourtant, on observera quand même un phénomène d'induction
   (on peut le montrer avec les équations de Maxwell: 2#super[eme] année)
-- Il faut que les lignes de champ magnétique soient coupées par le 
-  flux conducteur. Dans l'autre cas, on doit introduire la notion de flux "coupé", ce qui nécessite à nouveau les équations de Maxwell.
+- Pour un circuit mobile, le déplacement peut modifier le flux, ce que l'on peut aussi décrire par le flux coupé.
+  Pour un circuit fixe, une variation temporelle du flux magnétique suffit à induire une force électromotrice.
 
 == Loi empirique ou loi de modération de Lenz
 
@@ -138,7 +138,7 @@ variable.*
 La loi de Lenz est pratique pour expliquer avec les mains "qu'est-ce qui
 va se passer".
 
-= Induction de Lorenz - Circuit mobile et champ magnétique stationnaire
+= Induction de Lorentz - Circuit mobile et champ magnétique stationnaire
 
 == Conversion d'énergie mécanique en énergie électrique - Cas de la translation - Rails de Laplace générateur
 
@@ -170,7 +170,7 @@ va se passer".
 
 })
 
-La force de Laplace est ici paramétrée par $B$ et $S$.
+Le flux magnétique est ici paramétrée par $B$ et $S$.
 Ici, le champ magnétique $B$ est constant, mais
 la surface de la spire rectangulaire (formée par la boucle de courant)
 est variable.
@@ -218,7 +218,7 @@ On intègre sur la longueur de la barre:
 $ arw(F_L) = i a B arw(u_y) $
 
 On applique le principe fondamental de la dynamique:
-$ m arw(a) = m arw(g) = arw(R) + arw(F) + arw(F_L) $
+$ m arw(a) = m arw(g) + arw(R) + arw(F) + arw(F_L) $
 $ m diaer(y) &= F + F_L \
 &= F + i a B \
 &= F - (B a v)/R a B $
@@ -242,9 +242,7 @@ On calcule la tension générée:
 $ e = - B a v = R i <=> B a v + R i = 0 $
 
 On fait un bilan énergétique:
-#tip[On multiplie la tension par l'intensité pour obtenir l'énergie
-du circuit électrique et la force par la vitesse pour obtenir l'énergie
-cinétique]
+#tip[La tension multipliée par l'intensité donne la puissance électrique, et la force multipliée scalairement par la vitesse donne la puissance mécanique.]
 
 $ cases(
   B a v + R i = 0,
@@ -278,7 +276,7 @@ $ arw(F_L) = - (a^2 B^2)/R arw(v) = - lambda arw(v) $
 La force de Laplace va causer un freinage de type frottement fluide
 proportionnel à la vitesse sur le rail.
 
-On peut donc l'utiliser pour freiner des matériaux magnétiques.
+On peut donc l'utiliser pour freiner des matériaux conducteurs.
 
 L'énergie de ce freinage n'est pas perdu: il engendre un courant
 électrique dans le circuit (c'est ce qu'on a vu plus haut dans un
@@ -294,7 +292,7 @@ de Foucaults.
 == Conversion de puissance électrique en puissance mécanique - Cas de la translation - Rails de Laplace récepteurs
 
 On reprend presque le même circuit. On rajoute juste une
-force électrique qui alimente le circuit.
+source de tension qui alimente le circuit.
 
 #figcan({
   import draw: *
@@ -340,7 +338,7 @@ $
 Sujet: barre dans le référentiel terrestre suppose galiléen.
 Bilan des actions mécaniques:
 - Poids
-- Réaction de la tige
+- Réaction des rails
 - Force de Laplace $arw(F_L)$
 
 $ dif arw(F_L) = i arw(dif l) and arw(B) $
@@ -353,12 +351,12 @@ $ m (dif v)/(dif t) = a B (E - B a v)/R $
 $ m (dif v)/(dif t) + (a^2 B^2)/(R) v = (a B E)/R  $
 
 On résout l'équadiff:
-$ v(t) = (tau/(a B)) (1 - e^(-t/tau)) "avec" tau = (m R)/(a^2 B^2) $
+$ v(t) = (E/(a B)) (1 - e^(-t/tau)) "avec" tau = (m R)/(a^2 B^2) $
 
 
 == Conversion de puissance mécanique en puissance électrique - Cas de la rotation
 
-On prend un câdre métallique orienté par-rapport à un champ électrique.
+On prend un câdre métallique orienté par-rapport à un champ magnétique.
 
 #figcan({
   import draw: *
@@ -388,10 +386,10 @@ $ phi.alt = arw(B) dot arw(S) = B S cos(pi/2 - theta) = B S sin(theta) $
 Le câdre va tourner, donc l'angle $theta$ va varier au cours du temps.
 
 Si le câdre tourne à vitesse angulaire constante $omega$, on a
-$theta = omega t$ (module $theta_0$ un angle initial)
+$theta = omega t$ si l'on choisit $theta(0)=0$
 
 On a donc $phi.alt = B S sin(omega t)$
-$ phi.alt = B S $
+$ phi.alt_"max" = B S $
 $ e = - (dif phi.alt)/(dif t) = - B S omega cos(omega t) $
 
 #figcan({
@@ -404,15 +402,15 @@ $ e = - (dif phi.alt)/(dif t) = - B S omega cos(omega t) $
 
 Par loi des mailles:
 $ e - R i = 0 $
-$ => e = - B s omega cos(omega t) $
+$ => i = e/R = - (B S omega)/R cos(omega t) $
 
 #let mom = $cal(M)$
 
-On calcule la force de laplace:
+On calcule le couple de Laplace:
 $ arw(mom) = i arw(S) $
-$ arw(F_L) = mom  $
+$ arw(Gamma)_L = arw(mom) and arw(B) $
 Donc:
-$ arw(F_L) = - (B^2 S^2 omega)/R cos^2 (omega t) arw(u_theta)  $
+$ Gamma_L = - (B^2 S^2 omega)/R cos^2 (omega t) $
 
 On fait un bilan des actions mécaniques:
 - Poids du cadre (de moment nul)
@@ -448,7 +446,7 @@ $ phi.alt_P = L i "avec" L "le coefficient d'inductance propre" $
 
 On s'interesse à une spire:
 $ phi.alt_P = arw(B) dot arw(S)
-= mu_o N/l I arw(u_x) dot S arw(u_x)
+= mu_0 N/l I arw(u_x) dot S arw(u_x)
 = (mu_0 N/l S) I = L I
 $
 
@@ -534,13 +532,13 @@ $ => e_2 = - L_2 (dif i_2)/(dif t) - M (dif i_1)/(dif t) $
 
 Par loi des mailles / loi des nœuds:
 $ cases(
-  e = - R_1 i_1 - L_1 (dif i_1)/(dif t) - M (dif i_2)/(dif t) = 0
+  e - R_1 i_1 - L_1 (dif i_1)/(dif t) - M (dif i_2)/(dif t) = 0,
   L_2 (dif i_2)/(dif t) + M (dif i_1)/(dif t) + R_2 i_2 = 0
 ) $
 
 $
 cases(
-  R_1 i_1 + j L_1 omega i_1 = j M omega i_2 = e,
+  R_1 i_1 + j L_1 omega i_1 + j M omega i_2 = e,
   j L_2 omega i_2 + j M omega i_1 + R_2 i_2 = 0
 )
 $
@@ -548,7 +546,7 @@ $
 Donc:
 $ i_2 (R_2 + j L_2 omega) = - j M omega i_1 $
 $ i_2 = (- j M omega)/(R_2 + j L_2 omega) i_1 $
-$ e = R_1 + j L_1 omega - (j M omega)^2/(R_2 + j L_2 omega) $
+$ e/i_1 = R_1 + j L_1 omega - (j M omega)^2/(R_2 + j L_2 omega) $
 
 D'un point de vue énergitique:
 
@@ -565,7 +563,7 @@ $
 
 $ 
 cases(
-  R_1 i_1 + j L_1 omega i_1 + J M omega i_2 = e,
+  R_1 i_1 + j L_1 omega i_1 + j M omega i_2 = e,
   R_2 i_2 + j L_2 omega i_2 + j M omega i_1 = 0
 )
 $

@@ -29,12 +29,12 @@ $ i = - C (dif u)/(dif t) $
 On remplace pour obtenir une équation différentielle en une seule variable:
 #grid(
 	columns: (1fr, 1fr),
-	$ u = -L C (dif^2 u)/(dif t) $,
-	$ i = -L C (dif^2 i)/(dif t) $
+	$ u = -L C (dif^2 u)/(dif t^2) $,
+	$ i = -L C (dif^2 i)/(dif t^2) $
 )
 
 On peut les écrires sous la forme:
-$ (dif^2 u)/(dif t) + omega_0^2 u = 0, "avec" omega_0 = 1/sqrt(L C) $
+$ (dif^2 u)/(dif t^2) + omega_0^2 u = 0, "avec" omega_0 = 1/sqrt(L C) $
 
 #caution[
 	La forme exacte de l'équation est essentielle pour dire qu'il s'agit d'un oscillateur harmonique. Par exemple, une équation du type
@@ -54,7 +54,7 @@ On a deux constantes à déterminer: $(A, B)$ ou $(U, phi)$, en utilisant les co
 Pour obtenir les conditions initiales, on utilisera toujours les conditions de continuité. \
 Ici, comme on a deux conditions initiales à déterminer, il nous faudra deux conditions de continuité:
 - La continuité de la tension aux bornes de $C$
-- La continuité de l'intensité traversant $I$
+- La continuité de l'intensité traversant $L$
 
 == Bilan énergétique
 
@@ -128,7 +128,7 @@ $ Delta = (omega_0/Q)^2 - 4 omega_0^2 = omega_0^2 (1/Q^2 - 4) $
   #tip[ Le régime transitoire fini par disparaître: les exponentielles doivent tendre vers 0 ]
   $r_2 < 0$ de manière évidente. Pour $r_1$:
   $ - omega_0/(2 Q) + omega_0/(2 Q) underbrace(sqrt(1 - 4 Q^2), < 1) $
-  $sqrt(1 - 4Q^2 < 1)$, donc $r_1 < 0$.
+  $sqrt(1 - 4Q^2) < 1$, donc $r_1 < 0$.
   
   On appellera ce régime le régime *apériodique*.
 
@@ -151,7 +151,7 @@ $ Delta = (omega_0/Q)^2 - 4 omega_0^2 = omega_0^2 (1/Q^2 - 4) $
   La solution est alors de la forme:
   $ u(t) = A e^(r_0 t) + B t e^(r_0 t) = (A + B t) e^(r_0 t) $
   
-  Le régime critique est le plus rapide dans le retour à zéro.
+  Le régime critique est le plus rapide des régimes sans oscillations pour le retour à l'équilibre.
   #figure(caption: [Simulation d'un régime critique], image("./simul_critique.png", width: 50%))
 
 - Si $Delta < 0$,
@@ -166,7 +166,7 @@ $ Delta = (omega_0/Q)^2 - 4 omega_0^2 = omega_0^2 (1/Q^2 - 4) $
   $
   #tip[Pour la forme de la solution:
 	la partie réelle des solutions complexes détermine l'amortissement,
-	la partie complexe détermine la période.
+	la partie imaginaire détermine la période.
   ]
   On appellera $omega$ la *pseudo-pulsation*, et ce régime *pseudo-périodique*.
   #figure(
@@ -177,13 +177,13 @@ $ Delta = (omega_0/Q)^2 - 4 omega_0^2 = omega_0^2 (1/Q^2 - 4) $
   On peut ainsi calculer la *pseudo-période*:
   $ T = (2pi)/omega = (4 pi Q)/(omega_0 sqrt(4 Q^2 - 1)) $
   Pour qualifier la baisse d'amplitude avec le temps, on définit le décrément logarithmique:
-  $ delta = ln(u(t + n T)/(u(t + (n+1) T))) = 1/N ln(u(t + n T)/(u(t + (n + N)t))) $
+  $ delta = ln(u(t + n T)/(u(t + (n+1) T))) = 1/N ln(u(t + n T)/(u(t + (n + N)T))) $
   #note[On calcule la valeur d'avant sur la valeur d'après: on mesure la décroissance.]
   
   On reprend la forme $u(t) = U cos(omega t + phi) e^(-t omega_0/(2 Q))$:
   $ delta &= ln(u(t + n T)/u(t + (n+1) T)) \
   &= ln((U cos(omega (t + n T) + phi)e^(-(t + n T) omega_0/(2 Q)))/
-	(U cos (omega (t + (n+1)T))e^(-(t + (n + 1) T) omega_0/(2 Q)))) \
+	(U cos (omega (t + (n+1)T) + phi)e^(-(t + (n + 1) T) omega_0/(2 Q)))) \
   $ 
   Les cosinus sont pris à une période d'écart, et sont donc égaux:
   $
@@ -211,7 +211,7 @@ Si on applique un échelon de tension, on tend juste vers un régime permanent d
 On repart de l'équation différentielle:
 $ e = u + u_R + u_L \
 e i = u i + R i i + L (dif i)/(dif t) i \
-e i = u C (dif u)/(dif t) + R i^2 + (dif)/(dif u) ( 1/2 L i^2 ) \
+e i = u C (dif u)/(dif t) + R i^2 + (dif)/(dif t) ( 1/2 L i^2 ) \
 e i = dif/(dif t) (1/2 C u^2) + dif/(dif t) (1/2 L i^2) + R i^2
 $ 
 Une partie est stockée dans la capacité, une partie est stockée dans la bobine, et une partie part en effet Joule dans la résistance.
@@ -234,7 +234,7 @@ $ i = i_1 + i_2 $
 $ i_1 = C (dif u)/(dif t) $
 $ i_2 = u/R $
 
-$ i = C (dif u_C)/(dif t) <=> (dif u_C)/(dif t) = i/c $
+$ i = C (dif u_C)/(dif t) <=> (dif u_C)/(dif t) = i/C $
 $ e = u + R i + u_C $
 
 On dérive:
@@ -255,4 +255,4 @@ $ (dif^2 u)/(dif t^2) + 3/(R C) (dif u)/(dif t) + 1/(R^2 C^2) u = 1/(R C) (dif e
 $ omega_0^2 = 1/(R^2 C^2) <=> omega_0 = 1/(R C)  $
 $ omega_0/Q = 3/(R C) <=> Q = 1/3 $
 
-Le circuit sera toujours apériodique car $Q < 1/2$, on a donc un fort amortissement (logique car dans un $R L C$ série, $Q = 1/R sqrt(L/C)$).
+Le circuit sera toujours apériodique car $Q < 1/2$, on a donc un fort amortissement (ici $Q=1/3$. À titre de comparaison, dans un $R L C$ série, $Q = 1/R sqrt(L/C)$).

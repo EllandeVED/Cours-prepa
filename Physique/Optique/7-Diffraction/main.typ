@@ -13,11 +13,11 @@ d'Young, on observe des raies qui ont toutes
 même taille. On parle alors *d'interférence*.
 
 Si on fait briller de la lumière à travers un 
-dispositif à double fente, on observe une raie
-centrale, et des raies de taille décroissante autout.
+dispositif à une seule fente, on observe une raie
+centrale, et des raies d'intensité décroissante autour.
 On parle alors de *diffraction*.
 
-#figure(caption: [Figure de diffraction d'une double fente], image("figure_diffraction.png", width: 40%))
+#figure(caption: [Figure de diffraction d'une fente simple], image("figure_diffraction.png", width: 40%))
 
 En optique géométrique, on s'attendrait à ce que si un
 faisceau parallèle à une fente passe à travers cette fente,
@@ -62,7 +62,7 @@ On mesure la taille des taches en faisant varier les différents paramètres:
 
 === Pour une ouverture $a$ constante
 
-Pour des angles $theta$ petits, on a $theta approx L/D$,
+Pour des angles $theta$ petits, on a $theta approx L/(2D)$,
 et la largeur suit en effet une relation pseudo-linéaire avec $D$:
 
 #figure(caption: [Largeur $L$ de la tache centrale en fonction de $D$], image("graphe_l_fonc_d.png", width: 50%))
@@ -71,7 +71,7 @@ et la largeur suit en effet une relation pseudo-linéaire avec $D$:
 
 #figure(caption: [Largeur $L$ en fonction de la largeur $a$ de la fente ou de l'inverse de $a$ pour $D = 1.8upright(" m")$], image("graphe_l_fonc_theta.png"))
 
-$L = K/a$ avec $K = 11.10^(-7) upright(" "m^2)$
+$L = K/a$ avec $K = 1.1 times 10^(-6) upright(" "m^2)$
 
 === Loi de la diffraction pour une fente
 
@@ -84,9 +84,9 @@ $L = K/a$ avec $K = 11.10^(-7) upright(" "m^2)$
 
 #figure(caption: [Figure de diffraction à travers une ouverture], image("./tache_centrale.png", width: 30%))
 
-À travers une double fente, la fentre centrale est deux fois plus grande que la deuxième. Ici, la tache centrale est $1.22$ fois plus grande que la deuxième. (lié aux fonctions de Bessel).
+À travers une fente simple, la tache centrale est deux fois plus large qu'une tache secondaire, dans l'approximation des petits angles. Pour une ouverture circulaire, le facteur $1.22$ dans l'angle du premier minimum provient du premier zéro d'une fonction de Bessel.
 
-Dans ce cas ci, l'angle de diffraction vérifie donc $sin theta = 1.22 lambda/a$
+Dans ce cas ci, l'angle entre l'axe et le premier minimum vérifie donc $sin theta = 1.22 lambda/a$
 
 = Principe et approche qualitative de la diffraction
 

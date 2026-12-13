@@ -82,7 +82,7 @@ Un solide est un système continu de points.
 Pour obtenir son moment cinétique, on remplace la sommation discrète
 par une sommation continue:
 
-Dans un solide quelconque, la masse peut varier.
+Dans un solide quelconque, la masse volumique peut varier d'un point à l'autre.
 On a, en chaque point $M$ du solide:
 $ underbrace(dif m, "\"masse" \ "élémentaire\"") = underbrace(rho (M), "masse" \ "volumique") underbrace(dif tau, "volume" \ " élementaire") $
 
@@ -97,7 +97,7 @@ $
 
 On se place en coordonnées cylindriques:
 $
-arw(O M) = r arw(u_r) + z arw(u_r) \
+arw(O M) = r arw(u_r) + z arw(u_z) \
 arw(v_ref) (M) = dot(r) arw(u_r) + r dot(theta) arw(u_theta) + dot(z) arw(u_z) $
 Donc:
 $
@@ -120,12 +120,12 @@ $ L_axe = omega J_axe "avec" J_axe = intsolid r^2 rho(M) dif tau $
 #figure(caption: [Les moments d'inertie étudiés], image("moment.png", width: 80%))
 
 + Moment d'inertie d'un cylindre de masse $M$, de densité constante $rho$, de rayon $R$
-  et de hauteur $h$ autour d'un axe passant par le centre du cylindre.
+  et de hauteur $h$ autour de son axe de révolution.
   On a:
   $ dif m = rho dif tau = rho (dif r) (r dif theta) (dif z) = rho r dif r dif theta dif z $
 
   On intègre sur le cylindre (sur une ligne ($[0, R]$), qu'on balaye sur le cercle $[0, 2pi]$ et sur toute la hauteur ($[0, h]$)) d'où:
-  $ J_axe &= integral_0^R integral_0^(2pi) integral_0^h r^3 rho r dif r dif theta dif z \
+  $ J_axe &= integral_0^R integral_0^(2pi) integral_0^h r^3 rho dif z dif theta dif r \
   &= rho integral_0^R (integral_0^(2pi) (integral_0^h 1 dif z) dif theta)r^3 dif r \
   &= rho integral_0^R (2pi h) r^3 dif r \
   &= 2 pi h rho [r^4/4]_0^R \
@@ -134,7 +134,7 @@ $ L_axe = omega J_axe "avec" J_axe = intsolid r^2 rho(M) dif tau $
 
 + Moment d'inertie d'une tige (infiniment fine) de masse $M$ de longueur $l$ de masse linéique $lambda = M/l$ 
   (en $"kg"dot"m"^(-1)$)
-  par-rapport à un axe passant par son milieu:
+  par-rapport à un axe perpendiculaire à la tige et passant par son milieu:
   $ dif m = lambda dif x $
   $ J_axe = integral_(-l/2)^(l/2) (lambda dif x) r^2 $
   Comme la tige est infiniment fine, le rayon à partir du centre est égale à la distance au centrer sur l'axe $x$, d'où:
@@ -142,13 +142,13 @@ $ L_axe = omega J_axe "avec" J_axe = intsolid r^2 rho(M) dif tau $
   &= lambda [x^3/3]_(-l/2)^(l/2) = (lambda l^3)/12 = (M l^2)/12
   $
 
-+ Moment d'intertie d'une tige  de longueur $l$, de 
++ Moment d'inertie de la même tige autour d'un axe perpendiculaire passant par une extrémité :
   $ J_axe = integral_0^l (lambda dif x) x^2 = (lambda l^3)/3 $
 
-+ Moment d'interie d'une sphère de centre $O$, de rayon $R$,
++ Moment d'interie d'une boule homogène de masse $M$ et de masse volumique $rho$, de centre $O$, de rayon $R$,
   avec un axe $axe$ passant par son centre $O$.
   On se place en coordonnées sphériques:
-  $ dif tau = (dif r) (r dif theta) (pi sin theta dif phi) $
+  $ dif tau = (dif r) (r dif theta) (r sin theta dif phi) $
   On appelle $x$ la *distance à l'axe* et $r$ la distance dans les coordonnées sphériques:
   #figcan({
     import draw: *
@@ -169,16 +169,16 @@ $ L_axe = omega J_axe "avec" J_axe = intsolid r^2 rho(M) dif tau $
   On a donc:
   $ x = r sin theta $
 
-  $ J_axe &= integral_0^R integral_0^pi integral_0^(2pi) x^2 r dif r dif theta pi sin theta dif phi \
-  &= integral_0^R integral_0^pi integral_0^(2pi) r^4 (sin theta)^3 dif r dif theta pi dif phi \
-  &= pi integral_0^R (integral_0^pi (integral_0^(2pi) 1 dif phi) (sin^3 theta dif theta) r^4 dif r \
-  &= pi integral_0^R (integral_0^pi 2pi sin^3 theta dif theta) r^4 dif r \
-  &= 2 pi^2 integral_0^R (integral_0^pi sin^3 theta dif theta) r^4 dif r \
+  $ J_axe &= integral_0^R integral_0^pi integral_0^(2pi) x^2 rho r^2 sin theta dif phi dif theta dif r \
+  &= integral_0^R integral_0^pi integral_0^(2pi) rho r^4 (sin theta)^3 dif phi dif theta dif r \
+  &= rho integral_0^R (integral_0^pi (integral_0^(2pi) 1 dif phi) sin^3 theta dif theta) r^4 dif r \
+  &= rho integral_0^R (integral_0^pi 2pi sin^3 theta dif theta) r^4 dif r \
+  &= 2 pi rho integral_0^R (integral_0^pi sin^3 theta dif theta) r^4 dif r \
   &"(faire un changement de variable ou linéariser pour calculer le "sin^3 theta")" \
-  &= 2 pi^2 integral_0^R 4/3 r^4 dif r  \
-  &= 8/3 pi^2 integral_0^R r^4 dif r  \
-  &= 2 times 4/3 pi^2 [r^5/5]_0^R \
-  &= (2 pi^2 R^5)/5 4/3 
+  &= 2 pi rho integral_0^R 4/3 r^4 dif r  \
+  &= 8/3 pi rho integral_0^R r^4 dif r  \
+  &= 2 times 4/3 pi rho [r^5/5]_0^R \
+  &= (8 pi rho R^5)/15 = 2/5 M R^2
 $
 
 = Actions mécaniques s'exerçant sur un solide en rotation
@@ -193,11 +193,11 @@ $
 
 #let momforce = $arw(cal(M)_O)$
 
-Avec $arw(O M)_i$ le point d'application de la force $arw(F_i)$:
+Avec $M_i$ le point d'application de la force $arw(F_i)$ :
 
-$ momforce (sum_i arw(f_i)) = sum_i arw(O M)_i and arw(F_i) 
+$ momforce = sum_i arw(O M_i) and arw(F_i)
 "et"
-cal(M)_axe = momforce (sum_i arw(F_i)) dot arw(u_axe)
+cal(M)_axe = momforce dot arw(u_axe)
 $
 
 == Couple de deux forces
@@ -209,8 +209,8 @@ $
 On dit que deux forces $arw(F_1)$ et $arw(F_2)$ forment un couple 
 $(arw(F_1), arw(F_2))$ par-rapport à $axe$ si:
 - Les deux forces sont *opposées*: $arw(F_1) = - arw(F_2)$
-- Le moment de la résultante des forces n'est pas nul et est proportionnel à la distance:
-  $ cal(M)_axe (arw(F_1) + arw(F_2)) = F d != 0  $
+- La norme du moment total des deux forces n'est pas nul et est proportionnel à la distance:
+  $ norm(momforce(arw(F_1)) + momforce(arw(F_2))) = F d != 0 $
 
 Avec $d_1$ la distance entre $O$ et le projeté orthogonal de $O$ sur $(F_1)$
   (la distance entre $O$ et $(F_1)$),
@@ -336,7 +336,7 @@ $ arw(v_ref) (M) = r dot(theta) arw(u_theta) => v_ref (M)^2 = r^2 dot(theta)^2 $
 En reprenant l'expression de l'énergie cinétique:
 $ E_c &= intsolid 1/2 rho dif tau r^2 dot(theta)^2 \
 &= 1/2 dot(theta)^2 underbrace(intsolid rho dif tau r^2, J_axe) \
-&- 1/2 dot(theta)^2 J_axe
+&= 1/2 dot(theta)^2 J_axe
 $
 
 == Puissance et travail
@@ -389,7 +389,7 @@ $ cal(M)_axe (m arw(g)) + cal(M)_axe (arw(T)) = 0
 => cal(M)_axe (m arw(g)) = - cal(M)_axe (arw(T))
 $
 
-On calcule le moment cinétique:
+On calcule le moment du poids:
 $ cal(M)_axe (m arw(g)) = cal(M)_A (m arw(g)) dot arw(u_axe)
 = - m g A G cos alpha = - m g (A B)/2 cos alpha
 $
@@ -398,10 +398,10 @@ D'où:
 $ T = (m g)/(2 tan alpha) = 61.7 "N" $
 
 On en déduit:
-$ R_T = T = 61.7 "N" "et" m g = R_N = 9.81 times 15 = 147.15 "N" $
+$ R_T = T = 61.7 "N" "et" m g = R_N = 9.8 times 15 = 147 "N" $
 
-On peut calculer le coefficient de frottement sec:
-$ f = R_T/R_N approx 0.4 $
+On peut calculer une borne inférieure du coefficient de frottement statique:
+$ f >= R_T/R_N approx 0.4 $
 
 == Pendule pesant
 
@@ -434,7 +434,7 @@ $ E_c = 1/2 J_axe dot(theta)^2 $
 $ delta W(m arw(g)) &= m arw(g) dot dif arw(O G) \
 &= m arw(g) dot a dif theta arw(u_theta) \
 &= - m g sin theta a dif theta \
-&= -d (- M g a cos theta)
+&= -dif (- m g a cos theta)
 $
 
 On pose l'energie potentielle:
@@ -442,7 +442,7 @@ $ E_p = - m g a cos theta + "constante" $
 $ E_c + E_p = "constante car pas d'actions mécaniques non conservatives" $
 $ 1/2 J_axe dot(theta)^2 - m g a cos theta = "constante" $
 On dérive:
-#resultb[$ J_axe diaer(theta) dot(theta) + m g a sin theta = 0 $]
+#resultb[$ J_axe diaer(theta) dot(theta) + m g a sin theta dot(theta) = 0 $]
 
 ===
 
@@ -485,12 +485,12 @@ $ diaer(alpha) + (C alpha)/J = 0 $
 On retrouve un oscillateur harmonique, on identifie:
 $ omega_0^2 = C/J => T_0 = 2pi sqrt(J/C) $
 
-=== Relation entre $alpha$ et $diaer(alpha)$
+=== Relation entre $alpha$ et $dot(alpha)$
 
 On applique le théorème de l'énergie mécanique:
 $ Delta(E_c + E_p) = W_"non conservative" = 0 $
 On calcule l'énergie potentielle du couple de rappel:
-$ cal(P) = - C alpha dot(alpha) => delta W = C alpha d alpha = - dif (underbrace(1/2 C alpha^2, E_p)) $
+$ cal(P) = - C alpha dot(alpha) => delta W = -C alpha dif alpha = - dif (underbrace(1/2 C alpha^2, E_p)) $
 On utilise l'expression de l'énergie cinétique:
 $ E_c = 1/2 J dot(alpha)^2 $
 $ E_c + E_p = "constante" $

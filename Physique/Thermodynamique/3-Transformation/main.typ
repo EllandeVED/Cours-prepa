@@ -27,7 +27,7 @@ On appelle une *tranformation thermodynamique* le passage
 d'un état d'équilibre thermodynamique à un autre état
 d'équilibre thermodynamique.
 
-Le système passera par une succession d'états où il ne sera pas
+Le système peut passer par une succession d'états où il ne sera pas
 à l'équilibre.
 
 #figcan(caption: [Aux états $A'$ ou $B'$, le système n'est pas à l'équilibre], {
@@ -48,7 +48,7 @@ On parle de *transformation élémentaire* si entre deux instants proches (sépa
 les variables d'état du système vont être très proches.
 On peut la penser comme une transformation continue.
 
-Sinon, on parle de *transformation finie* (transformation discontinue).
+Sinon, on parle de *transformation finie* (entre deux états séparés d'un écart fini).
 
 == Transformation quasi-statique
 
@@ -77,8 +77,8 @@ les caractéristiques qu'elles vérifient:
   pour pouvoir parler de pression)
 - Une transformation est *monotherme* si la température extérieure $T_"ext"$
   reste constante pendant la transformation.
-- Une transformation est *isotherme* si elle est quasi-statique et que la température $T$ du système reste constante.
-- Une transformation est *isochore* si elle est quasi-statique et que
+- Une transformation est *isotherme* si la température $T$ du système reste constante.
+- Une transformation est *isochore* si
   le volume $V$ du système reste constant.
 - Une transformation est *polytropique d'ordre $k$* si elle est
   quasi-statique et que $P V^k$ reste constant.
@@ -89,8 +89,7 @@ les caractéristiques qu'elles vérifient:
 
 #tip[
 	- Une transformation est "mono$-X$" si le $X$ _extérieur_ reste constant pendant la transformation
-	- Une transformation est "iso$-X$" si elle est quasi-statique
-	  et que le $X$ _intérieur_ reste constant.
+	- Une transformation est "iso$-X$" si le $X$ du système reste constant.
 ]
 
 = Formes et transferts d'énergie
@@ -104,9 +103,8 @@ n'est pas conservative). \
 On va chercher à inclure cette forme d'énergie pour définir
 une sorte d'énergie "totale" qui elle restera constante.
 
-On observe une dissipation d'énergie sous forme de chaleur
-(et donc une augmentation de la température)
-là où il y a des frottements.
+On observe une dissipation d'énergie mécanique en énergie interne
+là où il y a des frottements. Cela peut entraîner une augmentation de la température.
 
 On inclut donc l'énergie perdue dans les frottements dans
 *l'énergie interne* d'un système (on parle de transfert de l'énergie mécanique vers l'énergie interne), et on définit une nouvelle
@@ -129,7 +127,7 @@ On sépare donc:
     une énergie potentielle (par exemple, le modèle de Van der Walls).
   ]
 
-On nomme $E$ l'énergie totale, qui se conserve toujours et qui
+On nomme $E$ l'énergie totale, qui se conserve pour un système isolé et qui
 décrit un système dans son ensemble:
 $ E = E_m + U $
 
@@ -138,9 +136,9 @@ $ E = E_m + U $
 On appelle transfert d'énergie le déplacement d'énergie
 d'un endroit vers un autre ou la transformation d'une énergie en un autre type.
 
-Un *travail* est un transfert d'énergie mécanique en énergie mécanique.
+Un *travail* est un transfert d'énergie associé à l'action de forces lors d'un déplacement.
 
-Il peut y avoir transfert d'énergie sans qu'il y ait de travail.
+Pour un système fermé, il peut y avoir transfert d'énergie sans qu'il y ait de travail.
 On parlera alors toujours de *transfert thermique*.
 
 #note[
@@ -315,12 +313,12 @@ $
 	&= P V ln (V_"init"/V_"fin")
 	$
     ],
-	[Si $k > 1$
-	$ W &= - C [1/(k-1) V^(1-k)]_"init"^"fin" \
-	&= - C/(k - 1) times (1/V_"fin"^(k-1) - 1/V_"init"^(k-1)) \
-	&= 1/(k-1) times (C/V_"init"^(k-1) - C/V_"fin"^(k-1)) \
-	&= 1/(k-1) times ((P_"init" V_"init"^k)/V_"init"^(k-1) - (P_"fin" V_"fin"^k)/V_"fin"^(k-1)) \
-	&= (P_"init" V_"init" - P_"fin" V_"fin")/(k-1)
+	[Si $k != 1$
+	$ W &= - C [1/(1-k) V^(1-k)]_"init"^"fin" \
+	&= C/(k - 1) times (1/V_"fin"^(k-1) - 1/V_"init"^(k-1)) \
+	&= 1/(k-1) times (C/V_"fin"^(k-1) - C/V_"init"^(k-1)) \
+	&= 1/(k-1) times ((P_"fin" V_"fin"^k)/V_"fin"^(k-1) - (P_"init" V_"init"^k)/V_"init"^(k-1)) \
+	&= (P_"fin" V_"fin" - P_"init" V_"init")/(k-1)
 	$
     ]
 )
@@ -336,8 +334,7 @@ On sera parfois amené à parler de puissance des forces de pression plutôt que
 
 == Origine microscopique
 
-Les transferts thermiques traduisent la non-conservation des transferts mécaniques. \
-Ils se manifestent donc dans le cadre des forces _non-conservatives_.
+Un transfert thermique est un échange d'énergie lié à une différence de température.
 
 De la même manière qu'on exprime l'_agitation thermique_ microscopique
 avec la _température_ macroscopique,
@@ -360,10 +357,8 @@ est la notation pour les travaux)
 On répertorie trois types de transferts thermiques différents:
 
 - #def[Convection thermique]:
-  Déplacement de température pour une raison autre que l'agitation
-  thermique. \
-  Par exemple: on déplace physiquement un objet chaud
-  ou un courant d'air chaud monte.
+  Transport d'énergie thermique dû au mouvement macroscopique d'un fluide. \
+  Par exemple : un courant d'air chaud monte.
 - #def[Diffusion thermique]:
   Diffusion microscopique de la température
   par l'agitation thermique.
@@ -416,17 +411,17 @@ pour les transferts thermiques:
 	[Concept], [Électricité], [Thermique],
 	[Différence \ de potentiel],
 	[Notion de tension: $ V_1 - V_2 = U "(volts)" $
-	Énergie potentielle associée:
+	Champ électrique associé:
 	$ arw(E) = - grad V $
 	Et on verra $arw(j)$, \ la densité volumique de courant:
 	$ arw(j) = underbrace(sigma, "conductivité") arw(E) $
     ],
 	[Différentiel thermique:
 	$ T_1 - T_2 = Delta T "(kelvins)" $
-	Énergie potentielle associée:
+	Opposé du gradient de température:
 	$ - grad T $
-	Loi de Fourrier, avec $arw(j_"th")$ \
-	la densité volumique thermique:
+	Loi de Fourier, avec $arw(j_"th")$ \
+	la densité de flux thermique:
 	$ arw(j_"th") = - underbrace(lambda, "conductivité" \ "thermique") grad T $
     ],
 	[Flux],
@@ -439,7 +434,7 @@ pour les transferts thermiques:
 	[
 	  En intégrant la densité volumique thermique,
 	  on obtient le flux thermique:
-	  $ flux = integral.double arw(j_"th") dif arw(S) "(watts)" $
+	  $ flux = integral.double arw(j_"th") dot dif arw(S) "(watts)" $
     ],
 	[Résistance],
     [
@@ -454,7 +449,7 @@ pour les transferts thermiques:
     $ R_"th" = (Delta T)/flux "(kelvins/watts)" $
 	Si on se place sur un objet de longueur $l$,
 	de surface $S$ et de conductivité thermique constante $lambda$,
-	on obtient de même la résistivité thermique:
+	on obtient de même la résistance thermique:
 	$ R_"th" = 1/lambda l/S $ ]
 )
 
@@ -596,10 +591,8 @@ laquelle aucun transfert thermique ne s'opère.
 
 Dans une transformation monotherme, l'extérieur
 reste à température constante,
-ce qui implique très souvent un transfert thermique 
-de l'extérieur vers l'intérieur.
+ce qui permet un transfert thermique dans un sens ou dans l'autre selon les températures.
 
-De même pour une transformation isotherme, qui de plus
-est quasi-statique, et qui doit donc être plutôt
-lente (l'inverse de ce qu'on veut pour observer une transformation
-adiabatique)
+Une transformation isotherme garde la température du système constante.
+En pratique, elle doit souvent être assez lente pour permettre les échanges thermiques.
+Une transformation adiabatique peut être rapide ou lente si les parois sont calorifugées.

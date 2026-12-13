@@ -185,14 +185,14 @@ $ und(s) = mu_0 und(epsilon) - p und(i_s) $
 
 Dans un modèle idéal,
 - le coefficient d'amplification $mu_0$ tend vers $+oo$
-- l'impédance équivalente en entrée tend vers $+ oo$ (donc $i_e = i_s = 0$)
+- l'impédance équivalente en entrée tend vers $+ oo$ (donc $i_+ = i_- = 0$)
 - l'impédance de sortie est nulle: source idéale de tension
 
 On note un ALI idéal avec un petit symbole $+oo$ en dessous du triangle.
 
 === Conséquences du modèle idéal sur la caractéristique
 
-La caractéristique forme une fonction d'heaviside et
+La caractéristique comporte deux plateaux de saturation et un segment vertical en $epsilon=0$ et
 $epsilon_"min" = epsilon_"max" = 0$
 
 #figcan({
@@ -224,9 +224,7 @@ et changent le comportement du circuit de manières différentes:
 
 === Saturation en tension
 
-Sin on passe un signal en entrée qui dépasse les
-valeurs de saturation de l'ALI, on observera la saturation
-en sortie:
+On observe une saturation lorsque la tension de sortie prévue en régime linéaire dépasse les limites de sortie de l'ALI :
 
 #plot((-10, 10), color: auto,
 	(x => calc.sin(x)),
@@ -245,15 +243,14 @@ On pose alors:
 $ und(s) = und(mu) (omega) times (und(v_+) - und(v_-)) $
 $ und(mu)(omega) = (mu_0)/(1 + (j omega)/omega_c) $
 
-Avec $mu_0 approx 10^5$ et $omega_c approx 100 "rad"$ en pratique.
+Avec $mu_0 approx 10^5$ et $omega_c approx 100 "rad/s"$ en pratique.
 
 #figure(caption: [Diagramme de bode de l'amplificateur linéaire integré], image("bode.png", width: 50%))
 
 === Vitesse de balayage ou slew rate
 
-Le composant met un certain temps à réagir.
-On appelle ce retard la #def[vitesse de balayage] ou
-le #def[slew rate] du composant.
+La tension de sortie du composant ne peut pas changer instantanément.
+La #def[vitesse de balayage], ou #def[slew rate], est la vitesse maximale de variation de cette tension, $abs((dif s)/(dif t))$.
 
 === Courants de polarisation
 
@@ -274,7 +271,7 @@ Ducoup, les courants de polarisation ne sont pas toujours rigoureusement nuls, i
 	[Produit gain - Bande passante], $3 "MHz"$, $1.5 "MHz"$,
 	[Impédance d'entrée], $Z_d = 1 "G"Omega$, $Z_d = 1 "M"Omega$,
 	[Tension de décalage], $V_"off" < 15 "mV"$, $V_"off" < 7.5 "mV"$,
-	[Slew rate (retard)], 
+	[Slew rate (vitesse de balayage)],
 ))
 
 = Quelques montages en régime linéaire
@@ -313,15 +310,15 @@ Ducoup, les courants de polarisation ne sont pas toujours rigoureusement nuls, i
 On boucle sur le $-$, et l'impédance s'adapte en tension.
 
 $
-mu = und(s)/und(e) = mu_0/(1 + (j omega/omega_0)) \
+und(mu) = und(s)/und(epsilon) = mu_0/(1 + (j omega/omega_0)) \
 s + 1/omega_0 (dif s)/(dif t) = mu_0 (v_+ - v_-) \
 v_- = s \
 v_+ = e \
 s + 1/omega_0 (dif s)/(dif t) = mu_0 (e - s) \
 1/(omega_0) (dif s)/(dif t) + (1 + mu_0) s = mu_0 e \
-s_H (t) = e^(-t/tau) \
+s_H (t) = A e^(-t/tau) \
 tau = 1/((1 + mu_0) omega_0) \
-s_P (t) = (h_0)/(1 + mu_0) e approx e \
+s_P (t) = mu_0/(1 + mu_0) e approx e quad (e "constant") \
 s = s_H + s_P
 $
 
@@ -336,14 +333,14 @@ underbrace(1/omega_0, > 0) (dif s)/(dif t) + underbrace((1 - mu_0), < 0) s = - m
 $
 
 Donc:
-$ s(t) = S e + t/tau  $
+$ s(t) = (mu_0 e)/(mu_0 - 1) + S e^(t/tau) quad (e "constant") $
 $ tau = 1/((mu_0 - 1) omega_0) $
 
 On pourrait s'attendre à ce que $s -> +oo$,
 mais en réalité on sature,
-donc $s -> V_"sat"$
+donc $s -> plus.minus V_"sat"$ suivant le signe de $S$
 
-Donc la boucle $+$ est complètement inutile.
+Cette boucle positive ne permet pas de réaliser un suiveur stable.
 
 == Montage non inverseur
 
@@ -354,10 +351,10 @@ donc $epsilon = 0$
 
 $ epsilon = v_+ - v_- $
 $ v_+ = e \
-v_- = (R_1 s)/(R_1 + R_2) - underbrace((R_1 R_2 i_0)/(R_1 + R_2), = 0 "car idéal")
+v_- = (R_1 s)/(R_1 + R_2) - underbrace((R_1 R_2 i_-)/(R_1 + R_2), = 0 "car idéal")
 $
 
-$ e - (R_1 s)/(R_1 + R_2) <=> s/e = 1 + R_2/R_1 $
+$ e - (R_1 s)/(R_1 + R_2) = 0 <=> s/e = 1 + R_2/R_1 $
 
 On par d'amplificateur, car $1 + R_2/R_1 > 1 $ \
 Et on parle de non inverseur, car $s "et" e$ sont de même signe.
@@ -371,9 +368,9 @@ On se place en régime linéaire avec un amplificateur idéal, donc $epsilon = 0
 On voit que $v_+ = 0$
 
 On applique le théorème de Millman:
-$ v_- = (e/R_1 + s/R_2)/(1/R_1 + 1/R_2) = (R_2 e + R_1 s)/(R_1 R_2) $
+$ v_- = (e/R_1 + s/R_2)/(1/R_1 + 1/R_2) = (R_2 e + R_1 s)/(R_1 + R_2) $
 
-On pose $i$ la tension sortant de la résistance $R_2$
+On pose $i$ le courant sortant de la résistance $R_2$
 
 $ i = (s - v_-)/(R_2) = (v_- - e)/(R_1) $
 $ v_- (1/R_1 + 1/R_2) = s/R_2 + e/R_1 $
@@ -393,7 +390,7 @@ $ epsilon = 0 $
 $ v_+ = 0 $
 
 Par millman sur les impédances:
-$ v_- = ((s/R) + j C omega s)/(1/R + j C omega)  \
+$ v_- = ((e/R) + j C omega s)/(1/R + j C omega)  \
 = (e + j R C omega s)/(1 + j R C omega) \
 s/e = - 1/(j R C omega)
 $
@@ -427,7 +424,7 @@ on ajoute une résistance en parallèle du condensateur:
 Par millman:
 $ v_+ = 0 $
 $ v_- = (e/R + s/(und(Z_P)))/(1/R + 1/und(Z_P)) =
-(und(Z_P) und(E) + R_2 + und(Z_P) + R) $
+(und(Z_P) und(e) + R und(s))/(und(Z_P) + R) $
 
 
 $ und(Z_P) = (r 1/(j C omega))/(r + 1/(j C omega)) = (r)/(1 + j r C omega) $
@@ -438,7 +435,7 @@ $ und(s)/und(e) = - und(Z_P)/R $
 $ und(H) = und(s)/und(e) = (- r)/(R (1 + j r C omega)) $
 
 Donc la fonction de transfert n'est pas intégratice 
-(car division par $1 + j C omega$ plutot que $j omega$)
+(car division par $1 + j r C omega$ plutot que $j omega$)
 
 Mais on observera un comportement intégrateur si $1 << r C omega$
 et on aura alors:
@@ -470,7 +467,7 @@ $ s = - R C (dif e)/(dif t) $
 #tip[
 	Pour pouvoir affirmer qu'on étudie un ALI en régime linéaire,
 	on peut utiliser deux éléments:
-	- Si le montage boucle sur le $-$ de l'ALI, le système est linéaire
+	- Une rétroaction négative permet le régime linéaire si le montage est stable et la sortie non saturée
 	- Si on parle de filtrage dans l'énoncé, on admet implicitement
 	  (ou explicitement) fonctionner en régime linéaire
 ]
@@ -479,9 +476,7 @@ $ s = - R C (dif e)/(dif t) $
 
 == Définition
 
-Un système avec ALI est considéré stable si la sortie tend vers 
-0 en $+oo$ (si la sortie ne tend pas vers $0$,
-elle finira toujours par saturer).
+Le régime linéaire est asymptotiquement stable si toute réponse libre tend vers zéro.
 
 == Cas des systèmes du premier ordre
 
@@ -497,7 +492,7 @@ Le système est stable si $a$ et $b$ sont de même signes.
 
 == Cas des systèmes du deuxième ordre
 
-De même, on définit un système du premier ordre par son équation différentielle:
+De même, on définit un système du deuxième ordre par son équation différentielle:
 $ a (dif^2 s)/(dif t^2) + b (dif s)/(dif t) + c s = 0 $
 
 (ou en régime permanent, $- a omega^2 und(s) + b j omega und(s) + c und(s) = 0$)
@@ -517,29 +512,27 @@ Il faut boucler sur le moins pour que le montage soit stable
 
 #figure(image("compat.png", width: 30%))
 
-Il n'y a pas de boucle sur le moins, donc on peut supposer
-que le montage n'est pas stable, et qu'il finirat
-donc par saturer.
+Il n'y a pas de rétroaction sur l'entrée inverseuse.
+Ici, en boucle ouverte, l'ALI idéal sature dès que $epsilon != 0$.
 
 On doit donc traiter deux cas:
 - Si on tend vers $+ V_"sat"$, alors $s -> + V_"sat"$,
   c'est le cas si $epsilon > 0$, or
   $epsilon = v_+ - v_- = e - U > 0$, donc $e > U$
  
-  On tendra donc vers $+ V_"sat"$ si $U > 0$
+  On tendra donc vers $+ V_"sat"$ si $e > U$
 - Si on tend vers $- V_"sat"$, c'est la même chose:
   $s -> - V_"sat"$,
   $epsilon < 0$, or
   $epsilon = v_+ - v_- = e - U < 0$, donc $e < U$
  
-  On tendra donc vers $+ V_"sat"$ si $U > 0$
+  On tendra donc vers $- V_"sat"$ si $e < U$
 
 On comprend le nom de comparateur.
-Problème avec ce montage: on ne peut pas mesure des tensions 
-plus grandes que $V_"sat"$, et le bruit peut faire osciller
-le résultat du comparateur
+Problème avec ce montage: la tension de sortie est limitée à $plus.minus V_"sat"$,
+et le bruit peut faire osciller le résultat du comparateur quand l'entrée est proche du seuil.
 
-== Comparateur à hystérésis ou trigger de Schmidt
+== Comparateur à hystérésis ou trigger de Schmitt
 
 #figure(image("compatschmidt.png", width: 40%))
 

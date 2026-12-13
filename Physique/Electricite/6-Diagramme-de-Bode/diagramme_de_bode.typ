@@ -46,7 +46,7 @@
 
 On peut définir la notion d'impédance d'entrée et d'impédance de sortie:
 $ und(Z_e) = und(e)/und(i_e) $
-$ und(Z_s) = und(s)/und(i_s) $
+$ und(Z_s) = und(s)/und(i_s) quad ("entrée annulée, courant de test entrant en sortie") $
 
 On va considérer qu'un quadripole se comporte comme une impédance en entrée, et une impédance en sortie.
 
@@ -86,11 +86,11 @@ Avec $und(s_1)(t) = und(H) und(e_1)$ et $und(s_2)(t) = und(H) und(e_2)$
 
 #def[Système linéaire]:
 Les valeurs $s$ et $e$ doivent respecter un système d'équation linéaires:
-$ sum_k a_k (dif^k s)/(dif t^k) + sum_l b_l (dif^l e)/(dif t^l) = f(t)  $
+$ sum_k a_k (dif^k s)/(dif t^k) + sum_l b_l (dif^l e)/(dif t^l) = 0  $
 
 Or, on peut traduire ces équation linéaire en notation complexe:
 $ sum_k a_k (j omega)^k und(s) + sum_l b_l (j omega)^l und(e) $
-$ = und(s) sum_k a_k (j omega)^k + und(e) sum_l b_l (j omega)^l $
+$ = und(s) sum_k a_k (j omega)^k + und(e) sum_l b_l (j omega)^l = 0 $
 D'où la fonction de transfert dans un système linéaire:
 $ und(H) = und(s)/und(e) = - (sum_l b_l (j omega)^l)/(sum_k a_k (j omega)^k) $
 
@@ -163,7 +163,7 @@ Donc:
 
 $ und(H) = 1/(1 + j R C omega) $
 
-$ G = abs(und(H)) = abs(und(s))/(abs(1 + j R C omega)) $
+$ G = abs(und(H)) = 1/(abs(1 + j R C omega)) $
 $ G = 1/(sqrt(1^2 + (R C omega)^2)) $
 
 $ G_"dB" = 20 log_10 G \
@@ -266,7 +266,7 @@ On peut aussi trouver:
 	(vert: (-2, 2))
 )
 
-On graphe les abscisses en fonction de $log(omega_0 / omega)$ afin de centrer le filtrage ainsi que normaliser la grandeir dans le log.
+On graphe les abscisses en fonction de $log(omega / omega_0)$ afin de centrer le filtrage ainsi que normaliser la grandeir dans le log.
 
 == Ordre des filtres
 
@@ -292,7 +292,7 @@ $ und(H) = H_0 / (1 + j omega/omega_0) $
 
 Le gain $G$ d'un filtre correspond au module de sa fonction de transfert.
 
-$ G = abs(und(H)) = abs(H_0)/(abs(1 + j omega/omega_0)) = H_0/(sqrt(1 + (omega/omega_0)^2)) $
+$ G = abs(und(H)) = abs(H_0)/(abs(1 + j omega/omega_0)) = abs(H_0)/(sqrt(1 + (omega/omega_0)^2)) $
 
 En le passant au $log$, on obtient le gain en décibels:
 
@@ -352,7 +352,7 @@ $ und(H) = (H_0 j omega/omega_0)/(1 + j omega/omega_0) $
 (Avec, ici, $H_0 = 1$ et $omega_0 = 1 / (R C)$)
 
 $ und(H) &= H_0/(omega_0 / (j omega) + 1) \
-&= H_0 / (- j omega/omega_0 + 1)
+&= H_0 / (- j omega_0/omega + 1)
 $
 
 == Comportement asymptotique à haute et à basse fréquences
@@ -547,10 +547,10 @@ On obtient la dérivée de l'entrée, *si la condition sur la fréquence est rem
 
 == Quelques remarques sur les filtres du $bb(1^"er")$ ordre.
 
-1. On ne peut pas obtenir de comportements de type passe-bande ou coupe-bande uniquement avec des filtres du premier ordre.
+1. On ne peut pas obtenir de comportements de type passe-bande ou coupe-bande avec un seul filtre du premier ordre.
 
-2. En regardant les asymptotes du filtre du premier ordre, on a des asymptotes diagonales à $plus.minus 20 "dB/decal"$.
+2. En regardant les asymptotes du filtre du premier ordre, on a des asymptotes diagonales à $plus.minus 20 "dB/décade"$.
   C'est l'écart de pente maximale atteignable avec le premier ordre.
-  C'est aussi l'unité de "base" des filtres. Un filtre d'ordre $n$ donnera des asymptotes de pente $20 n "dB/decal"$.
+  C'est aussi l'unité de "base" des filtres. Pour un passe-bas d'ordre $n$ à numérateur constant, la pente à haute fréquence vaut $-20 n "dB/décade"$.
 
 3. En regardant la phase, c'est la même chose, on a une variation de $pi/2$.

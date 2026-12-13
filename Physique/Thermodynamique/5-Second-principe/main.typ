@@ -31,9 +31,9 @@ La majorité des transformations rencontrée sont irréversible.
 Les transformations réversible sont un idéal innateignable.
 
 Une transformation est réversible si elle est *quasistatique* et
-que l'évolution dans le sens inverse est possible.
+qu'une inversion infinitésimale des contraintes ramène le système et le milieu extérieur à leur état initial.
 
-#figcan(caption: [Exemple de transformation quasistatique non mécaniquement réversible], {
+#figcan(caption: [Exemple de détente irréversible dans le vide], {
   import draw: *
   rect((-1, -1), (1, 1))
   rect((2, -1), (4, 1))
@@ -43,7 +43,7 @@ que l'évolution dans le sens inverse est possible.
   content((3, 0), [Vide])
 })
 
-- La transformation est bien quasi-statique
+- La détente libre dans le vide n'est pas quasistatique pour l'ensemble du gaz.
 - La transformation n'est pas réversible (le gaz ne va pas se diffuser dans
   l'autre sens)
 
@@ -63,20 +63,18 @@ $ "réversible" => "mécaniquement réversible" => "quasistatique" $
 
 == Quelques causes de l'irréversibilité
 
-- Frottement ou effet Joule (forces non conservatives: de l'énergie est "perdue")
+- Frottement ou effet Joule (dissipation d'énergie mécanique ou électrique en énergie interne)
 - Inhomogénéité ou températures distinctes (la diffusion est irréversible)
-- Durée de l'évolution (les expériences plus courtes aurons des variations plus faibles (et donc plus facilement réversible) et inversement pour les expériences plus longues)
+- Une évolution trop rapide peut écarter le système de l'équilibre. La lenteur seule ne garantit pas la réversibilité.
 
 = Second principe des systèmes fermés #underline[calorifugés]
 
 #warn[
   Le premier principe s'appliquait à tout système fermé
-  (sans apport de matière ou d'énergie). \
-  Le second principe s'applique à tout système fermé *calorifugé*.
-  Il est plus restreint.
+  (sans échange de matière). Le second principe s'applique aussi aux systèmes fermés qui échangent de la chaleur. On étudie ici le cas calorifugé.
 
   On devra considérer les transferts thermiques de manière différente.
-  On verra qu'on peut découper des systèmes non calorifugés en systèmes calorifugés.
+  On verra qu'on peut inclure les sources de chaleur dans un ensemble calorifugé.
 ]
 
 == Énoncé
@@ -85,23 +83,23 @@ $ "réversible" => "mécaniquement réversible" => "quasistatique" $
   Pour tout système thermodynamique, il existe une fonction
   d'état $S$ appellée *entropie*  telle que:
   - L'entropie est une grandeur extensive définie à l'équilibre.
-  - Dans un système fermé et calorifugé, la variation d'entropie est positive.
+  - Dans un système fermé et calorifugé, la variation d'entropie est positive ou nulle.
   $ Delta S >= 0 $
 ]
 
 == Principe d'évolution
 
-Dans toute transformation, la variation d'entropie est positive.
+Pour un système fermé et calorifugé, la variation d'entropie est positive ou nulle.
 On peut utiliser les valeurs de l'entropie pour savoir dans quel
 _direction_ la transformation se déroule, parce qu'on a toujours:
-$ S_"final" >= S_"intial" $
+$ S_"final" >= S_"initial" $
 
 Quand on arrive à un état d'équilibre, l'entropie ne peut plus augmenter.
 On dit que l'entropie augmente vers un *maximum d'entropie*.
 
 == Cas d'une évolution réversible
 
-Dans le cas d'une transformation réversible, une transformation
+Dans le cas d'une transformation réversible et adiabatique, une transformation
 de $A -> B$ et de $B -> A$ est possible. On a donc:
 $ S_B >= S_A "et" S_A >= S_B => S_A = S_B "et" Delta S = 0 $
 
@@ -143,11 +141,9 @@ On définit:
   ]
 )
 #note[
-  On remarque cependant une grosse différence entre les définitions
-  de $P,T$ cinétiques et thermodynamiques, c'est que les définitions
-  thermodynamiques sont valides _même lorsque le système n'est pas à l'équilibre_.
+  Les définitions thermodynamiques de $P,T$ s'appliquent aux états d'équilibre, ou localement sous l'hypothèse d'équilibre thermodynamique local.
 
-  On aura juste besoin de vérifier que les deux définitions colllent
+  On aura juste besoin de vérifier que les deux définitions coïncident
   quand le système est à l'équilibre.
 ]
 
@@ -177,31 +173,29 @@ Il faut écrire les identités thermodynamique pour chaque sous-système
 On avait définit la pression et la température cinétiques 
 $P_"cin"$ et $T_"cin"$ seulement à l'équilibre thermodynamique.
 
-Les définitions de la pression et de la température thermodynamiques
-$P$ et $T$ sont définies n'importe quand.
+Les grandeurs thermodynamiques $P$ et $T$ s'appliquent aux états d'équilibre considérés.
 
 On identifie les deux à proximité de l'équilibre thermodynamique. Démonstration:
 
-On se place à l'équilibre thermodynamique, donc $dif S = 0$. On a:
+On considère une transformation élémentaire réversible et adiabatique, donc $dif S = 0$. On a :
 $ dif U = T dif S - P dif V = - P dif V $
 Par le premier principe:
 $ dif U = delta W + delta Q $
-Comme on applique le deuxième principe, le sujet étudié est calorifugé, donc:
+Le système est calorifugé, donc:
 $ dif U = delta W $
-De plus, toute transformation au voisinage de l'équilibre est
-quasistatique (par définition), donc:
+Pour cette transformation mécaniquement réversible, avec le seul travail des forces de pression :
 $ delta W = - P_"ext" dif V approx - P_"cin" dif V $
 
 On trouve donc:
-#resultb[$ - P dif V = - P "cin" dif V => P = P_"cin" $]
+#resultb[$ - P dif V = - P_"cin" dif V => P = P_"cin" $]
 
 Pour la température, on se place dans le cas des gaz parfaits:
 $ P V = n R T_"cin" $
 $ dif U = C_V dif T_"cin" $
 On reprend la 1#super[ere] identité thermodynamique:
-$ dif U = T dif S - P dif V => dif S = (dif U)/T - P/T dif V $
+$ dif U = T dif S - P dif V => dif S = (dif U)/T + P/T dif V $
 On substitue l'expression de la pression et de l'énergie interne:
-$ dif S = C_V/T dif T_"cin" - (n R T_"cin")/(T V) dif V $
+$ dif S = C_V/T dif T_"cin" + (n R T_"cin")/(T V) dif V $
 
 Or, l'entropie $S$ est définie en fonction de la température et du volume: $S(T_"cin", V)$. \
 On peut donc dériver $S$ par-rapport à ces deux variables:
@@ -212,17 +206,18 @@ $
   (diff S)/(diff V) = (n R T_"cin")/(V T)
 $
 
-D'après le théorème de Schwartz, si $f(x, y)$ est une fonction à deux variables, alors:
+D'après le théorème de Schwarz, si $f(x, y)$ est de classe $C^2$, alors:
 $ (diff^2 f)/(diff x diff y) = (diff^2 f)/(diff y diff x) $
 (La dérivation partielle commute)
 
 On va dériver l'expression de haut selon $V$, et l'expression du bas
 selon $T_"cin"$:
 $
-(diff S)/(diff T_"cin" diff V) = (diff)/(diff V) ((diff S)/(diff T_"cin")) = (diff)/(diff V) (C_V/T) = 0 "(dérivée d'une constante)" $
+(diff^2 S)/(diff V diff T_"cin") = (diff)/(diff V) (C_V/T) = 0 $
+À $T_"cin"$ fixée, le gaz parfait a la même température d'équilibre et le même $C_V$ quel que soit son volume.
 $T$ est une fonction qui dépend de $T_"cin"$: (on pose $T(T_"cin")$ en somme):
 $
-(diff S)/(diff T_"cin" diff V)
+(diff^2 S)/(diff T_"cin" diff V)
 &= (diff)/(diff T_"cin") ((diff S)/(diff V)) \
 &= (diff)/(diff T_"cin") ((n R T_"cin")/(V T(T_"cin"))) \
 &= (n R)/(V T) - (n R T_"cin")/(V T^2) (diff T)/(diff T_"cin") \
@@ -237,7 +232,7 @@ $ 1 - (T_"cin")/T (diff T)/(diff T_"cin") = 0 \
 ln T = ln T_"cin" + C "(on intègre des deux cotés)" \
 T = alpha T_"cin" "(on passe à l'exponentielle)" \
 $
-$T$ et $T_"cin"$ ont les mêmes unités donc hassoul $alpha = 1$ (vrai justification).
+On fixe le facteur $alpha = 1$ en étalonnant les deux températures au même point de référence.
 
 = Entropie, équilibre et  évolution
 
@@ -260,7 +255,7 @@ On prend un système isolé de l'extérieur:
 
 On souhaite trouver quel est l'état d'équilibre.
 Dans un premier temps, on suppose la cloison fixe.
-Le système est à l'équilibre mécanique, donc:
+Les parois et la cloison sont fixes, donc:
 $ dif V = 0 $
 $ dif V_1 = 0 "et" dif V_2 = 0 $
 Par la première identité thermodynamique (écrite pour chacun des sous-systèmes) (le système est calorifugé):
@@ -293,11 +288,11 @@ Donc l'équilibre est atteint quand les températures sont égales.
 
 Si on se place dans le cas où $T_2 > T_1$, on a $1/T_2 < 1/T_1$, donc:
 $ dif S = underbrace((1/T_1 - 1/T_2), >= 0) dif U_1 $
-Or la variation d'entropie est toujours positive.
+Or l'entropie totale du système isolé est croissante ou constante.
 Par produit, on a donc:
 $ dif U_1 >= 0 \ underbrace(C_V, >0) dif T_1 >= 0 $
 
-On prouve donc que la température du récipient de droite augmente.
+On prouve donc que la température du récipient de gauche augmente.
 
 == Mécanique
 
@@ -365,7 +360,7 @@ Comme le système n'est plus calorifugé, lors d'une transformation
 on observera très probablement un transfert thermique,
 donc même lors d'une transformation réversible, l'entropie risque de changer.
 
-(Cependant, on s'attend à ce que l'expression de l'entropie soit de la forme $dif S = dif S_"calorifugé" + delta Q $)
+(On s'attend à un bilan de la forme $dif S = delta S_"créée" + delta S_"éch"$, où les deux termes sont en joules par kelvin.)
 
 On reprend la première identité thermodynamique:
 $ dif U = T dif S - P dif V $ <premiereid>
@@ -386,7 +381,7 @@ $ dif U = delta Q_rev - P dif V $
 On substitue dans @premiereid:
 #resultb[$ T dif S = delta Q_rev => dif S = (delta Q_rev)/T $]
 
-Ce sera donc toujours le transfert thermique qui permettra de calculer la variation d'entropie. (mais on ne pourra pas trouver l'expression de $delta Q_rev$)
+La variation d'entropie entre deux états se calcule en intégrant $(delta Q_rev)/T$ le long d'un chemin réversible entre eux.
 
 #set math.equation(numbering: none)
 
@@ -425,21 +420,20 @@ On pose donc $ Q = -Q_th $
   content("a2.chord-center", $Q_th$)
 })
 
-On s'intéresse à la variation d'entropie du système $Delta S_th$.
+On s'intéresse à la variation d'entropie du thermostat $Delta S_th$.
 Par la première identité thermodynamique:
 $ dif U_th = T_th dif S_th - P_th dif V_th $
 $ dif S_th = (dif U_th)/T_th + P_th/T_th dif V_th $
-On suppose que le thermostat est très grand, afin de pouvoir encaisser n'importe quel transfert thermique (donc $V_th >> V$, donc $dif V_th = - dif V << V_th$).
+On suppose le thermostat assez grand pour que sa température reste pratiquement constante malgré le transfert thermique. Comme il ne fournit aucun travail, son volume reste fixe dans le modèle à travail de pression seul.
 
 On a:
-$ dif S_th = (dif U_th)/(T_th) = (- delta Q)/(T_th) = dif S_th $
+$ dif S_th = (dif U_th)/(T_th) = (- delta Q)/(T_th) $
 Comme le thermostat est super gros, on a $T_th approx "constant"$, donc:
 $ Delta S_th = - Q/T_th $
 
 == Second principe applique aux systèmes en contact avec un thermostat
 
-On s'intéresse ici à $Q$ le transfert thermique reçu du système par la
-thermostat.
+On s'intéresse ici à $Q$, le transfert thermique reçu par le système de la part du thermostat.
 Le système n'est pas calorifugé, mais si on s'intéresse à l'ensemble
 du système et du thermostat, on peut considéré que cet ensemble est
 calorifugé (puisque tout les échanges thermiques externes
@@ -456,7 +450,7 @@ $ Delta S' = Delta S + sum_i Delta S_(th,i) $
 $ Delta S >= - sum_i Delta S_(th,i) $
 $ Delta S >= sum_i Q_i/T_(th,i) $
 Ou en différentielle:
-$ dif S >= (delta Q)/T_(th,i) => dif S >= sum_i (delta Q_i)/T_(th,i) $
+$ dif S >= sum_i (delta Q_i)/T_(th,i) $
 
 == Entropies créée et échangée
 
@@ -491,9 +485,9 @@ l'entropie créée. On fait un *bilan d'entropie*:
 - On calcule le $dif S$ (ou $Delta S$) du système à l'aide des identités
   thermodynamiques
 - On calcule l'entropie échangée avec les thermostats extérieurs:
-  $ dif S_("ch",i) = (delta Q_i)/(T_(th,i)) "ou" S_("ch",i) = (Q_i)/(T_(th,i)) $
+  $ delta S_("éch",i) = (delta Q_i)/(T_(th,i)) "ou" S_("éch",i) = (Q_i)/(T_(th,i)) $
 - On en déduit l'entropie créée:
-  $ delta S_"créée" = dif S - sum_i delta S_("ch",i) "ou" S_"créée" = Delta S - sum_i S_("ch",i) $
+  $ delta S_"créée" = dif S - sum_i delta S_("éch",i) "ou" S_"créée" = Delta S - sum_i S_("éch",i) $
   #tip[Un $S_"créée"$ négatif signifie que la transformation étudiée
   est *impossible* dans le sens étudié.]
 
@@ -510,23 +504,23 @@ $ dif U = C_V dif T = T dif S - P dif V $
 $ => dif S = C_v (dif T)/T + P/T dif V \
 => dif S = C_V (dif T)/T + n R (dif V)/V
 $
-On intègre:
+On intègre à $C_V$ constant :
 $ Delta S_(A->B) = C_V ln (T_B/T_A) + n R ln (V_B/V_A) $
 Ainsi:
 $ S = C_V ln T + n R ln V + "constante" $
 
 Par la seconde loi de joule:
 $ dif H = C_P dif T = T dif S + V dif P $
-$ => dif S = C_P (dif T)/T + V/T dif P  \
-=> dif S = C_P (dif T)/T + n R P/(dif P)
+$ => dif S = C_P (dif T)/T - V/T dif P  \
+=> dif S = C_P (dif T)/T - n R (dif P)/P
 $
-On intègre et de même:
-$ S = C_P ln T + n R ln P + "constante" $
+On intègre à $C_P$ constant :
+$ S = C_P ln T - n R ln P + "constante" $
 
 == Retour sur les lois de Laplace
 
 On avait comme conditions pour les lois de Laplace:
-- Le système est un gaz parfait
+- Le système est une quantité fixée de gaz parfait à $gamma$ constant
 - La transformation étudiée est quasistatique
 - La transformation étudiée est adiabatique
 On rajoute l'hypothèse plus forte que la transformation est *réversible*.
@@ -534,7 +528,7 @@ On rajoute l'hypothèse plus forte que la transformation est *réversible*.
 On reprend la variation d'entropie:
 $ Delta S = underbrace(S_"éch", = 0 \ "car adiabatique") + underbrace(S_"créée", = 0 \ "car réversible") $
 En reprenant l'expression de la différence d'entropie calculée précedemment:
-$ C_V ln T_2/T_1 + n R ln V_2/V_1 = 0 $
+$ C_V ln (T_2/T_1) + n R ln (V_2/V_1) = 0 $
 $ => C_V ln T + n R ln V = "constante" $
 $ ln (T^(C_V) V^(n R)) = "constante" $
 $ T^(C_V) V^(n R) = "constante" $
@@ -548,11 +542,11 @@ On peut faire la même chose en partant de l'entropie.
 
 Par la première identité thermodynamique:
 $ dif U = T dif S - P dif V $
-Or dans une phase condensée, le volume est constant, donc:
+Or dans le modèle de la phase condensée incompressible et indilatable, le volume est constant, donc:
 $ dif U = T dif S = C dif T $
 
 Donc:
-$ dif S = C (dif T)/T => Delta S = C ln T_B/T_A $
+$ dif S = C (dif T)/T => Delta S = C ln (T_B/T_A) quad "(si " C " est constante)" $
 
 == Remarques sur ces calculs
 
@@ -588,7 +582,7 @@ entre deux états.*_]]
 
 On prend la deuxième identité thermodynamique:
 $ dif H = T dif S + V dif P $
-Un changement d'état se passe toujours à pression constante (équilibre entre deux phases), donc $dif P = 0$, donc:
+À pression imposée constante, le corps pur change de phase à l'équilibre avec $dif P = 0$, donc :
 $ dif H = T dif S $
 Et *quand on est à température constante*:
 $ Delta H = T Delta S $

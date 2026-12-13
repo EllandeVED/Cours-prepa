@@ -20,19 +20,19 @@
 #def[Position]: Le vecteur position $arw(O M)$ d'un point. On peut bien sûr l'écrire dans n'importe quelle base: \
 $ arw(O M )
 &= x(t) arw(u_x) + y(t) arw(u_y) + z(t) arw(u_z) \
-&= r(t) arw(u_r) + theta(t) arw(u_theta) + z(t) arw(u_z) \
-&= r(t) arw(u_r) + theta(r) arw(u_theta) + phi(t) arw(u_phi)
+&= r(t) arw(u_r) + z(t) arw(u_z) \
+&= r(t) arw(u_r)
 $
 
-#def[Équations horaires]: Système d'équations décrivant l'évolution de la vitesse par rapport au temps:
+#def[Équations horaires]: Système d'équations décrivant l'évolution de la position par rapport au temps:
 $ cases(x(t), y(t), z(t)) "en cartésien, "
 cases(r(t), theta(t), z(t)) "en cylindrique, "
 cases(r(t), theta(t), phi(t)) "en sphérique" $
 
-#def[Équations de trajectoire]: Système d'équations indépendantes du temps décrivant la trajectoire d'un point.
-$ f(x, y, z) = 0 "en cartésien" \
-g(r, theta, z) = 0 "en cylindrique" \
-h(r, theta, phi) = 0 "en sphérique"
+#def[Équations de trajectoire]: Système d'équations indépendantes du temps décrivant la trajectoire d'un point (en général deux relations indépendantes dans l'espace).
+$ f_1(x, y, z) = f_2(x,y,z) = 0 "en cartésien" \
+g_1(r, theta, z) = g_2(r,theta,z) = 0 "en cylindrique" \
+h_1(r, theta, phi) = h_2(r,theta,phi) = 0 "en sphérique"
 $
 
 On cherchera en général à obtenir les équations de trajectoire avec les équations horaires.
@@ -58,7 +58,7 @@ $ arw(v_(\/R)) (M) &= (dif arw(O M))/(dif t)  \
 &= dot(x) arw(u_x) + dot(y) arw(u_y) + dot(z) arw(u_z)
 $
 
-On remarque que $dif arw(O M)$ est le déplacement élémentaire. La vitesse est un déplacement élémentaire effectué pendant un intervalle de temps infinitésimal.
+On remarque que $dif arw(O M)$ est le déplacement élémentaire. La vitesse est le rapport de ce déplacement à la durée $dif t$.
 
 De même:
 
@@ -103,7 +103,7 @@ On va récuperer la vitesse avec le déplacement élémentaire (et on va pas tou
 On a:
 $ arw(v) = dot(r) arw(u_r) + r dot(theta) arw(u_theta) + r sin theta dot(phi) arw(u_phi) $
 
-== Coordonnées intrinsèques = Base de Fresnel
+== Coordonnées intrinsèques = Base de Frenet
 
 La vitesse est sur le vecteur tangent (car la vitesse est tangente à la trajectoire):
 $ arw(v) = dot(s) arw(u_t) $
@@ -119,28 +119,28 @@ $ arw(a) = diaer(s) arw(u_t) + dot(s) dot(arw(u_t)) $
 })
 
 On a:
-$ (dif arw(u_t))/(dif r) = arw(u_r) $
-Avec $dif r$ l'angle sur le cercle approximant la trajectoire localement (courbure)
-$ kappa = det(arw(v), arw(a))/norm(arw(a))^3 $
+$ (dif arw(u_t))/(dif alpha) = arw(u_n) $
+Avec $dif alpha$ l'angle sur le cercle approximant la trajectoire localement (courbure)
+$ kappa = abs(det(arw(v), arw(a)))/norm(arw(v))^3 quad ("trajectoire plane," v != 0) $
 
-$ (dif arw(u_t))/(dif t) = (dif arw(u_t))/(dif alpha) (dif alpha)/(dif t) = arw(u_r) 1/R (dif s)/(dif t) $
+$ (dif arw(u_t))/(dif t) = (dif arw(u_t))/(dif alpha) (dif alpha)/(dif t) = arw(u_n) 1/R (dif s)/(dif t) $
 Avec $dif alpha = (dif s)/R$
 
-$ arw(a) &= (dif^2 s)/(dif t^2) arw(u_t) + (dif s)/(dif t) arw(u_r) (dif s)/(dif t) 1/R \
-&= diaer(s) arw(u_t) + (dot(s)^2)/R arw(u_r)
+$ arw(a) &= (dif^2 s)/(dif t^2) arw(u_t) + (dif s)/(dif t) arw(u_n) (dif s)/(dif t) 1/R \
+&= diaer(s) arw(u_t) + (dot(s)^2)/R arw(u_n)
 $
 
-Dans une trajectoire circulaire:
+Dans une trajectoire circulaire parcourue dans le sens trigonométrique:
 $ arw(u_t) = arw(u_theta) $
-$ arw(u_r) = - arw(u_r) $
+$ arw(u_n) = - arw(u_r) $
 
-$ arw(v) = (dif s)/(dif t) $
+$ arw(v) = (dif s)/(dif t) arw(u_t) $
 $ dot(s) = v $
 $ diaer(s) = (dif v)/(dif t) $
 
 $ arw(a) = underbrace((dif v)/(dif t) arw(u_theta), "2") - underbrace(v^2 / R arw(u_r), "1") $
 
-On dit hassoul les coordonées de Fresnel enfait c'est des coordonnées polaires:
+On peut aussi calculer cette accélération en coordonnées polaires. Pour un cercle centré à l'origine et parcouru dans le sens trigonométrique, on a $arw(u_t) = arw(u_theta)$ et $arw(u_n) = -arw(u_r)$ :
 $ arw(a) = (diaer(r) - r dot(theta)^2) arw(u_r) + (2 dot(r) dot(theta) + r diaer(theta)) arw(u_theta) $
 Si on est sur une trajectoire circulaire:
 $ r = R $
@@ -183,7 +183,7 @@ Un mouvement est dit:
 Dans le cas rectiligne:
 - Si le mouvement est uniforme, $arw(v)$ aura une direction et une magnitude constante, donc l'accélération sera nulle
 - Si le mouvement est accéléré, l'accélération est dans le même sens que le vecteur vitesse ($arw(a) dot arw(v) = norm(arw(a)) norm(arw(v)) > 0$)
-- Si le mouvement est décéléré, l'accélération est opposé au vecteur vitesse ($arw(a) dot arw(v) = norm(arw(a)) norm(arw(v)) < 0$)
+- Si le mouvement est décéléré, l'accélération est opposé au vecteur vitesse ($arw(a) dot arw(v) = -norm(arw(a)) norm(arw(v)) < 0$)
 
 == Mouvement circulaire
 
@@ -207,13 +207,13 @@ Mouvement circulaire uniforme:
 On a $norm(arw(v)) = c$ avec c une constante, donc:
 $ R abs(dot(theta)) = c \
 abs(dot(theta)) = c/R \
-dot(theta) = c/R "par continuité"
+dot(theta) = plus.minus c/R "avec un signe constant par continuité"
 $
 
 Donc $diaer(theta) = 0$, donc:
-$ arw(a) = underbrace(- R dot(theta)^2 arw(u_r), "constant") $
+$ arw(a) = underbrace(- R dot(theta)^2 arw(u_r), "norme constante") $
 
-On aura une accélération "centripète" constante:
+On aura une accélération centripète de norme constante:
 
 #figcan({
 	import draw: *

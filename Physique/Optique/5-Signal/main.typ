@@ -21,7 +21,7 @@ et il doit être reçu pour récupérer son information.
 #def[Capteur]: Appareil transformant n'importe quel signal en signal électrique \
 #def[Enregistreur]: Système capturant l'évolution temporelle d'un capteur
 
-On a en général besoin de la linéarité des capteurs, c'est à dire que le signal électrique obtenu est proportionel à la puissance du signal original.
+On a en général besoin de la linéarité des capteurs, c'est à dire que le signal électrique obtenu est proportionel à la grandeur physique mesurée.
 
 == Signaux Acoustique
 
@@ -35,7 +35,7 @@ Une des manière d'émettre un son est de frapper un objet, créant une déforma
 
 === Milieu de propagation
 
-Un son se propage nécessairement dans un milieu. Sans air ou solide, le son ne peut pas se propager.
+Un son se propage nécessairement dans un milieu matériel, par exemple dans l'air, un liquide ou un solide.
 
 === Réception d'un son
 
@@ -49,7 +49,7 @@ La vitesse du son change avec:
 - Le milieu
 
 🪂
-Dans le cas d'un gaz parfait: $c = sqrt((gamma k_B T)/m) = sqrt((gamma R T)/M)$ avec $gamma = C_P/C_V$, $K_B = 1.38 dot 10^(-23) upright(J dot K^(-1) dot "mol"^(-1))$, $m$ masse de particule du gaz, $R = 8.31 upright(J dot K^(-1))$ et $M$ masse molaire du gaz.
+Dans le cas d'un gaz parfait: $c = sqrt((gamma k_B T)/m) = sqrt((gamma R T)/M)$ avec $gamma = C_P/C_V$, $k_B = 1.38 dot 10^(-23) upright(J dot K^(-1))$, $m$ masse de particule du gaz, $R = 8.31 upright(J dot K^(-1) dot "mol"^(-1))$ et $M$ masse molaire du gaz.
 
 === Caractéristique d'une onde sonore
 
@@ -62,7 +62,7 @@ Dans le cas d'un gaz parfait: $c = sqrt((gamma k_B T)/m) = sqrt((gamma R T)/M)$ 
 - On parle de son simple si on est face à une sinusoïdale pur
 - On parle de son complexe si on a une fréquence fondamentale $f_0$, et que le son est formé de la somme de multiples de cette fréquence.
 
-#def[Intensité sonore]: Puissance sonore en décibels ($I = 10 log P/P_0$).
+#def[Intensité sonore]: Puissance acoustique par unité de surface, en $"W/m"^2$. Le niveau d'intensité vaut $L = 10 log(I/I_0)$ en décibels.
 
 == Signaux électromagnétiques
 
@@ -95,15 +95,15 @@ On peut observer la propagation des ondes en elle même (vagues sur un lac) ou e
 
 == Ondes transversales ou longitudinales
 
-#def[Onde transversale]: Onde se déplaçant perpendiculairement à son milieu: vagues, onde transversales sur une corde
+#def[Onde transversale]: Onde dont la perturbation est perpendiculaire à la direction de propagation, par exemple une onde transversale sur une corde.
 
-#def[Onde longitudinales]: Onde se déplaçant "dans le sens" de son milieu: compression de matière (onde acoustique)
+#def[Onde longitudinales]: Onde dont la perturbation est parallèle à la direction de propagation: compression de matière (onde acoustique)
 
 == Définition d'une onde progressive
 
-#def[Onde progressive]: onde se propageant dans un milieu sans déformation (= sans mur qui la forcera à se réfléchir) et sans aténuation.
+#def[Onde progressive]: perturbation qui se propage de proche en proche. On étudie ici le cas sans déformation ni atténuation.
 
-#def[Onde stationnaire]: onde se propageant dans un milieu et intérférant avec sa propre réflexion
+#def[Onde stationnaire]: Onde dont les nœuds restent fixes. Par exemple, une onde et sa réflexion peuvent former une onde stationnaire quand elles ont la même fréquence et la même amplitude.
 
 Les ondes progressives et stationnaires sont deux familles de solution à l'équation d'onde.
 
@@ -121,7 +121,7 @@ On note $c$ la célérité: la vitesse de propagation de l'onde (= de la pertuba
 
 Quelques ordre de grandeurs:
 - Onde transversales sur une corde: $c = sqrt(T/mu)$, avec $mu$ la masse
-  linéique, $T$ la tension de la corde. Ordre de $approx 10 " "unit(m dot s)^(-1)$
+  linéique, $T$ la tension de la corde. Ordre de $approx 10 " "unit(m dot s^(-1))$
 - Onde transversales à la surface de l'eau: $c approx 30 unit("cm" dot s^(-1))$
 - Onde sonores: $340 unit(m dot s^(-1))$ dans l'air, $approx 1500$ dans l'eau, $3000$ dans l'acier
 - Onde électromagnétique: $299 792 458 " "unit(m dot s^(-1))$ dans le vide
@@ -190,7 +190,7 @@ $
 
 #note[On a pas réellement besoin de la phase $phi$, car on peut simplement bien choisir notre $t$ initial pour l'annuler.]
 
-On pose $k = omega/c$ le vecteur d'onde ou la pulsation spatiale.
+On pose $k = omega/c$ la norme du vecteur d'onde ou la pulsation spatiale.
 
 On fait le lien:
 #grid(
@@ -204,7 +204,7 @@ On fait le lien:
 	$ omega = 2 pi f = (2pi)/T $
 	], [
 	*Période spatiale*
-	- Vecteur d'onde $k$
+	- Norme du vecteur d'onde $k$
 	- Nombre d'onde $sigma$
 	- Longeur d'onde $lambda$
 	$ k = 2pi sigma = (2 pi)/lambda $
@@ -212,7 +212,7 @@ On fait le lien:
 )
 
 #note[
-	Le vecteur d'onde est ici un scalaire car les ondes sont unidimensionelles, mais avec plus de dimension, on prend le produit scalaire avec $arw(O M)$ la direction de propagation.
+	En une dimension, on utilise la composante du vecteur d'onde sur l'axe de propagation. Dans l'espace, la phase spatiale fait intervenir le produit scalaire $arw(k) dot arw(O M)$.
 ]
 
 $ u(x, t) = U sin(2 pi t/T - 2pi x/lambda + phi) $

@@ -3,7 +3,7 @@
 
 #show: doc => template(doc)
 
-#titleb[Lois de Snells-Descartes, Stigmatisme et aplanétisme]
+#titleb[Lois de Snell-Descartes, Stigmatisme et aplanétisme]
 
 = Vocabulaire de l'Optique géométrique
 
@@ -17,7 +17,7 @@ il faut donc un état de surface impeccable (le poli optique): pas d'aspérités
 
 On va différencier des interfaces optiques:
 - Dioptre: surface présentant le poli optique et séparant deux milieux d'indice différent
-- Miroir: surface présentant le poli optique renvoyant les rayons d'où il viennent
+- Miroir: surface présentant le poli optique réfléchissant les rayons dans le milieu incident
 
 On se place dans un système doptrique si seul des dioptres sont utilisés, et dans un système catadioptrique si seul des dioptres et des miroirs sont utilisés.
 
@@ -49,8 +49,8 @@ Dans le cas d'une surface quelconque, on parlera de la normale $arw(n)$ et on d�
 == Objet réel ou image virtuelle
 
 
-#def[Objet]: point de convergence des rayons qui arrivent sur le *système*. \
-#def[Image]: point de convergence des rayons qui sortent du *système*. \
+#def[Objet]: point d'où proviennent les rayons incidents ou vers lequel ils convergeraient. \
+#def[Image]: point où convergent les rayons émergents ou d'où ils semblent provenir. \
 #def[Réel]: La lumière va physiquement passer à cet endroit. \
 #def[Virtuel]: La lumière ne va passer à travers ce point (car obstacle ou trajectoire changée avant). \
 
@@ -143,7 +143,7 @@ Traits pointillés: la lumière *semble* provenir de ce point.
 
 Dans les systèmes centrés, les rayons passant par le l'axe du système, sont symmétriques.
 
-On pourra toujours approximer les surfaces et les lentilles par des sphères.
+On pourra, dans certains cas, approximer une surface par une sphère au voisinage de son sommet.
 
 On tracera toujours un axe optique:
 
@@ -168,10 +168,10 @@ On tracera toujours un axe optique:
 
 = Lois de la réflexion - Stigmatisme et aplanétisme rigoureux
 
-== Lois de Snells-Descartes pour la réflexion
+== Lois de Snell-Descartes pour la réflexion
 
 #def[$I$]: Point d'impact du rayon incident sur le miroir \
-#def[Plan d'incidence]: Le plan contenant le rayon incident contient la normale et $I$.
+#def[Plan d'incidence]: Plan défini par le rayon incident et la normale en $I$, hors incidence normale.
 
 Trois lois de l'optique:
 - Le rayon réflechi appartient au plan d'incidence
@@ -253,7 +253,7 @@ Lorsqu'un point objet est sur l'axe optique, son image est forcément sur l'axe 
 
 == Foyers secondaires - Plan focal
 
-Lorsque des rayons arrivent inclinés par rapport à l'axe optique, le point de convergence sera dans le plan focal.
+Lorsque des rayons parallèles entre eux arrivent inclinés par rapport à l'axe optique, le point de convergence sera dans le plan focal.
 
 #figure(caption: "Foyer primaire et secondaire", canvas({
   import draw: *
@@ -306,7 +306,7 @@ Si je prend un objet perpendiculaire à l'axe optique, son image reste-t-elle pe
 2. Que ce système soit rigoureusement stigmatique pour $(B, B')$ avec $B$ et $B'$ en dehors de l'axe optique
 3. Si l'objet $(A B) perp$  l'axe optique alors $(A' B')$ est $perp$ à l'axe optique
 
-NOTE: On a besoin *d'un seul point* sur l'axe optique et *d'un seul point* pas sur l'axe optique (on ne parle pas de *tout* les points).
+NOTE: L'aplanétisme concerne les points d'un voisinage transverse de $A$ et leurs images dans le plan transverse de $A'$.
 
 == Exemple de système rigoureusement stigmatique et aplanétique: le miroir plan
 
@@ -364,7 +364,7 @@ Grandissement $gamma$:
 
 $ gamma = ov(A' B')/ov(A B) = 1 $
 
-Par propriétés de translation qui conservent les distances (car toutes les transformations liées à la réflection du miroir plan sont des translation)
+La symétrie par rapport au plan du miroir conserve les distances et la direction du segment transverse.
 
 Dernière question: à ton affaire à un foyer? \
 On amène notre objet vers l'infini, donc $ov(S A) --> -oo$,
@@ -429,7 +429,7 @@ Par rotation, l'image sera tournée.
 
 = Lois de la réfraction - Stigmatisme et Aplanétisme approchés
 
-== Lois de Snells-Descartes de la réfraction
+== Lois de Snell-Descartes de la réfraction
 
 #figure(caption: "Réfraction", canvas({
   import draw: *
@@ -473,7 +473,7 @@ Méthode de Descartes pour dessiner un angle réfracté sans rapporteur (avec un
 - On trace à cercle sur $I$ avec un rayon $R_2 = n_2/n_1 R_1$
 - On continue le rayon incident derrière le dioptre
 - On pose $K$ l'intersection de $C_1$ et du rayon incident derrière le dioptre et $H$ le projeté de $K$ sur le dioptre
-- On pose $K'$ l'intersection de $C_1$ et du rayon réfracté et $H'$ le projeté de $K'$ sur le dioptre
+- On trace par $H$ la parallèle à la normale. Son intersection avec $C_2$, du côté émergent, donne $K'$ et donc le rayon $I K'$, avec $H'=H$.
 - Ainsi:
 $ sin i_1 = (I H)/(I K) = (I H)/R_1 $
 $ sin i_2 = (I H')/(I K') = (I H')/R_2 $
@@ -548,7 +548,7 @@ $
 - Si $n_1/n_2 > 1$, on pourra observer une réfraction si
 $ n_1 / n_2 sin i_1 <= 1 \
 sin i_1 <= n_2 / n_1 <= 1 $
-  On peut donc poser un angle de réfraction limite $i_l$ tel que:
+  On peut donc poser un angle d'incidence critique $i_l$ tel que:
   $ sin i_l = n_2 / n_1 \
   i_l = arcsin(n_2 / n_1) $
   La réfraction est licite si $sin i_1 <= sin i_l <=> i_1 <= i_l$ ($sin$ croissant sur $[0; pi/2]$).
@@ -578,7 +578,7 @@ On note $i_1$ l'angle de réfraction après $i_2$. On a:
 $ n_0 sin i_0 = n_2 sin r $
 $ n_2 sin i_2 = n_1 sin i_1 $
 
-Réflexion totale si $sin i_1 = n_2 / n_1 sin i_2 > 1$
+Réflexion totale si $n_2 / n_1 sin i_2 > 1$ : aucun angle réfracté réel $i_1$ n'existe alors.
 
 Relation des angles internes du triangle $O H_1 A_1$:
 $ r + i_2 + pi/2 = pi $
@@ -595,11 +595,11 @@ On souhaite que:
 $ sqrt(1 - sin^2 i_2) < sqrt(1 - n_1^2 / n_2^2 ) $
 
 Or on a:
-$ sin i_0 &= n_2 / n_0 sqrt(1 - sin^2 i_2^2) \
+$ sin i_0 &= n_2 / n_0 sqrt(1 - sin^2 i_2) \
  &< n_2/n_0 sqrt(1 - n_1^2 / n_2^2) $
 
 Il faut que:
-$ sin i_0 < sqrt(n_2^2 - n_1^2)/n_2 $
+$ sin i_0 < sqrt(n_2^2 - n_1^2)/n_0 $
 
 #resultb($ i_0 < arcsin(sqrt(n_2^2 - n_1^2)/n_0) $)
 
@@ -610,7 +610,7 @@ Fibre optique avec courbure:
 #figure(image("fibre3.png", width: 70%))
 
 On souhaite que la condition de réflexion totale reste vérifiée, même si on tord la fibre.
-On souhaite donc que $alpha$ (angle d'incidence sur la gaine) reste supérieur à l'angle de réfraction limite.
+On souhaite donc que $alpha$ (angle d'incidence sur la gaine) reste supérieur à l'angle d'incidence critique.
 
 On utilise le triangle rectangle de hauteur $h$, d'hypoténus $R$ et d'angle $alpha$, on a donc:
 $ sin alpha = h / R $
@@ -628,8 +628,8 @@ $ n_2 R - n_2 a > n_1 R $
 $ (n_2 - n_1) R > n_2 a $
 #resultb($ R > (n_2 a)/(n_2 - n_1) $)
 
-Application numérique: si on prend des nombres de $n_1 = 1.5$, $n_2 = 1.6$ et $a = 25 "micromètre"$, on a un rayon minimum (?) de:
-$ R &= (1.6 times 25)/(1.6 - 1.5) \
+Application numérique: si on prend des nombres de $n_1 = 1.5$, $n_2 = 1.6$ et $a = 25 "micromètre"$, le rayon de courbure doit dépasser le seuil suivant :
+$ R_"seuil" &= (1.6 times 25)/(1.6 - 1.5) "micromètre" \
 &= #(1.6 * 25)/0.1 \
 &= 400 "micromètre" $
 
@@ -714,11 +714,11 @@ Application numérique: $n_1 = 1.5$, $n_2 = 1.6$, $L = 10$ m
 $ Delta tau &= (1.6 (1.6 - 1.5) times 10)/(1.5 times c) \
 &= 1.6/(1.5 times c) $
 
-$ Q_max = (1.5 times c)/1.6 =  #(1.5 * 299792545 / 1.6) "Hz" $ 
+$ Q_max = (1.5 times c)/1.6 =  #(1.5 * 299792458 / 1.6) "Hz" $
 
 == Stigmatisme et aplanétisme approché
 
-Dans le cas du miroir plan, le stigmatisme et l'aplanétisme est vérifié pour n'importe quel point symmétrique par rapport à l'axe du miroir.
+Dans le cas du miroir plan, le stigmatisme et l'aplanétisme est vérifié pour n'importe quel point symmétrique par rapport au plan du miroir.
 
 Malheureusement, pour la majorité des autres systèmes optiques, le stigmatisme/aplanétimse rigoureux n'est pas vérifié.
 
@@ -732,7 +732,7 @@ On va accepter de constreindre l'ensemble de rayons considérés par le système
 
 1. Les rayons doivent avoir un faible angle $alpha$ par rapport à l'axe optique
 2. Le point d'intersection doit être à une faible distance de l'axe optique
-3. L'angle d'incidence $beta$ sur l'axe optique doit être faible
+3. L'angle d'incidence $beta$ par rapport à la normale au dioptre doit être faible
 
 Les notions de "faible" ici dépendant de la taille des cellules du détecteur.
 
@@ -814,9 +814,9 @@ $ tan i' = overline(S I) / overline(A' S) = (sin i')/(cos i') = (sin i')/(sqrt(1
 
 Or, on a que $ n' sin i' = n sin i <=> sin i' = n/(n') sin i $
 Et:
-$ tan i' = overline(S I)/overline(A S) = (n sin i)/(n' sqrt(1 - n^2/n'^2 sin^2 i)) $
+$ tan i' = overline(S I)/overline(A' S) = (n sin i)/(n' sqrt(1 - n^2/n'^2 sin^2 i)) $
 $ sin i = overline(S I)/overline(A S) sqrt(1 - sin^2 i) $
-$ overline(S I)/overline(A S) = n/n' overline(S I)/overline(A S) sqrt(1 - sin^2 i)/(1 - n^2/n'^2 i') $
+$ overline(S I)/overline(A' S) = n/n' overline(S I)/overline(A S) sqrt((1 - sin^2 i)/(1 - n^2/n'^2 sin^2 i)) $
 
 On cherche à obtenir une relation indépendante de l'angle d'incidence, car si notre relation est indépendante, elle marche pour tout angle d'incidence donc stigmatisme.
 

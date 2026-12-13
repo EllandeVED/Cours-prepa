@@ -24,7 +24,7 @@ $ arw(F) = sum_i q_i arw(v) and arw(B) $
 
 De manière continue, on considère pour chaque volume différentiel
 la force qui résulte de ce volume. Avec $n$ la densité volumique
-de charge et $dif tau$ le volume élémentaire:
+de porteurs de charge et $dif tau$ le volume élémentaire:
 $ dif arw(F) = underbrace((n q arw(v)), arw(j)) and arw(B) dif tau $
 
 On définit la *densité de force volumique*:
@@ -77,7 +77,7 @@ C'est *l'effet Hall*.
 La différence de charge crée un potentielle et donc un champ électrique,
 c'est le *champ de Hall* $arw(E_H)$
 
-Le champ magnétique et le champ de Hall finissent par se compenser en régime permanent (_pourquoi??_):
+La force magnétique et la force électrique de Hall finissent par se compenser en régime permanent (_pourquoi??_):
 $ q arw(E_H) + q arw(v) and arw(B) = arw(0) $
 $ => arw(E_H) = - arw(v) and arw(B) $
 
@@ -152,10 +152,10 @@ $ arw(F_(1->2)) = I_2 l arw(u_z) and (mu_0)/(2 pi) I_1/d arw(u_theta)
 = - (mu_0)/(2 pi) I_1 I_2 l/d arw(u_r) 
 $
 
-On définit l'ampère comme l'intensite du courant qui
+Avant la révision du SI de 2019, on définissait l'ampère comme l'intensité du courant qui
 maintenu dans deux conducteurs rectilignes, infinis, parallèles,
-de section circulaire négligeable et distants de $1 "m"$ produit une 
-force d'interaction entre ces deux conducteurs égale à $2 dot 10^(-7) " N"dot"m"^(-1) $
+de section circulaire négligeable et distants de $1 "m"$ dans le vide produit une
+force d'interaction par unité de longueur égale à $2 dot 10^(-7) " N"dot"m"^(-1) $
 
 == Résultante des forces de Laplace
 
@@ -186,7 +186,7 @@ $
 
 == Puissance des forces de Laplace
 
-La puissance est définie par:
+Pour un conducteur en translation, la puissance est donnée par:
 $ cal(P)_L = arw(F)_L dot arw(v) $
 #warn[
   Ici, $arw(v)$ se réfère à la *vitesse du circuit* et pas la
@@ -202,7 +202,7 @@ $
 == Couple de Laplace sur une spire rectangulaire
 
 Une spire rectangulaire est un cadre rectangulaire parcouru
-par un courant $$
+par un courant $I$
 
 #grid(
   columns: (1fr, 1fr),
@@ -260,7 +260,7 @@ $ arw(F) = arw(F)_(M Q) + arw(F)_(P N) + arw(F)_(Q P) + arw(F)_(N M) = arw(0) $
 
 De plus, les forces sont à une même distance du centre $O$.
 
-Les forces $arw(F)_(M Q), arw(F)_(N P)$ et $arw(F)_(Q P), arw(F)_(M N)$ 
+Les forces $arw(F)_(M Q), arw(F)_(P N)$ et $arw(F)_(Q P), arw(F)_(N M)$
 forment des couples.
 
 On calcule les moments qui résultent:

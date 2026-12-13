@@ -14,31 +14,31 @@
 == La nature ondulatoire de la lumière
 
 La lumière est une onde.
-Une onde représente la propagation d'une différence énergétique dans un champ (ici, le champ électromagnétique).
+Une onde représente la propagation d'une perturbation d'un champ (ici, le champ électromagnétique).
 
 Différentes ondes ont différentes fréquences (qui ensemble forment un spectre).
 
-#def[Optique]: Étude de la lumière *visible* (les fréquences étant $approx 10^(-14)$ Hz ou $approx 600$ nm)
+#def[Optique]: Étude de la lumière. Une longueur d'onde dans le vide de $600 "nm"$ correspond à une fréquence d'environ $5 times 10^14 "Hz"$.
 
 == Nature Corpusculaire de la lumière
 
 #def[Effet photoélectrique]: éclairer une plaque arrache des électrons à cette plaque
 
-Cette effet exibite un effet de seuil: une fréquence (= niveau d'énergie) minimale est nécessaire pour qu'il arrive
-- Une "onde singulière" doit posséder une certaine quantité d'énergie
+Cet effet présente un seuil de fréquence : l'énergie d'un photon doit atteindre le travail d'extraction.
+- Un photon doit posséder une certaine quantité d'énergie
 - On trouve ainsi une description corpusculaire, quantisée de la lumière
 
-#def[Spectre de raies]: Décomposition de la lumière par un prisme
-- En un spectre continue (décomposition de la *lumière blanche*)
+#def[Spectre d'un rayonnement]: Répartition de la lumière selon la longueur d'onde. Un prisme permet de séparer les longueurs d'onde.
+- En un spectre continu (par exemple, celui de la lumière blanche émise par une lampe à incandescence)
 - En un spectre discret (décomposition d'un laser ou lampe spectrale)
 
 #def[Spectre d'émission]: Spectre de lumière émit par un certain élément, par désexcitation d'un électron
 
 $E:$ Énergie \
 $h$: Constante de Planck \ 
-$D$: Fréquence
+$nu$: Fréquence
 
-$ E = k D $
+$ E = h nu $
 
 #figure(caption: "Niveaux d'énergie", canvas({
   import draw: *
@@ -128,7 +128,7 @@ L'indice varie selon d'autres caractéristiques que la matière:
 - avec la longueur d'onde (loi de Cauchy): $n = A + B/lambda^2 + C/lambda^4$ \
   toutes les couleurs ne se dispersent pas de la même manière (phénomène du prisme)
 - avec la température (#link("https://fr.wikipedia.org/wiki/Loi_de_Gladstone")[loi de Gladstone]): car $(n-1)/rho$ est constant\
-  $P V = n R T$ $n = m/M$ $rho = m/V = P M / R T$ \
+  $P V = n R T$ $n = m/M$ $rho = m/V = (P M)/(R T)$ \
   phénomène des mirages
 - avec la direction de propagation (biréfringence): \
   (pas avec tout les matériaux) 
@@ -174,14 +174,14 @@ Expérience: cuve remplie de thiosulfate, puis on rajoute de l'acide chloridriqu
 On envoie de la lumière à travers la cuve, qu'on récolte sur un écran. \
 Lorsque l'on rajoute l'acide, la lumière à l'interface des deux liquides est renvoyée latéralement. \
 Raison: production de particules de souffre, qui diffusent la lumière dans les autres directions. \
-La propagaiton rectiligne de la lumière est cassée par un milieu non homogène et non isotrope.
+La lumière s'écarte de la direction de propagation rectiligne initiale à cause de la diffusion par les particules de soufre.
 
 Expérience: On pose du sel au fond d'une cuve qu'on remplit d'eau.
 On crée un gradient d'eau salée (donc, milieu non-homogène). On fait passer un laser par la cuve. Le rayon s'incurve.
 
 #figure(image("fig10-12.png"))
 
-En optique géométrique, on considèrera que la lumière se propage toujours de manière rectiligne.
+En optique géométrique, on considèrera que la lumière se propage de manière rectiligne dans chaque milieu homogène et isotrope.
 
 == Indépendance des rayons ou interférences
 
@@ -205,7 +205,7 @@ Si l'on place la source en $B$, partant dans l'inverse de la direction d'arrivé
 Dans l'optiqe géométrique, on étudie des *rayons lumineux* dans un milieu transparent vérifiant:
 - Homogène et isotrope (pas de diffusion et propagation rectiligne)
 - Rayons indépendants (pas d'interférence)
-- Dimension des objects plus grand qu'une longueur d'onde (pas de diffraction)
+- Dimension des objects très supérieures à la longueur d'onde (pas de diffraction)
 
 Ainsi, une modification de la propagation n'arrivera que par la traversée d'un dioptre #footnote([Dioptre: surface séparant deux milieux transparents homogènes et isotropes, d'indices de réfraction différents.]) ou la réflexion sur un miroir.
 
@@ -235,20 +235,20 @@ Ainsi, une modification de la propagation n'arrivera que par la traversée d'un 
 
 == Source de lumière blanche
 
-Les sources de lumière blanche sont essentiellement des lampes à incendéscence.
+Une lampe à incandescence est un exemple de source de lumière blanche.
 
-L'intensité lumineuse des lampes à incendescence suit une parabole par rapport à $lambda$.
+L'intensité spectrale d'une lampe à incandescence est approximativement celle d'un corps noir à la température du filament.
 
-Vérifie la loi de Wien: $lambda_max T = 2.987 dot 10^-3$
+Vérifie la loi de Wien: $lambda_max T = 2.898 dot 10^(-3) "m K"$
 
 #figure(canvas({
   plot.plot(
     size: (2, 2),
     x-tick-step: none, y-tick-step: none,
-    x-ticks: ((0, $lambda_max$),),
+    x-ticks: ((1, $lambda_max$),),
     x-label: $lambda$, y-label: none,
     axis-style: "left", {
-    plot.add(domain: (-2, 2), x => -x*x)
+    plot.add(domain: (0.12, 4), x => 1 / (calc.pow(x, 5) * (calc.exp(4.965 / x) - 1)))
   })
 }))
 
@@ -288,20 +288,20 @@ Aucune source de lumiére n'est ponctuelle ou monochromatique, mais les lasers o
 L'onde produite possède une périodicité spatiale et temporelle.
 
 #columns(2, gutter: 11pt)[
-$s(r, t)$: Amplitude de l'onde \
+$s(r, t)$: Valeur instantanée du signal \
 $r$: Distance \
 $t$: Temps \
 $K$: Constante \
-$omega$: Fréquence \
-$k$: Vecteur d'onde \
-$phi_0$: Phase (origine du temps pour l'onde)
+$omega$: Pulsation \
+$k$: Nombre d'onde \
+$phi_0$: Phase initiale à l'origine
 
 $ s(r, t) = K/r cos(omega t - k r + phi_0) $
 ]
 
-La source possède une dépendence sur la distance, car l'energie est répartie sur une sphere de rayon $r$.
-Ainsi, L'énergie à une certaine distance est divisée par $4pi r^2$.
-Comme l'amplitude de l'onde est définie par la racine carrée de l'énergie,
-on divise directement par $r$ dans le calcul de l'amplitude (le $4pi$ est inclus dans la constante).
+La puissance émise par une source ponctuelle isotrope se répartit sur une sphère de rayon $r$.
+La puissance par unité de surface décroît comme $1/(4pi r^2)$.
+Comme l'intensité est proportionnelle au carré de l'amplitude,
+l'amplitude décroît comme $1/r$ et le facteur géométrique est inclus dans la constante.
 
 Ce modèle ne fonctionne bien sûr que dans un milieu homogène et isotrope.

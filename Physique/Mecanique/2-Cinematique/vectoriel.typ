@@ -89,13 +89,13 @@ On définit le produit vectoriel comme l'opérateur $and$ qui à deux vecteurs $
 Le produit vectoriel est anti-commutatif:
 $ arw(A) and arw(B) = - (arw(B) and arw(A)) $
 
-Il est associatif/commutatif avec la multiplication externe (pour $k in RR$):
+Il est homogène en chacun de ses arguments (pour $k in RR$):
 $ (k arw(A)) and arw(B) = arw(A) and (k arw(B)) = k (arw(A) and arw(B)) $
 Il est distributif (à gauche et à droite) par rapport à l'addition:
 $ arw(A) and (arw(B) + arw(C)) = (arw(A) and arw(B)) + (arw(A) and arw(C)) $
 
 Calcul du produit vectoriel:
-Pour $arw(A) = vec(x, y, z)$ et $arw(B) = vec(x', y', z')$,
+Dans une base orthonormée directe, pour $arw(A) = vec(x, y, z)$ et $arw(B) = vec(x', y', z')$,
 $ arw(A) and arw(B) = vec(y z' - y' z, z x' - z' x, x y' - x' y) $
 
 Moyen mémotechnique: ça ressemble à la formule du déterminant, en utilisant les composants externes:
@@ -122,12 +122,12 @@ $arw(omega) and arw(O M) = r omega arw(u_z) and arw(u_r) = r omega arw(u_theta) 
 == Expression de l'accélération
 
 On dérive:
-$ arw(a) = (dif arw(v))/(dif t) &= dif/(dif t) (arw(r) and arw(O M)) \
-&= (dif arw(r))/(dif t) and arw(O M) + arw(r) and (dif arw(O M))/(dif t) \
+$ arw(a) = (dif arw(v))/(dif t) &= dif/(dif t) (arw(omega) and arw(O M)) \
+&= (dif arw(omega))/(dif t) and arw(O M) + arw(omega) and (dif arw(O M))/(dif t) \
 &= diaer(theta) arw(u_z) and R arw(u_r) + dot(theta) arw(u_z) and arw(v) \
 &= R diaer(theta) arw(u_theta) + dot(theta) arw(u_z) and R dot(theta) arw(u_theta) \
 &= R diaer(theta) arw(u_theta) - R dot(theta)^2 arw(u_r)
 $
 
 Dans le cas du mouvement circulaire uniforme, l'accélération est orthogonale à la vitesse:
-$ arw(a) = arw(v) and arw(r) $
+$ arw(a) = arw(omega) and arw(v) $

@@ -15,13 +15,13 @@ Dans un régime continu, les différentes grandeurs du circuit sont constantes a
 
 == Régime transitoire ou permanent
 
-#warn[Régime transitoire $!=$ Régime permanent/stationnaire]
+#warn[Régime transitoire $!=$ Régime permanent]
 
-Dans un régime permanent/stationnaire, les *caractéristiques* des grandeurs sont constantes.
+Dans un régime permanent, les *caractéristiques* des grandeurs sont constantes.
 
-Par exemple, un signal électrique sinusoïde (ou carré, ou triangle, ou sawtooth...) dans un circuit électrique peut-être considéré comme un régime stationnaire/permanent si ses caractéristiques (amplitude, fréquence, phase) sont constantes au cours du temps.
+Par exemple, un signal électrique sinusoïde (ou carré, ou triangle, ou sawtooth...) dans un circuit électrique peut-être considéré comme un régime permanent si ses caractéristiques (amplitude, fréquence, phase) sont constantes au cours du temps.
 
-Dans un régime transitoire, le circuit finira par "disparaître". Quelque chose devra tendre vers 0 (Ex: un capaciteur se décharge).
+Dans un circuit stable, la composante transitoire tend vers zéro (par exemple, la tension aux bornes d’un condensateur qui se décharge).
 
 == Limitation dans ce chapitre
 
@@ -74,7 +74,7 @@ On cherche $u(t)$ pour $t > 0$.
 
 On a une équadiff du 1er ordre à coefficients constants et un 2nd membre non nul.
 
-$ u(t) = u_H (t) + u_p (T) $
+$ u(t) = u_H (t) + u_p (t) $
 
 Avec $u_H$ la solution de l'équadiff homogène associée et $u_p$ une solution particulière cherchée de la mếme forme que $e(t)$ (qui ici est constante).
 
@@ -93,11 +93,11 @@ $ 0 + u_p/(R C) = E / (R C) $
 D'où l'ensemble des solutions pour $u$:
 #resultb[$ u(t) = E + U e^(-t/(R C)) $]
 
-On cherche maintenant la tension initiale $U$, c'est à dire les conditions initiales du circuit:
+On cherche maintenant la constante d'intégration $U$, c'est à dire les conditions initiales du circuit:
 $ u(0) = U_0 $
 
 On utilise la continuité de la tension aux bornes de $C$. On sait que l'énergie stockée dans $C$ est $cal(E) = 1/2 C u^2$. \
-Or $C$ est une constante et l'énergie est continue, donc $u(t)$ est continue.
+Comme $i = C (dif u)/(dif t)$, un courant fini ne peut pas produire un saut de tension.
 
 On va faire l'hypothèse que $C$ est déchargé au début. On a donc:
 $u(0^-) = 0$. \
@@ -206,7 +206,7 @@ $ i(t) = -E/R e^(-t / (R C)) $
 	line((3, 0), (4, 0))
 })
 
-On a toujours discontinuité de $i$.
+Ici, le courant $i$ est discontinu à l'instant de la commutation.
 
 == Temps caractéristique $tau$
 
@@ -344,7 +344,7 @@ La résistance est en convention récepteur, donc $R i^2$ est la puissance dissi
 	)
 })
 
-Lorsque le temps caractéristique $tau$ du système résistance-condensateur commence à approcher le temps caractéristique du circuit ($1 / f$), on ne peut plus se placer dans l'ARQS: on observe la charge et la décharge du condensateur sur notre signal.
+Lorsque le temps caractéristique $tau$ du système résistance-condensateur approche la demi-période du signal carré, on observe la charge et la décharge du condensateur sur notre signal, sans qu'elles aient le temps de s'achever avant le front suivant.
 
 #figure(caption: [Charge et décharge d'un condensateur avec un signal crénau], image("signal_carre.png"))
 
@@ -353,7 +353,7 @@ Lorsque le temps caractéristique $tau$ du système résistance-condensateur com
 On peut se place aux bornes de la résistance et mesurer la tension pour obtenir l'intensité ($times$ une constante).
 
 Problème de manipulation: la masse de l'oscilloscope nous fait ignorer le condensateur si on mesure la résistance.
-Il faut intervertir les bornes du GBF.
+Il faut placer la résistance du côté de la masse commune du GBF et de l'oscilloscope.
 
 = Régime transitoire d'un circuit $R$, $L$ du premier ordre - Établissement et rupture du courant dans une bobine
 
@@ -381,16 +381,16 @@ $ tau = L / R $
 $ e(t) = cases(0 "si" t < 0,E "(constante) si" t > 0)  $
 
 On pose:
-$ i(t) = i_H (t) + i_e (t) $
+$ i(t) = i_H (t) + i_P (t) $
 Avec:
-$ i_H (t) = I e^(-1/tau) $
+$ i_H (t) = I e^(-t/tau) $
 Et:
 $ i_P (t) = E/R $
 
 Donc $ i(t) = I e^(-t/tau) + E/R $
-Comme l'énergie est une quantité continue, et que
+L'énergie stockée dans la bobine est
 $ cal(E)_L = 1/2 L i^2 $
-Avec $L$ une constante, alors $i$ est une quantite continue.
+Avec $L$ constante, la relation $u = L (dif i)/(dif t)$ implique que $i$ est continue si la tension reste finie.
 On a:
 $ i(0^+) = i(0^-) $
 
@@ -426,7 +426,7 @@ On va faire l'inverse: on va faire basculer $e$ de $E$ vers $0$:
 $ e(t) = cases(E "si" t < 0, 0 "si" t > 0) $
 
 Par loi des mailles:
-$ E = u_R + u_L = R i + L (dif i)/(dif t) $
+$ e(t) = u_R + u_L = R i + L (dif i)/(dif t) $
 *On fait l'hypothèse que le régime permanent a été atteint et que ce régime permanent est un régime continu.* \
 Cela implique que $(dif i)/(dif t) = 0$
 
@@ -463,13 +463,13 @@ On peut poser le temps caractéristique $tau = L/R$
 
 == Aspect énergétique
 
-On a $ e = R i + L (dif i)(dif t) $
+On a $ e = R i + L (dif i)/(dif t) $
 $ e i = R i^2 + L i (dif i)/(dif t) $
 $ e i = R i^2 + (dif)/(dif t)underbrace((1/2 L i^2), "énergie stockée") $
 
 On a:
 - $e i$ la puissance fournie par le générateur
 - $R i^2$ la puissance reçue par $R$ et dissipée par effet Joule
-- $1/2 L i^2$ la puissance "stockée" dans $L$
-  - Si $(dif)/(dif t (1/2 L i^2)) < 0$, alors $L$ est génératrice (la bobine se "décharge")
-  - Si $(dif)/(dif t (1/2 L i^2)) > 0$, alors $L$ est réceptrice (la bobine se "charge")
+- $1/2 L i^2$ l'énergie stockée dans $L$
+  - Si $(dif)/(dif t) (1/2 L i^2) < 0$, alors $L$ est génératrice (la bobine se "décharge")
+  - Si $(dif)/(dif t) (1/2 L i^2) > 0$, alors $L$ est réceptrice (la bobine se "charge")
